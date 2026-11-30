@@ -9,6 +9,7 @@ from simulator.communication.v0_1 import FlitType, PacketType
 from simulator.functional import Demo0Tile, int32_wrap
 from simulator.system.demo1 import commit_mem_write
 from simulator.system.endpoint_common import GatherConfig
+from simulator.system.input_window import InputWindowResult, gemv_input_writes, load_gemv_input
 from simulator.system.root_config import RootTiming
 from simulator.system.tile_config import TileComputeConfig
 from simulator.system.tile_timing import PortScheduledCompute
@@ -94,9 +95,12 @@ class GridRun:
     done_count: int
     tile_timing: dict
     root_timing: dict
+    input_window_result: InputWindowResult | None = None
 
     def summary(self):
-        return dict(schema_version=1,scope='weight-resident; functional input commit; timed Tile/Root/NoC; module-calibrated, not full-system RTL',
+        input_model = ('functional input commit' if self.input_window_result is None
+                       else 'registered input window with byte-serial X-SRAM')
+        result = dict(schema_version=1,scope=f'weight-resident; {input_model}; timed Tile/Root/NoC; module-calibrated, not full-system RTL',
             plan_sha256=self.plan.digest,mesh=[self.plan.mesh_x,self.plan.mesh_y],
             m=self.plan.m,k=self.plan.k,grid=list(self.plan.grid),workers=list(self.plan.workers),
             root=self.plan.root_tile,reduction=self.plan.reduction,reducer_tiles=[r.tile_id for r in self.plan.reducers],
@@ -106,20 +110,33 @@ class GridRun:
             hardware_budget=dict(physical_tiles=self.plan.tile_count,mac_lanes_per_tile=4,
                 weight_bytes_per_tile=4096,input_bytes_per_tile=1024,result_bytes_per_tile=1024,
                 reduction_capability_per_tile=asdict(RootTiming(**self.root_timing))),y=self.y)
+        if self.input_window_result is not None:
+            result['input_window'] = dict(packets=self.input_window_result.window,
+                                          peak_outstanding=self.input_window_result.peak_outstanding)
+        return result
 
 
 def run_grid(plan,matrix,vector,*,tile_timing=TileComputeConfig(),root_timing=RootTiming(),
-             max_cycles=1000000,sink_ready=None):
+             max_cycles=1000000,sink_ready=None,input_window=None,trace_input=False):
+    """Run a GEMV. Opt in to RTL-style input timing with input_window=N.
+
+    The windowed loader completes before the kernel begins. In this mode
+    sink_ready controls kernel sink backpressure, as in the RTL experiment.
+    """
     if not isinstance(plan,GridPlan): raise ValueError('expected a validated GridPlan')
     plan.validate()
     if len(matrix)!=plan.m or len(vector)!=plan.k or any(len(row)!=plan.k for row in matrix):
         raise ValueError('workload shape disagrees with the plan')
     tiles=[Demo0Tile(i,tile_count=plan.tile_count) for i in range(plan.tile_count)]
-    inputs={}
     for shard in plan.slices:
         tiles[shard.tile_id].load_weight_matrix([row[shard.k_start:shard.k_end] for row in matrix[shard.row_start:shard.row_end]])
-        inputs[shard.tile_id]=vector[shard.k_start:shard.k_end]
     mesh=Mesh(plan.mesh_x,plan.mesh_y)
+    writes = tuple(gemv_input_writes(plan, vector))
+    load = None
+    if input_window is not None:
+        load = load_gemv_input(mesh, tiles, writes, host_tile=plan.host_tile,
+                               window=input_window, max_cycles=max_cycles, trace=trace_input)
+    elapsed_input = mesh.cycle
     root_mask=0
     for _,_,mask in plan.root_ranges: root_mask|=mask
     configs={plan.root_tile:GridGatherConfig(plan.tid,plan.root_tile,plan.host_tile,root_mask,
@@ -132,17 +149,15 @@ def run_grid(plan,matrix,vector,*,tile_timing=TileComputeConfig(),root_timing=Ro
             ((node.row_start,node.row_end,mask),))
         endpoints[node.tile_id]=ReductionEndpoint(config,tiles[node.tile_id],root_timing,node.parent,
             'FINAL' if node.parent==plan.root_tile else 'PSUM')
-    writes=[]
-    for sequence,offset in enumerate(range(0,max(map(len,inputs.values())),4)):
-        for tile in plan.workers:
-            chunk=inputs[tile][offset:offset+4]
-            if chunk:
-                writes.append(MemWritePacket(plan.host_tile,tile,plan.tid,0x1000+offset,
-                    (1<<len(chunk))-1,sequence,sum((v&255)<<(8*i) for i,v in enumerate(chunk))))
     next_write=0;outstanding=None;pending_ack=None;acks=set();done=[];local_done=set()
-    seen=[0]*plan.tile_count;seen_flits={node:0 for node in endpoints}
+    seen=[len(packets) for packets in mesh.received_packets]
+    seen_flits={node:len(mesh.received_flits[node]) for node in endpoints}
     emitters={};phase='LOAD';compute_start=gather_complete=None;packet_counts=Counter()
-    for _ in range(max_cycles):
+    if load is not None:
+        next_write = load.packet_count
+        acks = {(packet.dst_tile, packet.tid, packet.sequence) for packet in writes}
+        packet_counts.update(MemWritePacket=load.packet_count, MemAckPacket=load.packet_count)
+    for _ in range(max_cycles-elapsed_input):
         if pending_ack is not None and mesh.can_inject(pending_ack.src_tile,1):
             mesh.inject_packet(pending_ack);pending_ack=None
         if phase=='LOAD' and outstanding is None and next_write<len(writes) and mesh.can_inject(plan.host_tile,2):
@@ -165,7 +180,7 @@ def run_grid(plan,matrix,vector,*,tile_timing=TileComputeConfig(),root_timing=Ro
             emitter.step(result_ready=ready)
         for node,endpoint in endpoints.items():
             root=endpoint.root
-            assert root.cycle==mesh.cycle
+            assert root.cycle+elapsed_input==mesh.cycle
             mesh.ejection_ready[node]=sink_ready(mesh.cycle,node) if sink_ready else True
             visible=mesh.visible_local_output(node)
             if (visible is not None and visible.type is FlitType.HEAD and
@@ -214,6 +229,9 @@ def run_grid(plan,matrix,vector,*,tile_timing=TileComputeConfig(),root_timing=Ro
                 max_fifo_occupancy=mesh.max_occupancy,link_flits={f'{a}->{b}':v for (a,b),v in mesh.link_flit_count.items()})
             stats={node:dict(**endpoint.root.stats(),max_output_slots=endpoint.max_output_slots,
                             forwarded_result_packets=endpoint.accepted_outputs) for node,endpoint in endpoints.items()}
+            for entry in stats.values():
+                entry['elapsed_cycles'] += elapsed_input
+                entry['stage_cycles']['IDLE'] += elapsed_input
             return GridRun(plan,y,mesh.cycle,phases,network,{t:e.stats() for t,e in emitters.items()},
-                stats,dict(packet_counts),len(acks),len(done),asdict(tile_timing),asdict(root_timing))
+                stats,dict(packet_counts),len(acks),len(done),asdict(tile_timing),asdict(root_timing),load)
     raise TimeoutError(f'grid GEMV exceeded {max_cycles} modeled cycles')

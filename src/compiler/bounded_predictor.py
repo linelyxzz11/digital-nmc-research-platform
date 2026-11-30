@@ -1,15 +1,18 @@
 """Timing-only packet surrogate with finite credits and upstream backpressure.
 
-No matrix MACs, input SRAM writes, measured-cycle labels, or full flit Mesh are
-executed. Whole packets occupy their flit credits until each hop completes;
-this store-and-forward approximation is deliberately distinct from wormhole.
-Endpoint service reuses the declared finite hardware contract, on zero data.
+The kernel surrogate uses zero data and holds a whole packet's flit credits
+until each hop completes. The optional RTL-style input phase uses the shared
+flit Mesh to account for overlapping writes and ACKs without GEMV arithmetic.
 """
 from collections import Counter,defaultdict,deque
 from dataclasses import dataclass
+from functools import lru_cache
 
 from simulator.communication import ResultPacket,TransactionDonePacket
+from simulator.communication.scalable import Mesh
+from simulator.communication.v0_1 import PORTS
 from simulator.functional import Demo0Tile
+from simulator.system.input_window import gemv_input_writes, load_gemv_input
 from simulator.system.scalable import GridGatherConfig,ReductionEndpoint
 
 
@@ -171,7 +174,24 @@ def warm_arbitration(network,plan):
                 node,incoming=next_input
 
 
-def bounded_estimate(plan,tile_timing,root_timing,*,beats_for,path_for,max_cycles=1000000):
+@lru_cache(maxsize=64)
+def windowed_input_state(mesh_x, mesh_y, host, window, writes, max_cycles):
+    """Return input timing and final arbitration for an ordered zero-data stream.
+
+    Plans with the same Worker input stream can share this calculation even
+    when their reduction trees differ. Cache only immutable snapshots.
+    """
+    mesh = Mesh(mesh_x, mesh_y)
+    tiles = [Demo0Tile(node, tile_count=mesh.tile_count) for node in range(mesh.tile_count)]
+    load = load_gemv_input(mesh, tiles, writes, host_tile=host, window=window, max_cycles=max_cycles)
+    rr = tuple(((node, port), router.rr_next[name])
+               for node, router in enumerate(mesh.routers) for port, name in enumerate(PORTS)
+               if router.rr_next[name])
+    return load.cycles, tuple(mesh.link_flit_count.items()), rr
+
+
+def bounded_estimate(plan,tile_timing,root_timing,*,beats_for,path_for,max_cycles=1000000,
+                     input_window=None):
     root_mask=0
     for _,_,mask in plan.root_ranges: root_mask|=mask
     config=GridGatherConfig(plan.tid,plan.root_tile,plan.host_tile,root_mask,
@@ -186,7 +206,17 @@ def bounded_estimate(plan,tile_timing,root_timing,*,beats_for,path_for,max_cycle
         endpoints[node.tile_id]=ReductionEndpoint(config,Demo0Tile(node.tile_id,tile_count=plan.tile_count),
             root_timing,node.parent,'FINAL' if node.parent==plan.root_tile else 'PSUM')
     network=PacketNetwork(plan.mesh_x,plan.host_tile,endpoints)
-    warm_arbitration(network,plan)
+    if input_window is None:
+        load, _, links = input_cost(plan, path_for)
+        warm_arbitration(network,plan)
+        model = 'bounded-packet-v0.4'
+    else:
+        writes = tuple(gemv_input_writes(plan, [0] * plan.k))
+        load, input_links, rr = windowed_input_state(
+            plan.mesh_x, plan.mesh_y, plan.host_tile, input_window, writes, max_cycles)
+        links = Counter(dict(input_links))
+        network.rr.update(rr)
+        model = f'bounded-packet-v0.4-input-window-{input_window}'
     schedules={task.tile_id:beats_for(task.m_local,task.k_local,tile_timing) for task in plan.tasks}
     positions={task.tile_id:0 for task in plan.tasks}
     release={node:beats[0][0] for node,beats in schedules.items()}
@@ -208,13 +238,12 @@ def bounded_estimate(plan,tile_timing,root_timing,*,beats_for,path_for,max_cycle
         if (network.done_count and len(finished)==len(plan.tasks) and
             all(done<=cycle for done in finished.values()) and network.idle() and
             all(endpoint.idle() for endpoint in endpoints.values())):
-            load,_,links=input_cost(plan,path_for)
             links.update(network.link_flits)
             return dict(cycles=load+network.cycle,input_cycles=load,
                 compute_gather_cycles=network.cycle,flit_hops=sum(links.values()),
                 peak_link_flits=max(links.values(),default=0),
                 endpoint_service_cycles=sum(endpoint.root.stats()['service_cycles'] for endpoint in endpoints.values()),
-                model='bounded-packet-v0.4',source_stall_cycles=source_stalls,
+                model=model,source_stall_cycles=source_stalls,
                 network_blocked_cycles=network.blocked_cycles,
                 max_router_flits=network.max_router_flits,max_ni_flits=network.max_ni_flits,
                 max_rx_slots=max(endpoint.root.stats()['max_rx_slots'] for endpoint in endpoints.values()))

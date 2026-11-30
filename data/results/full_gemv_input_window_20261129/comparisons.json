@@ -1,0 +1,56 @@
+[
+  {
+    "m": 161,
+    "k": 97,
+    "window": 1,
+    "baseline_total": 2611,
+    "noc_total": 2375,
+    "noc_speedup": 1.0993684210526316,
+    "winner": "noc-v04"
+  },
+  {
+    "m": 251,
+    "k": 127,
+    "window": 1,
+    "baseline_total": 3380,
+    "noc_total": 3218,
+    "noc_speedup": 1.050341827221877,
+    "winner": "noc-v04"
+  },
+  {
+    "m": 161,
+    "k": 97,
+    "window": 4,
+    "baseline_total": 893,
+    "noc_total": 873,
+    "noc_speedup": 1.0229095074455898,
+    "winner": "noc-v04"
+  },
+  {
+    "m": 251,
+    "k": 127,
+    "window": 4,
+    "baseline_total": 1170,
+    "noc_total": 1288,
+    "noc_speedup": 0.9083850931677019,
+    "winner": "unindp-compact"
+  },
+  {
+    "m": 161,
+    "k": 97,
+    "window": 8,
+    "baseline_total": 609,
+    "noc_total": 631,
+    "noc_speedup": 0.96513470681458,
+    "winner": "unindp-compact"
+  },
+  {
+    "m": 251,
+    "k": 127,
+    "window": 8,
+    "baseline_total": 806,
+    "noc_total": 978,
+    "noc_speedup": 0.8241308793456033,
+    "winner": "unindp-compact"
+  }
+]

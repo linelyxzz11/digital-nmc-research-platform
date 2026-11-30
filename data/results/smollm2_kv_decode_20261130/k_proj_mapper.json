@@ -1,0 +1,410 @@
+{
+  "selected": "5443909bff5fcbbbfc58135e5911f259600ce49546fd00e2d19bf66511024920",
+  "adapted_compact": "5443909bff5fcbbbfc58135e5911f259600ce49546fd00e2d19bf66511024920",
+  "candidates": [
+    {
+      "grid": [
+        1,
+        32
+      ],
+      "placement": "compact",
+      "reduction": "tree",
+      "sha": "5443909bff5fcbbbfc58135e5911f259600ce49546fd00e2d19bf66511024920",
+      "cycles": 1633,
+      "input": 489
+    },
+    {
+      "grid": [
+        1,
+        32
+      ],
+      "placement": "spread",
+      "reduction": "tree",
+      "sha": "73f5ccb05d36d6032d75bcaf9541dee5065a060c4e2d794afce976c9f12ee02f",
+      "cycles": 1711,
+      "input": 573
+    },
+    {
+      "grid": [
+        4,
+        8
+      ],
+      "placement": "compact",
+      "reduction": "tree",
+      "sha": "81999d095a3bcd47e34c60d482d9ad405686a93b6f72b055b71a2462b860f51c",
+      "cycles": 2694,
+      "input": 1711
+    },
+    {
+      "grid": [
+        4,
+        8
+      ],
+      "placement": "spread",
+      "reduction": "tree",
+      "sha": "cc16bd7519a1bea1d1d1316199de4204a4c3b7d46f3454d74605bc83cae425e6",
+      "cycles": 2979,
+      "input": 2003
+    },
+    {
+      "grid": [
+        4,
+        8
+      ],
+      "placement": "compact",
+      "reduction": "central",
+      "sha": "8550714881a0e62ea9dc5f19e2c33daeb92a29b6acf9ee652abd8f7f55aaf690",
+      "cycles": 3761,
+      "input": 1711
+    },
+    {
+      "grid": [
+        4,
+        8
+      ],
+      "placement": "spread",
+      "reduction": "central",
+      "sha": "b44e5b835fa9f1c2cc0d6000fc99f26549c5905362aed18603f7b0f74116fe4b",
+      "cycles": 4053,
+      "input": 2003
+    },
+    {
+      "grid": [
+        8,
+        4
+      ],
+      "placement": "compact",
+      "reduction": "tree",
+      "sha": "d68a6ba88e1fc70de435e9315a728d104a05df92d2dda3f3e870763363d43920",
+      "cycles": 4353,
+      "input": 3403
+    },
+    {
+      "grid": [
+        8,
+        4
+      ],
+      "placement": "compact",
+      "reduction": "central",
+      "sha": "db5e8dd8b9774862b551420da95e74bb6cc6b0183a1ae51e98af1db1347e4757",
+      "cycles": 4565,
+      "input": 3403
+    },
+    {
+      "grid": [
+        8,
+        4
+      ],
+      "placement": "spread",
+      "reduction": "tree",
+      "sha": "17fee9332616a19873af63f478ec0524c7a9fe8c5c8311cb509bf81cf67b0c37",
+      "cycles": 4930,
+      "input": 3983
+    },
+    {
+      "grid": [
+        8,
+        4
+      ],
+      "placement": "spread",
+      "reduction": "central",
+      "sha": "0f38d4cde4e8acf82310c4c321dfd32b09739075bfba894e2d323f2f6916e2da",
+      "cycles": 5145,
+      "input": 3983
+    },
+    {
+      "grid": [
+        1,
+        32
+      ],
+      "placement": "compact",
+      "reduction": "central",
+      "sha": "2a4637d0db9b92c93df70ee039f314b8444e033ba72c6a80792027552c66e9b0",
+      "cycles": 8245,
+      "input": 489
+    },
+    {
+      "grid": [
+        1,
+        32
+      ],
+      "placement": "spread",
+      "reduction": "central",
+      "sha": "b8f57759b3177aa36f15b7abcf32dac86f1353bdbe4cb8eabf8678472f65e47e",
+      "cycles": 8361,
+      "input": 573
+    }
+  ],
+  "rejected": [
+    {
+      "spec": {
+        "m": 192,
+        "k": 576,
+        "grid": [
+          1,
+          16
+        ],
+        "placement": "compact",
+        "reduction": "central",
+        "mesh_x": 8,
+        "mesh_y": 8,
+        "seed": 0
+      },
+      "reason": "Tile 1 weight_bytes=6912 exceeds 4096"
+    },
+    {
+      "spec": {
+        "m": 192,
+        "k": 576,
+        "grid": [
+          1,
+          16
+        ],
+        "placement": "compact",
+        "reduction": "tree",
+        "mesh_x": 8,
+        "mesh_y": 8,
+        "seed": 0
+      },
+      "reason": "Tile 1 weight_bytes=6912 exceeds 4096"
+    },
+    {
+      "spec": {
+        "m": 192,
+        "k": 576,
+        "grid": [
+          1,
+          16
+        ],
+        "placement": "spread",
+        "reduction": "central",
+        "mesh_x": 8,
+        "mesh_y": 8,
+        "seed": 0
+      },
+      "reason": "Tile 63 weight_bytes=6912 exceeds 4096"
+    },
+    {
+      "spec": {
+        "m": 192,
+        "k": 576,
+        "grid": [
+          1,
+          16
+        ],
+        "placement": "spread",
+        "reduction": "tree",
+        "mesh_x": 8,
+        "mesh_y": 8,
+        "seed": 0
+      },
+      "reason": "Tile 63 weight_bytes=6912 exceeds 4096"
+    },
+    {
+      "spec": {
+        "m": 192,
+        "k": 576,
+        "grid": [
+          16,
+          1
+        ],
+        "placement": "compact",
+        "reduction": "central",
+        "mesh_x": 8,
+        "mesh_y": 8,
+        "seed": 0
+      },
+      "reason": "Tile 1 weight_bytes=6912 exceeds 4096"
+    },
+    {
+      "spec": {
+        "m": 192,
+        "k": 576,
+        "grid": [
+          16,
+          1
+        ],
+        "placement": "compact",
+        "reduction": "tree",
+        "mesh_x": 8,
+        "mesh_y": 8,
+        "seed": 0
+      },
+      "reason": "Tile 1 weight_bytes=6912 exceeds 4096"
+    },
+    {
+      "spec": {
+        "m": 192,
+        "k": 576,
+        "grid": [
+          16,
+          1
+        ],
+        "placement": "spread",
+        "reduction": "central",
+        "mesh_x": 8,
+        "mesh_y": 8,
+        "seed": 0
+      },
+      "reason": "Tile 63 weight_bytes=6912 exceeds 4096"
+    },
+    {
+      "spec": {
+        "m": 192,
+        "k": 576,
+        "grid": [
+          16,
+          1
+        ],
+        "placement": "spread",
+        "reduction": "tree",
+        "mesh_x": 8,
+        "mesh_y": 8,
+        "seed": 0
+      },
+      "reason": "Tile 63 weight_bytes=6912 exceeds 4096"
+    },
+    {
+      "spec": {
+        "m": 192,
+        "k": 576,
+        "grid": [
+          4,
+          4
+        ],
+        "placement": "compact",
+        "reduction": "central",
+        "mesh_x": 8,
+        "mesh_y": 8,
+        "seed": 0
+      },
+      "reason": "Tile 1 weight_bytes=6912 exceeds 4096"
+    },
+    {
+      "spec": {
+        "m": 192,
+        "k": 576,
+        "grid": [
+          4,
+          4
+        ],
+        "placement": "compact",
+        "reduction": "tree",
+        "mesh_x": 8,
+        "mesh_y": 8,
+        "seed": 0
+      },
+      "reason": "Tile 1 weight_bytes=6912 exceeds 4096"
+    },
+    {
+      "spec": {
+        "m": 192,
+        "k": 576,
+        "grid": [
+          4,
+          4
+        ],
+        "placement": "spread",
+        "reduction": "central",
+        "mesh_x": 8,
+        "mesh_y": 8,
+        "seed": 0
+      },
+      "reason": "Tile 63 weight_bytes=6912 exceeds 4096"
+    },
+    {
+      "spec": {
+        "m": 192,
+        "k": 576,
+        "grid": [
+          4,
+          4
+        ],
+        "placement": "spread",
+        "reduction": "tree",
+        "mesh_x": 8,
+        "mesh_y": 8,
+        "seed": 0
+      },
+      "reason": "Tile 63 weight_bytes=6912 exceeds 4096"
+    },
+    {
+      "spec": {
+        "m": 192,
+        "k": 576,
+        "grid": [
+          32,
+          1
+        ],
+        "placement": "compact",
+        "reduction": "central",
+        "mesh_x": 8,
+        "mesh_y": 8,
+        "seed": 0
+      },
+      "reason": "Tile 1 weight_bytes=4608 exceeds 4096"
+    },
+    {
+      "spec": {
+        "m": 192,
+        "k": 576,
+        "grid": [
+          32,
+          1
+        ],
+        "placement": "compact",
+        "reduction": "tree",
+        "mesh_x": 8,
+        "mesh_y": 8,
+        "seed": 0
+      },
+      "reason": "Tile 1 weight_bytes=4608 exceeds 4096"
+    },
+    {
+      "spec": {
+        "m": 192,
+        "k": 576,
+        "grid": [
+          32,
+          1
+        ],
+        "placement": "spread",
+        "reduction": "central",
+        "mesh_x": 8,
+        "mesh_y": 8,
+        "seed": 0
+      },
+      "reason": "Tile 63 weight_bytes=4608 exceeds 4096"
+    },
+    {
+      "spec": {
+        "m": 192,
+        "k": 576,
+        "grid": [
+          32,
+          1
+        ],
+        "placement": "spread",
+        "reduction": "tree",
+        "mesh_x": 8,
+        "mesh_y": 8,
+        "seed": 0
+      },
+      "reason": "Tile 63 weight_bytes=4608 exceeds 4096"
+    }
+  ],
+  "ranking": [
+    "5443909bff5fcbbbfc58135e5911f259600ce49546fd00e2d19bf66511024920",
+    "73f5ccb05d36d6032d75bcaf9541dee5065a060c4e2d794afce976c9f12ee02f",
+    "81999d095a3bcd47e34c60d482d9ad405686a93b6f72b055b71a2462b860f51c",
+    "cc16bd7519a1bea1d1d1316199de4204a4c3b7d46f3454d74605bc83cae425e6",
+    "8550714881a0e62ea9dc5f19e2c33daeb92a29b6acf9ee652abd8f7f55aaf690",
+    "b44e5b835fa9f1c2cc0d6000fc99f26549c5905362aed18603f7b0f74116fe4b",
+    "d68a6ba88e1fc70de435e9315a728d104a05df92d2dda3f3e870763363d43920",
+    "db5e8dd8b9774862b551420da95e74bb6cc6b0183a1ae51e98af1db1347e4757",
+    "17fee9332616a19873af63f478ec0524c7a9fe8c5c8311cb509bf81cf67b0c37",
+    "0f38d4cde4e8acf82310c4c321dfd32b09739075bfba894e2d323f2f6916e2da",
+    "2a4637d0db9b92c93df70ee039f314b8444e033ba72c6a80792027552c66e9b0",
+    "b8f57759b3177aa36f15b7abcf32dac86f1353bdbe4cb8eabf8678472f65e47e"
+  ]
+}

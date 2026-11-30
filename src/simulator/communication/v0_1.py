@@ -549,9 +549,15 @@ class Mesh2x2:
             self.received_packets[tile].append(self.codec.unpack(tuple(assembly)) if self.codec else unpack_packet(tuple(assembly)))
             assembly.clear()
 
-    def step(self) -> None:
-        """Advance one clock using start-of-cycle ready/valid state."""
+    def step(self, *, registered_ni: bool = False) -> None:
+        """Advance one clock. Registered NI uses pre-edge router input credit.
+
+        A caller modeling an NI enqueue on this edge commits it after step(),
+        so that the newly enqueued flit cannot transfer on the same edge.
+        """
         self.cycle += 1
+        ni_ready = ([len(router.inputs["LOCAL"]) < self.fifo_depth for router in self.routers]
+                    if registered_ni else None)
         for router in self.routers:
             for queue in router.inputs.values():
                 self.max_occupancy = max(self.max_occupancy, len(queue))
@@ -605,7 +611,8 @@ class Mesh2x2:
         # NI-to-local-router transfer is not counted as a network hop.
         for tile, queue in enumerate(self.ni_injection):
             local_input = self.routers[tile].inputs["LOCAL"]
-            if queue and len(local_input) < self.fifo_depth:
+            ready = ni_ready[tile] if ni_ready is not None else len(local_input) < self.fifo_depth
+            if queue and ready:
                 local_input.append(queue.popleft())
             elif queue:
                 self.inject_stall_cycles[tile] += 1

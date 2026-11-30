@@ -72,6 +72,20 @@ def test_selected_mapper_plan_runs_and_matches_golden():
     assert exact.y == [sum(a*b for a,b in zip(row,x)) for row in W]
 
 
+def test_windowed_search_ranks_and_evaluates_with_the_same_input_timing():
+    W, x = workload(5, 19)
+    candidates = catalogue(5, 19, grids=((1, 4), (4, 1), (2, 2)), mesh_x=4, mesh_y=4)
+    plans = {plan.digest: plan for plan in candidates.plans}
+    result = search(5, 19, W, x, exact_budget=2, candidates=candidates, input_window=8)
+    for item in result.evaluated:
+        plan = plans[item['plan_sha256']]
+        run = run_grid(plan, W, x, input_window=8)
+        estimate = predict(plan, input_window=8)
+        assert item['cycles'] == run.cycles
+        assert estimate.input_cycles == run.phases['input_load']
+        assert estimate.input_cycles != predict(plan).input_cycles
+
+
 def test_invalid_budget_and_infeasible_fixed_policy_do_not_fallback():
     W,x = workload(5,19)
     with pytest.raises(ValueError,match='positive'):

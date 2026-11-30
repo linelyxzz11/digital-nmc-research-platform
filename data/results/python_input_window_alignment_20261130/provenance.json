@@ -1,0 +1,63 @@
+{
+  "rtl_evidence_sha256": "aa5ff34bc14cb7f6c45082624e5a373b8182c270d42a63d62d5afe2fa256cd63",
+  "source_sha256": {
+    "tools/experiments/compare_input_window.py": "859d4a0e0d57bb2d2cf555be5a602f6705fa435d3a66ce5ed84de40104c64752",
+    "src/simulator/system/input_window.py": "bece56a790d5604d2f9f58ce2a3e927afa238a41111aa77058baf4d4e0dc5a99",
+    "src/simulator/system/scalable.py": "6f5d65582f3b0351437a370ac672b4f0ebb3beeb35e4e0936b1043dfd48addfb",
+    "src/simulator/communication/v0_1.py": "bd113792345ab369b679372ec27acbd488496cbf05f52b00406631c20966a4e4"
+  },
+  "cases": 16,
+  "input_loads": 17,
+  "host_events": 2862,
+  "input_flits": 4293,
+  "rankings": [
+    {
+      "m": 161,
+      "k": 97,
+      "window": 1,
+      "winner": "noc-v04",
+      "python_gap_cycles": 235,
+      "rtl_gap_cycles": 236
+    },
+    {
+      "m": 161,
+      "k": 97,
+      "window": 4,
+      "winner": "noc-v04",
+      "python_gap_cycles": 19,
+      "rtl_gap_cycles": 20
+    },
+    {
+      "m": 161,
+      "k": 97,
+      "window": 8,
+      "winner": "unindp-compact",
+      "python_gap_cycles": 23,
+      "rtl_gap_cycles": 22
+    },
+    {
+      "m": 251,
+      "k": 127,
+      "window": 1,
+      "winner": "noc-v04",
+      "python_gap_cycles": 161,
+      "rtl_gap_cycles": 162
+    },
+    {
+      "m": 251,
+      "k": 127,
+      "window": 4,
+      "winner": "unindp-compact",
+      "python_gap_cycles": 119,
+      "rtl_gap_cycles": 118
+    },
+    {
+      "m": 251,
+      "k": 127,
+      "window": 8,
+      "winner": "unindp-compact",
+      "python_gap_cycles": 173,
+      "rtl_gap_cycles": 172
+    }
+  ]
+}

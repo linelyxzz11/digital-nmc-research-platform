@@ -1,0 +1,26 @@
+{
+  "base_commit": "8df41ff928014c3d044d52cb898bb9badc6092c7",
+  "source_sha256": {
+    "src/rtl/nmc_mesh/tb_nmc_mesh_system.sv": "96110cd5890fac7a256f0a7fd73f5b39b3d05962d5fa2cd1f4efa6def03af648",
+    "src/rtl/nmc_tile/nmc_mac4.sv": "e0d9b48b1d1a527b586ef3d76cac5798b73bf4943eda9991df9088c5c7539699",
+    "src/rtl/nmc_tile/nmc_tile_sram.sv": "4e3c1b2213815aaad9c3a39d0d6f718d74fb9d21754c552f8bf99ccaa3062ff7",
+    "src/rtl/nmc_tile/nmc_tile_compute.sv": "a5cb341883127c1ba7387210472b5de7bf3eb5943209884b8c3bd2f5c63d0a75",
+    "src/rtl/nmc_mesh/nmc_router.sv": "f8752745ec13d31acfcd342380cdfbbce59d740b8b1e692c2ed4f2c171d8c404",
+    "src/rtl/nmc_mesh/nmc_mesh.sv": "8d22f7ca73f98ef90bc1f9eb21a8b0b8cafdf1ff6b82a561098e8bc79ac0465f",
+    "src/rtl/nmc_mesh/nmc_packet_tx.sv": "670b4bb171f5cbb49647431826292781b51657f459676831f11d87f265575457",
+    "src/rtl/nmc_mesh/nmc_reduce.sv": "208b3bef036c0dcc9d040902d2d0a92ec4172a62b90edf4b05f4d1eae958cb37",
+    "src/rtl/nmc_mesh/nmc_mesh_system.sv": "1713092211042456f59482ea162be533a8648055da578b6157efa182e8e650fc"
+  },
+  "script_sha256": "f49cc018b7ea554b50f7225d0fe4c1ca72222a738aa4f535c528787b095c4f66",
+  "historical_evidence_sha256": "45ed90de90512a97c6180f065644c60212f307923ac392b5cb372f8e661cfe8c",
+  "generated_tb_sha256": {
+    "window_8/tb_full_gemv_window.sv": "dcb5db2da31bdf1dea066249076aa68d8d3ea7effe7693698fcf32a49648f099",
+    "window_1/tb_full_gemv_window.sv": "a33c41dafb4a339a30e78abfc5680e24f9f40feb6758b4435f504872ab10029b",
+    "window_4/tb_full_gemv_window.sv": "460f33ed7dd75edd76257e2d89c60b29c36dc88bf79a68340e38e4a3ea83733b"
+  },
+  "wall_seconds": 440.89711325001554,
+  "core_runs": 12,
+  "regression_runs": 4,
+  "contract": "Resident weights and configuration preloaded. Input MEM_WRITE through real NoC and SRAM, real MAC and reduction, Root0 commits, Done/localDone and idle. Host SRAM readback follows the timed window.",
+  "python_reference": "Existing serialized-input Python run_grid used for reference numerics and historical metadata. Windowed RTL is measured separately."
+}

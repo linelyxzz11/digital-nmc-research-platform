@@ -1,0 +1,939 @@
+[
+  {
+    "prompt": "What is the capital of France?",
+    "token_ids": {
+      "float": [
+        504,
+        3575,
+        282,
+        4649,
+        314,
+        7042,
+        30,
+        2
+      ],
+      "nmc": [
+        504,
+        3575,
+        282,
+        4649,
+        314,
+        7042,
+        30,
+        2
+      ]
+    },
+    "text": {
+      "float": "The capital of France is Paris.",
+      "nmc": "The capital of France is Paris."
+    },
+    "matched_prefix_steps": [
+      {
+        "top1_match": true,
+        "max_abs_logit": 0.0053119659423828125
+      },
+      {
+        "top1_match": true,
+        "max_abs_logit": 0.008007049560546875
+      },
+      {
+        "top1_match": true,
+        "max_abs_logit": 0.007430076599121094
+      },
+      {
+        "top1_match": true,
+        "max_abs_logit": 0.013524055480957031
+      },
+      {
+        "top1_match": true,
+        "max_abs_logit": 0.0047779083251953125
+      },
+      {
+        "top1_match": true,
+        "max_abs_logit": 0.009351730346679688
+      },
+      {
+        "top1_match": true,
+        "max_abs_logit": 0.008791923522949219
+      }
+    ],
+    "trace": [
+      {
+        "name": "k_proj",
+        "cycles": 1633,
+        "relative_l2": 0.007128581404685974
+      },
+      {
+        "name": "v_proj",
+        "cycles": 1633,
+        "relative_l2": 0.03080557845532894
+      },
+      {
+        "name": "k_proj",
+        "cycles": 1633,
+        "relative_l2": 0.013973655179142952
+      },
+      {
+        "name": "v_proj",
+        "cycles": 1633,
+        "relative_l2": 0.03708849847316742
+      },
+      {
+        "name": "k_proj",
+        "cycles": 1633,
+        "relative_l2": 0.006536099594086409
+      },
+      {
+        "name": "v_proj",
+        "cycles": 1633,
+        "relative_l2": 0.026758583262562752
+      },
+      {
+        "name": "k_proj",
+        "cycles": 1633,
+        "relative_l2": 0.009369063191115856
+      },
+      {
+        "name": "v_proj",
+        "cycles": 1633,
+        "relative_l2": 0.03354741632938385
+      },
+      {
+        "name": "k_proj",
+        "cycles": 1633,
+        "relative_l2": 0.009632524102926254
+      },
+      {
+        "name": "v_proj",
+        "cycles": 1633,
+        "relative_l2": 0.03312511369585991
+      },
+      {
+        "name": "k_proj",
+        "cycles": 1633,
+        "relative_l2": 0.012073317542672157
+      },
+      {
+        "name": "v_proj",
+        "cycles": 1633,
+        "relative_l2": 0.04569641873240471
+      },
+      {
+        "name": "k_proj",
+        "cycles": 1633,
+        "relative_l2": 0.004864256363362074
+      },
+      {
+        "name": "v_proj",
+        "cycles": 1633,
+        "relative_l2": 0.01660451479256153
+      }
+    ]
+  },
+  {
+    "prompt": "Translate the word water into Spanish.",
+    "token_ids": {
+      "float": [
+        788,
+        5071,
+        28,
+        260,
+        2229,
+        476,
+        3510,
+        18,
+        416,
+        325,
+        10938,
+        618,
+        260,
+        8715,
+        476,
+        83,
+        5415,
+        399,
+        81,
+        367,
+        303,
+        6160,
+        12504,
+        18,
+        355
+      ],
+      "nmc": [
+        788,
+        5071,
+        28,
+        260,
+        2229,
+        476,
+        3510,
+        18,
+        416,
+        325,
+        10938,
+        618,
+        260,
+        8715,
+        476,
+        83,
+        5415,
+        399,
+        81,
+        367,
+        303,
+        6160,
+        12504,
+        18,
+        355
+      ]
+    },
+    "text": {
+      "float": "In Spanish, the word \"water\" can be translated into the phrase \"c\u00e1nta de l\u00ednea\" or",
+      "nmc": "In Spanish, the word \"water\" can be translated into the phrase \"c\u00e1nta de l\u00ednea\" or"
+    },
+    "matched_prefix_steps": [
+      {
+        "top1_match": true,
+        "max_abs_logit": 0.01738452911376953
+      },
+      {
+        "top1_match": true,
+        "max_abs_logit": 0.011880874633789062
+      },
+      {
+        "top1_match": true,
+        "max_abs_logit": 0.010951995849609375
+      },
+      {
+        "top1_match": true,
+        "max_abs_logit": 0.008699417114257812
+      },
+      {
+        "top1_match": true,
+        "max_abs_logit": 0.0062427520751953125
+      },
+      {
+        "top1_match": true,
+        "max_abs_logit": 0.009284019470214844
+      },
+      {
+        "top1_match": true,
+        "max_abs_logit": 0.02733325958251953
+      },
+      {
+        "top1_match": true,
+        "max_abs_logit": 0.0130462646484375
+      },
+      {
+        "top1_match": true,
+        "max_abs_logit": 0.016923904418945312
+      },
+      {
+        "top1_match": true,
+        "max_abs_logit": 0.00972747802734375
+      },
+      {
+        "top1_match": true,
+        "max_abs_logit": 0.02534961700439453
+      },
+      {
+        "top1_match": true,
+        "max_abs_logit": 0.015018463134765625
+      },
+      {
+        "top1_match": true,
+        "max_abs_logit": 0.01485896110534668
+      },
+      {
+        "top1_match": true,
+        "max_abs_logit": 0.018262386322021484
+      },
+      {
+        "top1_match": true,
+        "max_abs_logit": 0.01148223876953125
+      },
+      {
+        "top1_match": true,
+        "max_abs_logit": 0.0358576774597168
+      },
+      {
+        "top1_match": true,
+        "max_abs_logit": 0.14743328094482422
+      },
+      {
+        "top1_match": true,
+        "max_abs_logit": 0.10365772247314453
+      },
+      {
+        "top1_match": true,
+        "max_abs_logit": 0.09770512580871582
+      },
+      {
+        "top1_match": true,
+        "max_abs_logit": 0.09679341316223145
+      },
+      {
+        "top1_match": true,
+        "max_abs_logit": 0.09003829956054688
+      },
+      {
+        "top1_match": true,
+        "max_abs_logit": 0.12476253509521484
+      },
+      {
+        "top1_match": true,
+        "max_abs_logit": 0.06488513946533203
+      },
+      {
+        "top1_match": true,
+        "max_abs_logit": 0.025861263275146484
+      }
+    ],
+    "trace": [
+      {
+        "name": "k_proj",
+        "cycles": 1633,
+        "relative_l2": 0.008892426267266273
+      },
+      {
+        "name": "v_proj",
+        "cycles": 1633,
+        "relative_l2": 0.03483319282531738
+      },
+      {
+        "name": "k_proj",
+        "cycles": 1633,
+        "relative_l2": 0.013159350492060184
+      },
+      {
+        "name": "v_proj",
+        "cycles": 1633,
+        "relative_l2": 0.06550328433513641
+      },
+      {
+        "name": "k_proj",
+        "cycles": 1633,
+        "relative_l2": 0.005127483047544956
+      },
+      {
+        "name": "v_proj",
+        "cycles": 1633,
+        "relative_l2": 0.020002560690045357
+      },
+      {
+        "name": "k_proj",
+        "cycles": 1633,
+        "relative_l2": 0.013060019351541996
+      },
+      {
+        "name": "v_proj",
+        "cycles": 1633,
+        "relative_l2": 0.03133757784962654
+      },
+      {
+        "name": "k_proj",
+        "cycles": 1633,
+        "relative_l2": 0.010819276794791222
+      },
+      {
+        "name": "v_proj",
+        "cycles": 1633,
+        "relative_l2": 0.029668115079402924
+      },
+      {
+        "name": "k_proj",
+        "cycles": 1633,
+        "relative_l2": 0.006969559006392956
+      },
+      {
+        "name": "v_proj",
+        "cycles": 1633,
+        "relative_l2": 0.03045502118766308
+      },
+      {
+        "name": "k_proj",
+        "cycles": 1633,
+        "relative_l2": 0.017702355980873108
+      },
+      {
+        "name": "v_proj",
+        "cycles": 1633,
+        "relative_l2": 0.04842512682080269
+      },
+      {
+        "name": "k_proj",
+        "cycles": 1633,
+        "relative_l2": 0.011445646174252033
+      },
+      {
+        "name": "v_proj",
+        "cycles": 1633,
+        "relative_l2": 0.039440758526325226
+      },
+      {
+        "name": "k_proj",
+        "cycles": 1633,
+        "relative_l2": 0.008225363679230213
+      },
+      {
+        "name": "v_proj",
+        "cycles": 1633,
+        "relative_l2": 0.02726278267800808
+      },
+      {
+        "name": "k_proj",
+        "cycles": 1633,
+        "relative_l2": 0.011367728933691978
+      },
+      {
+        "name": "v_proj",
+        "cycles": 1633,
+        "relative_l2": 0.04253422096371651
+      },
+      {
+        "name": "k_proj",
+        "cycles": 1633,
+        "relative_l2": 0.014838209375739098
+      },
+      {
+        "name": "v_proj",
+        "cycles": 1633,
+        "relative_l2": 0.061510588973760605
+      },
+      {
+        "name": "k_proj",
+        "cycles": 1633,
+        "relative_l2": 0.011238052509725094
+      },
+      {
+        "name": "v_proj",
+        "cycles": 1633,
+        "relative_l2": 0.034744612872600555
+      },
+      {
+        "name": "k_proj",
+        "cycles": 1633,
+        "relative_l2": 0.013060019351541996
+      },
+      {
+        "name": "v_proj",
+        "cycles": 1633,
+        "relative_l2": 0.03133757784962654
+      },
+      {
+        "name": "k_proj",
+        "cycles": 1633,
+        "relative_l2": 0.011505823582410812
+      },
+      {
+        "name": "v_proj",
+        "cycles": 1633,
+        "relative_l2": 0.04423387721180916
+      },
+      {
+        "name": "k_proj",
+        "cycles": 1633,
+        "relative_l2": 0.006969559006392956
+      },
+      {
+        "name": "v_proj",
+        "cycles": 1633,
+        "relative_l2": 0.03045502118766308
+      },
+      {
+        "name": "k_proj",
+        "cycles": 1633,
+        "relative_l2": 0.010370447300374508
+      },
+      {
+        "name": "v_proj",
+        "cycles": 1633,
+        "relative_l2": 0.029841328039765358
+      },
+      {
+        "name": "k_proj",
+        "cycles": 1633,
+        "relative_l2": 0.012410629540681839
+      },
+      {
+        "name": "v_proj",
+        "cycles": 1633,
+        "relative_l2": 0.03275643289089203
+      },
+      {
+        "name": "k_proj",
+        "cycles": 1633,
+        "relative_l2": 0.01638627238571644
+      },
+      {
+        "name": "v_proj",
+        "cycles": 1633,
+        "relative_l2": 0.03906804323196411
+      },
+      {
+        "name": "k_proj",
+        "cycles": 1633,
+        "relative_l2": 0.010030963458120823
+      },
+      {
+        "name": "v_proj",
+        "cycles": 1633,
+        "relative_l2": 0.027988476678729057
+      },
+      {
+        "name": "k_proj",
+        "cycles": 1633,
+        "relative_l2": 0.0109869334846735
+      },
+      {
+        "name": "v_proj",
+        "cycles": 1633,
+        "relative_l2": 0.03478178009390831
+      },
+      {
+        "name": "k_proj",
+        "cycles": 1633,
+        "relative_l2": 0.008081082254648209
+      },
+      {
+        "name": "v_proj",
+        "cycles": 1633,
+        "relative_l2": 0.026235295459628105
+      },
+      {
+        "name": "k_proj",
+        "cycles": 1633,
+        "relative_l2": 0.01231653243303299
+      },
+      {
+        "name": "v_proj",
+        "cycles": 1633,
+        "relative_l2": 0.03761300444602966
+      },
+      {
+        "name": "k_proj",
+        "cycles": 1633,
+        "relative_l2": 0.02579486183822155
+      },
+      {
+        "name": "v_proj",
+        "cycles": 1633,
+        "relative_l2": 0.061330828815698624
+      },
+      {
+        "name": "k_proj",
+        "cycles": 1633,
+        "relative_l2": 0.011445646174252033
+      },
+      {
+        "name": "v_proj",
+        "cycles": 1633,
+        "relative_l2": 0.039440758526325226
+      }
+    ]
+  },
+  {
+    "prompt": "Name one advantage of local processing.",
+    "token_ids": {
+      "float": [
+        2705,
+        5163,
+        282,
+        1679,
+        4604,
+        314,
+        338,
+        357,
+        2518,
+        327,
+        5331,
+        284,
+        540,
+        3758,
+        4604,
+        282,
+        940,
+        28,
+        527,
+        416,
+        325,
+        6534,
+        327,
+        4554,
+        338
+      ],
+      "nmc": [
+        2705,
+        5163,
+        282,
+        1679,
+        4604,
+        314,
+        338,
+        357,
+        2518,
+        327,
+        5331,
+        284,
+        540,
+        3758,
+        4604,
+        282,
+        940,
+        28,
+        527,
+        416,
+        325,
+        6534,
+        327,
+        4554,
+        338
+      ]
+    },
+    "text": {
+      "float": "One advantage of local processing is that it allows for faster and more efficient processing of data, which can be beneficial for businesses that",
+      "nmc": "One advantage of local processing is that it allows for faster and more efficient processing of data, which can be beneficial for businesses that"
+    },
+    "matched_prefix_steps": [
+      {
+        "top1_match": true,
+        "max_abs_logit": 0.00441741943359375
+      },
+      {
+        "top1_match": true,
+        "max_abs_logit": 0.010718345642089844
+      },
+      {
+        "top1_match": true,
+        "max_abs_logit": 0.003025531768798828
+      },
+      {
+        "top1_match": true,
+        "max_abs_logit": 0.013049125671386719
+      },
+      {
+        "top1_match": true,
+        "max_abs_logit": 0.016344070434570312
+      },
+      {
+        "top1_match": true,
+        "max_abs_logit": 0.012685775756835938
+      },
+      {
+        "top1_match": true,
+        "max_abs_logit": 0.01153421401977539
+      },
+      {
+        "top1_match": true,
+        "max_abs_logit": 0.007872343063354492
+      },
+      {
+        "top1_match": true,
+        "max_abs_logit": 0.019269943237304688
+      },
+      {
+        "top1_match": true,
+        "max_abs_logit": 0.011455059051513672
+      },
+      {
+        "top1_match": true,
+        "max_abs_logit": 0.011909246444702148
+      },
+      {
+        "top1_match": true,
+        "max_abs_logit": 0.015841960906982422
+      },
+      {
+        "top1_match": true,
+        "max_abs_logit": 0.014150619506835938
+      },
+      {
+        "top1_match": true,
+        "max_abs_logit": 0.01730060577392578
+      },
+      {
+        "top1_match": true,
+        "max_abs_logit": 0.03169059753417969
+      },
+      {
+        "top1_match": true,
+        "max_abs_logit": 0.015118837356567383
+      },
+      {
+        "top1_match": true,
+        "max_abs_logit": 0.023122310638427734
+      },
+      {
+        "top1_match": true,
+        "max_abs_logit": 0.02008533477783203
+      },
+      {
+        "top1_match": true,
+        "max_abs_logit": 0.010479927062988281
+      },
+      {
+        "top1_match": true,
+        "max_abs_logit": 0.012907028198242188
+      },
+      {
+        "top1_match": true,
+        "max_abs_logit": 0.0214996337890625
+      },
+      {
+        "top1_match": true,
+        "max_abs_logit": 0.019067764282226562
+      },
+      {
+        "top1_match": true,
+        "max_abs_logit": 0.02463054656982422
+      },
+      {
+        "top1_match": true,
+        "max_abs_logit": 0.020791053771972656
+      }
+    ],
+    "trace": [
+      {
+        "name": "k_proj",
+        "cycles": 1633,
+        "relative_l2": 0.011443725787103176
+      },
+      {
+        "name": "v_proj",
+        "cycles": 1633,
+        "relative_l2": 0.040071744471788406
+      },
+      {
+        "name": "k_proj",
+        "cycles": 1633,
+        "relative_l2": 0.015498080290853977
+      },
+      {
+        "name": "v_proj",
+        "cycles": 1633,
+        "relative_l2": 0.047987163066864014
+      },
+      {
+        "name": "k_proj",
+        "cycles": 1633,
+        "relative_l2": 0.006536099594086409
+      },
+      {
+        "name": "v_proj",
+        "cycles": 1633,
+        "relative_l2": 0.026758583262562752
+      },
+      {
+        "name": "k_proj",
+        "cycles": 1633,
+        "relative_l2": 0.009744226932525635
+      },
+      {
+        "name": "v_proj",
+        "cycles": 1633,
+        "relative_l2": 0.03925101459026337
+      },
+      {
+        "name": "k_proj",
+        "cycles": 1633,
+        "relative_l2": 0.020914876833558083
+      },
+      {
+        "name": "v_proj",
+        "cycles": 1633,
+        "relative_l2": 0.08352871239185333
+      },
+      {
+        "name": "k_proj",
+        "cycles": 1633,
+        "relative_l2": 0.009632524102926254
+      },
+      {
+        "name": "v_proj",
+        "cycles": 1633,
+        "relative_l2": 0.03312511369585991
+      },
+      {
+        "name": "k_proj",
+        "cycles": 1633,
+        "relative_l2": 0.005222389008849859
+      },
+      {
+        "name": "v_proj",
+        "cycles": 1633,
+        "relative_l2": 0.02510942704975605
+      },
+      {
+        "name": "k_proj",
+        "cycles": 1633,
+        "relative_l2": 0.010658650659024715
+      },
+      {
+        "name": "v_proj",
+        "cycles": 1633,
+        "relative_l2": 0.025632847100496292
+      },
+      {
+        "name": "k_proj",
+        "cycles": 1633,
+        "relative_l2": 0.01182511541992426
+      },
+      {
+        "name": "v_proj",
+        "cycles": 1633,
+        "relative_l2": 0.06076933816075325
+      },
+      {
+        "name": "k_proj",
+        "cycles": 1633,
+        "relative_l2": 0.006007930729538202
+      },
+      {
+        "name": "v_proj",
+        "cycles": 1633,
+        "relative_l2": 0.026907537132501602
+      },
+      {
+        "name": "k_proj",
+        "cycles": 1633,
+        "relative_l2": 0.018168194219470024
+      },
+      {
+        "name": "v_proj",
+        "cycles": 1633,
+        "relative_l2": 0.06587732583284378
+      },
+      {
+        "name": "k_proj",
+        "cycles": 1633,
+        "relative_l2": 0.00912434421479702
+      },
+      {
+        "name": "v_proj",
+        "cycles": 1633,
+        "relative_l2": 0.03336505591869354
+      },
+      {
+        "name": "k_proj",
+        "cycles": 1633,
+        "relative_l2": 0.009383246302604675
+      },
+      {
+        "name": "v_proj",
+        "cycles": 1633,
+        "relative_l2": 0.03219740837812424
+      },
+      {
+        "name": "k_proj",
+        "cycles": 1633,
+        "relative_l2": 0.014712991192936897
+      },
+      {
+        "name": "v_proj",
+        "cycles": 1633,
+        "relative_l2": 0.06094196438789368
+      },
+      {
+        "name": "k_proj",
+        "cycles": 1633,
+        "relative_l2": 0.020914876833558083
+      },
+      {
+        "name": "v_proj",
+        "cycles": 1633,
+        "relative_l2": 0.08352871239185333
+      },
+      {
+        "name": "k_proj",
+        "cycles": 1633,
+        "relative_l2": 0.006536099594086409
+      },
+      {
+        "name": "v_proj",
+        "cycles": 1633,
+        "relative_l2": 0.026758583262562752
+      },
+      {
+        "name": "k_proj",
+        "cycles": 1633,
+        "relative_l2": 0.008014381863176823
+      },
+      {
+        "name": "v_proj",
+        "cycles": 1633,
+        "relative_l2": 0.026071371510624886
+      },
+      {
+        "name": "k_proj",
+        "cycles": 1633,
+        "relative_l2": 0.005127483047544956
+      },
+      {
+        "name": "v_proj",
+        "cycles": 1633,
+        "relative_l2": 0.020002560690045357
+      },
+      {
+        "name": "k_proj",
+        "cycles": 1633,
+        "relative_l2": 0.00574476970359683
+      },
+      {
+        "name": "v_proj",
+        "cycles": 1633,
+        "relative_l2": 0.024768149480223656
+      },
+      {
+        "name": "k_proj",
+        "cycles": 1633,
+        "relative_l2": 0.008225363679230213
+      },
+      {
+        "name": "v_proj",
+        "cycles": 1633,
+        "relative_l2": 0.02726278267800808
+      },
+      {
+        "name": "k_proj",
+        "cycles": 1633,
+        "relative_l2": 0.011367728933691978
+      },
+      {
+        "name": "v_proj",
+        "cycles": 1633,
+        "relative_l2": 0.04253422096371651
+      },
+      {
+        "name": "k_proj",
+        "cycles": 1633,
+        "relative_l2": 0.01601441577076912
+      },
+      {
+        "name": "v_proj",
+        "cycles": 1633,
+        "relative_l2": 0.05998523160815239
+      },
+      {
+        "name": "k_proj",
+        "cycles": 1633,
+        "relative_l2": 0.006007930729538202
+      },
+      {
+        "name": "v_proj",
+        "cycles": 1633,
+        "relative_l2": 0.026907537132501602
+      },
+      {
+        "name": "k_proj",
+        "cycles": 1633,
+        "relative_l2": 0.011173635721206665
+      },
+      {
+        "name": "v_proj",
+        "cycles": 1633,
+        "relative_l2": 0.04157331958413124
+      }
+    ]
+  }
+]

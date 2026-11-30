@@ -1,0 +1,94 @@
+{
+  "k_proj": {
+    "mapper": {
+      "selected": {
+        "rtl": 1640,
+        "python_window8": 1633,
+        "input": 489,
+        "kernel": 1151,
+        "acks": 160,
+        "wx_sha256": "f37494387f1bb75bafa3e8cc2031ef924ac27b5047bb3234a1d138514368bed5"
+      },
+      "fixed": {
+        "rtl": 2700,
+        "python_window8": 2694,
+        "input": 1711,
+        "kernel": 989,
+        "acks": 576,
+        "wx_sha256": "f37494387f1bb75bafa3e8cc2031ef924ac27b5047bb3234a1d138514368bed5"
+      }
+    },
+    "matched_architecture": {
+      "central": {
+        "cycles": 10024,
+        "flit_hops": 99864,
+        "weight_payload_bytes": 147456
+      },
+      "nmc": {
+        "cycles": 5946,
+        "flit_hops": 21756,
+        "weight_payload_bytes": 0
+      }
+    }
+  },
+  "v_proj": {
+    "mapper": {
+      "selected": {
+        "rtl": 1640,
+        "python_window8": 1633,
+        "input": 489,
+        "kernel": 1151,
+        "acks": 160,
+        "wx_sha256": "1f3ccac180d7985ad0e4a1f598e90b88bec27b88db87999b88d2df7a0742dddf"
+      },
+      "fixed": {
+        "rtl": 2700,
+        "python_window8": 2694,
+        "input": 1711,
+        "kernel": 989,
+        "acks": 576,
+        "wx_sha256": "1f3ccac180d7985ad0e4a1f598e90b88bec27b88db87999b88d2df7a0742dddf"
+      }
+    },
+    "matched_architecture": {
+      "central": {
+        "cycles": 10024,
+        "flit_hops": 99864,
+        "weight_payload_bytes": 147456
+      },
+      "nmc": {
+        "cycles": 5946,
+        "flit_hops": 21756,
+        "weight_payload_bytes": 0
+      }
+    }
+  },
+  "decode": {
+    "steps": 55,
+    "projections": 110,
+    "matched_token_ids": 55,
+    "error": {
+      "k_proj": {
+        "mean": 0.010977833108468489,
+        "maximum": 0.02579486183822155
+      },
+      "v_proj": {
+        "mean": 0.038278947194868865,
+        "maximum": 0.08352871239185333
+      }
+    }
+  },
+  "checkpoint": {
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "sha256": "5af571cbf074e6d21a03528d2330792e532ca608f24ac70a143f6b369968ab8c"
+  },
+  "source_sha256": {
+    "smollm2_decode.py": "0d496541ba61d63fbf1ec389eee3b19b8e67b665c9b6fa82f929d8c5e6bb539c",
+    "smollm2_campaign.py": "9fcc14bdc11f073d8d8a3ad08b997095196dcb95079b4c0b6142918dc8d92aae",
+    "run_mesh_rtl.py": "bcafa8b0819992b4ff445c0c2222ee0dd968d5d9efc6513fb6195349df643b71",
+    "smollm2_projection.py": "2ed26d7f5772e3661198238f4651d39f0b8c504200e7f0c956d9a4be926e11bb",
+    "central_comparison.py": "12d6c96896cdcf8556e0b915a718ea2ef182ab2a45c0f9969f57f13e9a3c56a9",
+    "mapping_search.py": "347faaab87cead332f90b4259978a2395cdebf14144baf5432d3fbd9c0bf3f86",
+    "input_window.py": "bece56a790d5604d2f9f58ce2a3e927afa238a41111aa77058baf4d4e0dc5a99"
+  }
+}

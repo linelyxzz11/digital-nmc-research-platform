@@ -73,8 +73,11 @@ def _isolated_beats(m, k, timing):
 
 
 def clear_prediction_cache():
-    """Give each separately timed policy the same cold isolated-Tile cache."""
+    """Give each separately timed policy a cold Tile and input timing cache."""
+    from compiler.bounded_predictor import windowed_input_state
+
     _isolated_beats.cache_clear()
+    windowed_input_state.cache_clear()
 
 
 def xy_path(source, destination, width):
@@ -200,12 +203,15 @@ def predict_v03(plan, *, communication=True, tile_timing=TileComputeConfig(),
 
 
 def predict(plan, *, communication=True, tile_timing=TileComputeConfig(),
-            root_timing=RootTiming()):
+            root_timing=RootTiming(), input_window=None):
+    if input_window is not None and (type(input_window) is not int or input_window < 1):
+        raise ValueError('input_window must be a positive packet count')
     if not communication:
         return predict_v03(plan,communication=False,tile_timing=tile_timing,root_timing=root_timing)
     from compiler.bounded_predictor import bounded_estimate
     return Estimate(**bounded_estimate(plan,tile_timing,root_timing,
-                                      beats_for=_isolated_beats,path_for=xy_path))
+                                      beats_for=_isolated_beats,path_for=xy_path,
+                                      input_window=input_window))
 
 
 @dataclass
@@ -233,12 +239,15 @@ class SearchResult:
 
 def search(m, k, matrix, vector, *, policy='noc', exact_budget=4,
            tile_timing=TileComputeConfig(), root_timing=RootTiming(),
-           candidates=None, evaluator=None, **catalogue_options):
+           candidates=None, evaluator=None, input_window=None, **catalogue_options):
     """Rank without result labels, then evaluate at most exact_budget plans.
 
     unindp-adapted retains full-PU pruning and predictor -> top-K -> exact
     selection; its SRAM access predictor replaces the inapplicable DRAM one.
     noc uses the same catalogue, same hardware and same exact-evaluation budget.
+
+    input_window selects matching input timing for the communication predictor
+    and default exact evaluator. A custom evaluator must use the same protocol.
     """
     if policy not in ('noc','unindp-adapted','fixed-k','fixed-row'):
         raise ValueError('unknown mapping policy')
@@ -263,14 +272,15 @@ def search(m, k, matrix, vector, *, policy='noc', exact_budget=4,
     generation = time.perf_counter()-started
     started = time.perf_counter()
     scored = [(predict(plan,communication=policy!='unindp-adapted',
-                       tile_timing=tile_timing,root_timing=root_timing),plan) for plan in eligible]
+                       tile_timing=tile_timing,root_timing=root_timing,
+                       input_window=input_window),plan) for plan in eligible]
     scored.sort(key=lambda item:(item[0].cycles,item[1].digest))
     ranking = [dict(plan_sha256=plan.digest,estimate=vars(estimate)) for estimate,plan in scored]
     prediction = time.perf_counter()-started
     if evaluator is None:
         from simulator.system.scalable import run_grid
         evaluator = lambda plan:run_grid(plan,matrix,vector,tile_timing=tile_timing,
-                                       root_timing=root_timing)
+                                       root_timing=root_timing,input_window=input_window)
     started = time.perf_counter()
     evaluated = []
     for _,plan in scored[:exact_budget]:

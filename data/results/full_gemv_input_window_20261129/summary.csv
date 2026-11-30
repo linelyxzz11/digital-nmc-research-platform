@@ -1,0 +1,13 @@
+name,m,k,policy,window,input_cycles,kernel_cycles,total_cycles,peak_outstanding,numeric_match,wire_packets_match,root_commits_exact,wall_seconds,path
+gemv_161x97_unindp-compact_s20261031,161,97,unindp-compact,1,2313,298,2611,1,True,True,True,25.194350792007754,window_1/gemv_161x97_unindp-compact_s20261031
+gemv_161x97_noc-v04_s20261031,161,97,noc-v04,1,2021,354,2375,1,True,True,True,24.237058833998162,window_1/gemv_161x97_noc-v04_s20261031
+gemv_251x127_unindp-compact_s20261031,251,127,unindp-compact,1,2969,411,3380,1,True,True,True,47.2786387919914,window_1/gemv_251x127_unindp-compact_s20261031
+gemv_251x127_noc-v04_s20261031,251,127,noc-v04,1,2593,625,3218,1,True,True,True,46.36606691699126,window_1/gemv_251x127_noc-v04_s20261031
+gemv_161x97_unindp-compact_s20261031,161,97,unindp-compact,4,595,298,893,4,True,True,True,23.08787337501417,window_4/gemv_161x97_unindp-compact_s20261031
+gemv_161x97_noc-v04_s20261031,161,97,noc-v04,4,519,354,873,4,True,True,True,22.477708916994743,window_4/gemv_161x97_noc-v04_s20261031
+gemv_251x127_unindp-compact_s20261031,251,127,unindp-compact,4,759,411,1170,4,True,True,True,44.37665033299709,window_4/gemv_251x127_unindp-compact_s20261031
+gemv_251x127_noc-v04_s20261031,251,127,noc-v04,4,663,625,1288,4,True,True,True,43.875336708006216,window_4/gemv_251x127_noc-v04_s20261031
+gemv_161x97_unindp-compact_s20261031,161,97,unindp-compact,8,311,298,609,8,True,True,True,22.659701707976637,window_8/gemv_161x97_unindp-compact_s20261031
+gemv_161x97_noc-v04_s20261031,161,97,noc-v04,8,277,354,631,8,True,True,True,22.070058042008895,window_8/gemv_161x97_noc-v04_s20261031
+gemv_251x127_unindp-compact_s20261031,251,127,unindp-compact,8,395,411,806,8,True,True,True,44.4071019589901,window_8/gemv_251x127_unindp-compact_s20261031
+gemv_251x127_noc-v04_s20261031,251,127,noc-v04,8,353,625,978,8,True,True,True,43.43202945799567,window_8/gemv_251x127_noc-v04_s20261031

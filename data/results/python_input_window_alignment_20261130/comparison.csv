@@ -1,0 +1,17 @@
+name,m,k,policy,window,input_loads_checked,input_packets,peak_outstanding,host_events,input_flits,input_trace_match,output_match,python_input_cycles,rtl_input_cycles,python_kernel_cycles,rtl_kernel_cycles,python_total_cycles,rtl_total_cycles,total_delta_python_minus_rtl
+gemv_161x97_noc-v04_s20261031,161,97,noc-v04,1,1,100,1,200,300,True,True,2021,2021,349,354,2370,2375,-5
+gemv_161x97_unindp-compact_s20261031,161,97,unindp-compact,1,1,100,1,200,300,True,True,2313,2313,292,298,2605,2611,-6
+gemv_251x127_noc-v04_s20261031,251,127,noc-v04,1,1,128,1,256,384,True,True,2593,2593,620,625,3213,3218,-5
+gemv_251x127_unindp-compact_s20261031,251,127,unindp-compact,1,1,128,1,256,384,True,True,2969,2969,405,411,3374,3380,-6
+gemv_161x97_noc-v04_s20261031,161,97,noc-v04,4,1,100,4,200,300,True,True,519,519,349,354,868,873,-5
+gemv_161x97_unindp-compact_s20261031,161,97,unindp-compact,4,1,100,4,200,300,True,True,595,595,292,298,887,893,-6
+gemv_251x127_noc-v04_s20261031,251,127,noc-v04,4,1,128,4,256,384,True,True,663,663,620,625,1283,1288,-5
+gemv_251x127_unindp-compact_s20261031,251,127,unindp-compact,4,1,128,4,256,384,True,True,759,759,405,411,1164,1170,-6
+backpressure,32,32,,8,1,16,8,32,48,True,True,71,71,560,563,631,634,-3
+gemv_161x97_noc-v04_s20261031,161,97,noc-v04,8,1,100,8,200,300,True,True,277,277,349,354,626,631,-5
+gemv_161x97_unindp-compact_s20261031,161,97,unindp-compact,8,1,100,8,200,300,True,True,311,311,292,298,603,609,-6
+gemv_251x127_noc-v04_s20261031,251,127,noc-v04,8,1,128,8,256,384,True,True,353,353,620,625,973,978,-5
+gemv_251x127_unindp-compact_s20261031,251,127,unindp-compact,8,1,128,8,256,384,True,True,395,395,405,411,800,806,-6
+reset_in_flight,32,32,,8,2,16,8,64,96,True,True,71,71,266,271,337,342,-5
+signed_tail_k_high_id,5,19,,8,1,7,7,14,21,True,True,52,52,57,61,109,113,-4
+signed_tail_row_high_id,13,7,,8,1,8,8,16,24,True,True,52,52,33,37,85,89,-4

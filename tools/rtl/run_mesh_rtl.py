@@ -76,21 +76,26 @@ def inputs_for(plan,vector):
     return result
 
 
-def prepare(item,directory):
+def prepare(item,directory,*,operands=None):
     directory.mkdir(parents=True,exist_ok=True)
     plan = map_grid(**{key:item[key] for key in ('m','k','grid','reduction','placement')})
     if item.get('expected_plan_sha256') and plan.digest!=item['expected_plan_sha256']:
         raise ValueError('plan differs from the historical selection')
-    rng = random.Random(item['workload_seed']+item['m']*65537+item['k'] if 'workload_seed' in item else 20261028+item['m']+item['k'])
-    matrix = [[rng.randint(-128,127) for _ in range(item['k'])] for _ in range(item['m'])]
-    vector = [rng.randint(-128,127) for _ in range(item['k'])]
-    if item['name'].startswith('hand_'):
-        matrix = [[1,2,3],[-1,2,0],[4,-2,1],[0,0,-3],[7,1,-1]]
-        vector = [2,-1,3]
-    if item.get('pattern')=='signed_edges':
-        values=(-128,127,0,-1)
-        matrix=[[values[(r+c)%4] for c in range(item['k'])] for r in range(item['m'])]
-        vector=[values[c%4] for c in range(item['k'])]
+    if operands is not None:
+        matrix, vector = operands
+        if len(matrix) != item['m'] or len(vector) != item['k'] or any(len(row) != len(vector) for row in matrix):
+            raise ValueError('external operands must match the plan dimensions')
+    else:
+        rng = random.Random(item['workload_seed']+item['m']*65537+item['k'] if 'workload_seed' in item else 20261028+item['m']+item['k'])
+        matrix = [[rng.randint(-128,127) for _ in range(item['k'])] for _ in range(item['m'])]
+        vector = [rng.randint(-128,127) for _ in range(item['k'])]
+        if item['name'].startswith('hand_'):
+            matrix = [[1,2,3],[-1,2,0],[4,-2,1],[0,0,-3],[7,1,-1]]
+            vector = [2,-1,3]
+        if item.get('pattern')=='signed_edges':
+            values=(-128,127,0,-1)
+            matrix=[[values[(r+c)%4] for c in range(item['k'])] for r in range(item['m'])]
+            vector=[values[c%4] for c in range(item['k'])]
     workload=dict(W=matrix,x=vector)
     workload_hash=json_hash(workload)
     if item.get('historical_workload_sha256') and workload_hash!=item['historical_workload_sha256']:
