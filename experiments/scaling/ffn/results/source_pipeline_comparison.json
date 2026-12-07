@@ -1,0 +1,53 @@
+{
+  "central": {
+    "previous_cycles": 579190,
+    "pipelined_cycles": 485803,
+    "saved_cycles": 93387,
+    "saved_percent": 16.123724511818228,
+    "previous_weight_wait": 498239,
+    "pipelined_weight_wait": 404852,
+    "source_bytes": 2654208,
+    "flit_hops": 2286144,
+    "same_output_sha256": {
+      "gate": "8c78c0db765e1722b598064e05d99475fb44327d585b6a0819619e71e8cc037b",
+      "up": "af09dfc6cf65301100061fed6d505ddbcd42f0b7839c1a32c5015a0556a68868",
+      "down": "d018d5c519ded0b4796955f3e660c9c750b5c3e5a63310eb8a255dbb2580f259"
+    },
+    "source_limit_bytes_per_cycle": 8,
+    "source_staging_payload_bytes": 24,
+    "packet_gap_cycles": {
+      "2": 129625,
+      "4": 36238
+    },
+    "fraction_at_two_cycles": 0.7815184821207865,
+    "conditional_30_layer_ms_saved_at_500MHz": 5.60322
+  },
+  "combined": {
+    "previous_cycles": 542266,
+    "pipelined_cycles": 413279,
+    "saved_cycles": 128987,
+    "saved_percent": 23.786665584786803,
+    "previous_weight_wait": 461307,
+    "pipelined_weight_wait": 332304,
+    "source_bytes": 2654208,
+    "flit_hops": 1404864,
+    "same_output_sha256": {
+      "gate": "8c78c0db765e1722b598064e05d99475fb44327d585b6a0819619e71e8cc037b",
+      "up": "af09dfc6cf65301100061fed6d505ddbcd42f0b7839c1a32c5015a0556a68868",
+      "down": "d018d5c519ded0b4796955f3e660c9c750b5c3e5a63310eb8a255dbb2580f259"
+    },
+    "source_limit_bytes_per_cycle": 8,
+    "source_staging_payload_bytes": 24,
+    "packet_gap_cycles": {
+      "2": 139809,
+      "3": 15912,
+      "4": 9918,
+      "5": 32,
+      "6": 16,
+      "7": 32,
+      "9": 144
+    },
+    "fraction_at_two_cycles": 0.8429185532638382,
+    "conditional_30_layer_ms_saved_at_500MHz": 7.73922
+  }
+}
