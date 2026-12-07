@@ -63,7 +63,7 @@ that link does not change the K/V transfer requirement.
 
 ## Reproduction
 
-Use the existing SmolLM2 Python environment and the pinned checkpoint.
+Set up Python and the pinned checkpoint using the [handoff](../../../docs/scaling_handoff.md). Run this command from the KV experiment directory.
 
 ```sh
 OPENBLAS_NUM_THREADS=2 python benchmark.py "$CHECKPOINT" results.json

@@ -1,6 +1,18 @@
 # FFN 和 KV Cache scaling 交接
 
-从 FFN 和 KV 两个目录的 README 开始。两条实验各自跑，先复现基准点，再调整并行度。模型统一使用 SmolLM2-135M-Instruct，checkpoint revision 为 `12fd25f77366fa6b3b4b768ec3050bf629380bac`。环境和命令见各目录。
+从 FFN 和 KV 两个目录的 README 开始。两条实验各自跑，先复现基准点，再调整并行度。模型统一使用 SmolLM2-135M-Instruct，checkpoint revision 为 `12fd25f77366fa6b3b4b768ec3050bf629380bac`。从 [固定版本的 checkpoint](https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct/tree/12fd25f77366fa6b3b4b768ec3050bf629380bac) 下载权重、配置和 tokenizer 到同一目录，再将 `CHECKPOINT` 指向该目录。
+
+## 环境
+
+从仓库根目录执行。FFN 还需要 Verilator 5 和 C++ 工具链。
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install numpy torch 'transformers==4.57.6' safetensors
+```
+
+参考运行使用 Python 3.13.14、NumPy 2.5.5、PyTorch 2.15.0、Transformers 4.57.6 和 Safetensors 0.8.0。
 
 ## FFN 硬件并行度
 
