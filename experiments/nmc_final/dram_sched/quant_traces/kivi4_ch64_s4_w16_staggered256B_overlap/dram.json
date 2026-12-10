@@ -1,0 +1,12 @@
+{
+  "completed_reads": 10532,
+  "elapsed_cycles": 43580,
+  "last_read_cycle": 43543,
+  "clock_ns": 1.25,
+  "append_done_cycle": 43580,
+  "peak_outstanding": 16,
+  "shard_last_cycles": [
+    43539,
+    43543
+  ]
+}

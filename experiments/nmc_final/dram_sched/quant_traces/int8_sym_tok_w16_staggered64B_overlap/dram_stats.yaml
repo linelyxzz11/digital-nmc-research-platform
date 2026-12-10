@@ -1,0 +1,59 @@
+memory_system:
+  impl: GenericDRAM
+  total_num_read_requests: 21255
+  total_num_write_requests: 7
+  channel_mapper:
+    impl: CacheLineInterleave
+
+
+  controller:
+    impl: GenericDDR
+    id: Channel 0
+    cycles: 88427
+    row_hits: 20814
+    row_misses: 283
+    row_conflicts: 165
+    read_row_hits: 20808
+    read_row_misses: 282
+    read_row_conflicts: 165
+    write_row_hits: 6
+    write_row_misses: 1
+    write_row_conflicts: 0
+    read_row_hits_core_0: 20808
+    read_row_misses_core_0: 282
+    read_row_conflicts_core_0: 165
+    num_read_reqs: 21255
+    num_write_reqs: 7
+    num_maintenance_reqs: 14
+    num_read_reqs_served: 21255
+    num_write_reqs_served: 7
+    num_maintenance_reqs_served: 14
+    num_read_reqs_forwarded: 0
+    num_write_reqs_coalesced: 0
+    queue_len: 1703675
+    read_queue_len: 1088650
+    write_queue_len: 614820
+    priority_queue_len: 205
+    queue_len_avg: 19.2665
+    read_queue_len_avg: 12.3113
+    write_queue_len_avg: 6.95285
+    priority_queue_len_avg: 0.0023183
+    read_latency: 1413362
+    avg_read_latency: 66.4955
+    read_throughput_MBps: 12306.8
+    write_throughput_MBps: 4.05306
+    total_throughput_MBps: 12310.9
+    scheduler:
+      impl: FRFCFS
+
+    refresh_manager:
+      impl: AllBank
+
+    row_policy:
+      impl: Open
+
+    addr_mapper:
+      impl: ChRaBaRoCo
+
+
+

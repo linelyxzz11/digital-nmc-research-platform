@@ -1,0 +1,477 @@
+{
+  "blocker": "B1",
+  "title": "500 MHz Timing Closure / STA & Critical-Path Analysis for SmolLM2-135M NMC Attention RTL",
+  "signoff_status": "OPEN_PENDING_PROPRIETARY_PNR_STA",
+  "honest_verdict": "500 MHz (2.0 ns) sign-off CANNOT be claimed from Verilator or Yosys synthesis alone because proprietary HX1P35 P&R, foundry Liberty (.lib), and OpenSTA/Vivado post-route timing are not installed on this machine. However, real Yosys 0.67 Xilinx UltraScale+ (xcup) structural synthesis and register-to-register LTP analysis PROVE that all 4 baseline modules violate 2.0 ns (e.g., 3 serial DSP48E2 multipliers + 54-55 CARRY4 + 15-18 LUT6 in a single cycle in kv_root and all 3 shards' UPDATE stages). Drop-in pipelined RTL prototypes in b1_sta/rtl/ eliminate all chained multipliers, cut kv_root LTP from 74 -> 37 (0 DSP on critical path), cut shard UPDATE LTP from 75 -> 36, cut 64-lane DOT tree LUT depth from 19 -> 7, cut INT8 SCALE_K LTP from 36 -> 22, and cut Root reciprocal LTP from 27 -> 18, while passing 576/576 bit-exact Q24 Verilator verification on all 3 workloads (normal + STRESS) with only +52 to +53 cycles (+0.044% to +0.186%) latency overhead.",
+  "local_eda_tools": {
+    "installed": {
+      "yosys": "0.67+post (/opt/homebrew/bin/yosys, with yosys-abc & xcup/xc7/ecp5/gowin techlibs)",
+      "verilator": "5.050 (/opt/homebrew/bin/verilator)",
+      "iverilog": "/opt/homebrew/bin/iverilog",
+      "python3": "3.13.14"
+    },
+    "not_installed": [
+      "opensta / sta",
+      "nextpnr",
+      "vivado / proprietary HX1P35 P&R",
+      "openroad / foundry .lib standard-cell libraries"
+    ]
+  },
+  "full_module_synthesis_xcup": {
+    "kv_root_baseline": {
+      "ok": true,
+      "elapsed_s": 19.02,
+      "summary": {
+        "LUT": 4623,
+        "INV": 2776,
+        "FF": 3858,
+        "DSP48E2": 52,
+        "CARRY4": 668,
+        "MUXF": 234,
+        "RAM_SRL": 0
+      },
+      "ltp_length": 74,
+      "critical_path_hops": {
+        "DSP48E2": 3,
+        "CARRY": 55,
+        "LUT": 15,
+        "MUXF": 0,
+        "IOBUF": 1,
+        "OTHER": 0
+      },
+      "critical_path_endpoints": {
+        "start": "0: \\max1 [10]",
+        "end": "74: $auto$alumacc.cc:512:replace_alu$6441.CO [60] (via $auto$alumacc.cc:512:replace_alu$6441.genblk1.slice[15].genblk1.carry4)"
+      }
+    },
+    "kv_root_pipelined": {
+      "ok": true,
+      "elapsed_s": 37.17,
+      "summary": {
+        "LUT": 4562,
+        "INV": 3708,
+        "FF": 4764,
+        "DSP48E2": 52,
+        "CARRY4": 649,
+        "MUXF": 131,
+        "RAM_SRL": 0
+      },
+      "ltp_length": 37,
+      "critical_path_hops": {
+        "DSP48E2": 0,
+        "CARRY": 33,
+        "LUT": 4,
+        "MUXF": 0,
+        "IOBUF": 0,
+        "OTHER": 0
+      },
+      "critical_path_endpoints": {
+        "start": "0: \\head_divisor[15] [3]",
+        "end": "37: $le$/tmp/nmc_b1_sta/yosys_src/kv_root_pipe.sv:355$113.CO [20] (via $le$/tmp/nmc_b1_sta/yosys_src/kv_root_pipe.sv:355$113.genblk1.slice[5].genblk1.carry4)"
+      }
+    },
+    "full_64lane_shards_dsp_mapping": {
+      "kv_shard": {
+        "yosys_measured_DSP48E2": 458,
+        "yosys_soft_mul": 0,
+        "yosys_add_sub": 1106,
+        "yosys_memory_bits": 55616,
+        "yosys_coarse_cells": 5698,
+        "elapsed_s": 52.49
+      },
+      "kv_shard_int8_opt": {
+        "yosys_measured_DSP48E2": 526,
+        "yosys_soft_mul": 0,
+        "yosys_add_sub": 920,
+        "yosys_memory_bits": 49664,
+        "yosys_coarse_cells": 5568,
+        "elapsed_s": 29.95
+      },
+      "kv_shard_kivi4": {
+        "yosys_measured_DSP48E2": 714,
+        "yosys_soft_mul": 0,
+        "yosys_add_sub": 1998,
+        "yosys_memory_bits": 59074,
+        "yosys_coarse_cells": 10066,
+        "elapsed_s": 62.94
+      }
+    }
+  },
+  "critical_subpath_synthesis_xcup": {
+    "shard_update_base": {
+      "ok": true,
+      "elapsed_s": 5.75,
+      "summary": {
+        "LUT": 1105,
+        "INV": 9,
+        "FF": 384,
+        "DSP48E2": 20,
+        "CARRY4": 262,
+        "MUXF": 293,
+        "RAM_SRL": 0
+      },
+      "ltp_length": 75,
+      "critical_path_hops": {
+        "DSP48E2": 3,
+        "CARRY": 54,
+        "LUT": 18,
+        "MUXF": 0,
+        "IOBUF": 0,
+        "OTHER": 0
+      },
+      "critical_path_endpoints": {
+        "start": "0: \\score [3]",
+        "end": "75: \\next_den [60] (via $abc$8282$auto$blifparse.cc:557:parse_blif$8951)"
+      }
+    },
+    "shard_update_pipe": {
+      "ok": true,
+      "elapsed_s": 6.3,
+      "summary": {
+        "LUT": 1017,
+        "INV": 8,
+        "FF": 633,
+        "DSP48E2": 20,
+        "CARRY4": 262,
+        "MUXF": 13,
+        "RAM_SRL": 193
+      },
+      "ltp_length": 36,
+      "critical_path_hops": {
+        "DSP48E2": 1,
+        "CARRY": 26,
+        "LUT": 8,
+        "MUXF": 0,
+        "IOBUF": 0,
+        "OTHER": 1
+      },
+      "critical_path_endpoints": {
+        "start": "0: \\u0_score [10]",
+        "end": "36: $auto$alumacc.cc:512:replace_alu$1868.CO [36] (via $auto$alumacc.cc:512:replace_alu$1868.genblk1.slice[9].genblk1.carry4)"
+      }
+    },
+    "dot_tree64_base": {
+      "ok": true,
+      "elapsed_s": 21.28,
+      "summary": {
+        "LUT": 24289,
+        "INV": 0,
+        "FF": 4320,
+        "DSP48E2": 0,
+        "CARRY4": 17,
+        "MUXF": 20563,
+        "RAM_SRL": 0
+      },
+      "ltp_length": 35,
+      "critical_path_hops": {
+        "DSP48E2": 0,
+        "CARRY": 16,
+        "LUT": 19,
+        "MUXF": 0,
+        "IOBUF": 0,
+        "OTHER": 0
+      },
+      "critical_path_endpoints": {
+        "start": "0: \\tree[99] [5]",
+        "end": "35: $auto$maccmap.cc:240:synth$1961.CO [64] (via $auto$maccmap.cc:240:synth$1961.genblk1.slice[16].genblk1.carry4)"
+      }
+    },
+    "dot_tree64_pipe": {
+      "ok": true,
+      "elapsed_s": 19.44,
+      "summary": {
+        "LUT": 12620,
+        "INV": 0,
+        "FF": 4856,
+        "DSP48E2": 0,
+        "CARRY4": 153,
+        "MUXF": 8953,
+        "RAM_SRL": 0
+      },
+      "ltp_length": 24,
+      "critical_path_hops": {
+        "DSP48E2": 0,
+        "CARRY": 17,
+        "LUT": 7,
+        "MUXF": 0,
+        "IOBUF": 0,
+        "OTHER": 0
+      },
+      "critical_path_endpoints": {
+        "start": "0: \\d1[0] [3]",
+        "end": "24: $auto$maccmap.cc:240:synth$1975.CO [64] (via $auto$maccmap.cc:240:synth$1975.genblk1.slice[16].genblk1.carry4)"
+      }
+    },
+    "int8_scale_k_base": {
+      "ok": true,
+      "elapsed_s": 4.34,
+      "summary": {
+        "LUT": 699,
+        "INV": 4,
+        "FF": 116,
+        "DSP48E2": 4,
+        "CARRY4": 48,
+        "MUXF": 403,
+        "RAM_SRL": 0
+      },
+      "ltp_length": 36,
+      "critical_path_hops": {
+        "DSP48E2": 1,
+        "CARRY": 19,
+        "LUT": 16,
+        "MUXF": 0,
+        "IOBUF": 0,
+        "OTHER": 0
+      },
+      "critical_path_endpoints": {
+        "start": "0: \\scale_k_fp16 [10]",
+        "end": "36: $auto$alumacc.cc:512:replace_alu$1165.CO [32] (via $auto$alumacc.cc:512:replace_alu$1165.genblk1.slice[8].genblk1.carry4)"
+      }
+    },
+    "int8_scale_k_pipe": {
+      "ok": true,
+      "elapsed_s": 3.34,
+      "summary": {
+        "LUT": 305,
+        "INV": 5,
+        "FF": 189,
+        "DSP48E2": 4,
+        "CARRY4": 48,
+        "MUXF": 0,
+        "RAM_SRL": 0
+      },
+      "ltp_length": 22,
+      "critical_path_hops": {
+        "DSP48E2": 0,
+        "CARRY": 19,
+        "LUT": 3,
+        "MUXF": 0,
+        "IOBUF": 0,
+        "OTHER": 0
+      },
+      "critical_path_endpoints": {
+        "start": "0: \\s1b_shift [1]",
+        "end": "22: $auto$alumacc.cc:512:replace_alu$1162.CO [32] (via $auto$alumacc.cc:512:replace_alu$1162.genblk1.slice[8].genblk1.carry4)"
+      }
+    },
+    "kivi4_dot_lane": {
+      "ok": true,
+      "elapsed_s": 4.39,
+      "summary": {
+        "LUT": 903,
+        "INV": 4,
+        "FF": 170,
+        "DSP48E2": 4,
+        "CARRY4": 48,
+        "MUXF": 485,
+        "RAM_SRL": 0
+      },
+      "ltp_length": 39,
+      "critical_path_hops": {
+        "DSP48E2": 1,
+        "CARRY": 23,
+        "LUT": 15,
+        "MUXF": 0,
+        "IOBUF": 0,
+        "OTHER": 0
+      },
+      "critical_path_endpoints": {
+        "start": "0: \\q_r [10]",
+        "end": "39: $0\\lane_out[89:0] [84] (via $abc$3424$auto$blifparse.cc:557:parse_blif$3745.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.mux9)"
+      }
+    },
+    "root_recip_r4": {
+      "ok": true,
+      "elapsed_s": 4.52,
+      "summary": {
+        "LUT": 482,
+        "INV": 2,
+        "FF": 194,
+        "DSP48E2": 0,
+        "CARRY4": 38,
+        "MUXF": 114,
+        "RAM_SRL": 0
+      },
+      "ltp_length": 27,
+      "critical_path_hops": {
+        "DSP48E2": 0,
+        "CARRY": 17,
+        "LUT": 10,
+        "MUXF": 0,
+        "IOBUF": 0,
+        "OTHER": 0
+      },
+      "critical_path_endpoints": {
+        "start": "0: \\rem [2]",
+        "end": "27: \\rem_b [63] (via $abc$3554$auto$blifparse.cc:557:parse_blif$3922)"
+      }
+    },
+    "root_recip_r2": {
+      "ok": true,
+      "elapsed_s": 4.19,
+      "summary": {
+        "LUT": 190,
+        "INV": 2,
+        "FF": 193,
+        "DSP48E2": 0,
+        "CARRY4": 19,
+        "MUXF": 12,
+        "RAM_SRL": 0
+      },
+      "ltp_length": 18,
+      "critical_path_hops": {
+        "DSP48E2": 0,
+        "CARRY": 16,
+        "LUT": 2,
+        "MUXF": 0,
+        "IOBUF": 0,
+        "OTHER": 0
+      },
+      "critical_path_endpoints": {
+        "start": "0: \\rem [2]",
+        "end": "18: \\rem_a [60] (via $abc$2899$auto$blifparse.cc:557:parse_blif$2971)"
+      }
+    },
+    "fp16_dot_lane": {
+      "ok": true,
+      "elapsed_s": 4.38,
+      "summary": {
+        "LUT": 220,
+        "INV": 8,
+        "FF": 122,
+        "DSP48E2": 1,
+        "CARRY4": 29,
+        "MUXF": 61,
+        "RAM_SRL": 0
+      },
+      "ltp_length": 32,
+      "critical_path_hops": {
+        "DSP48E2": 0,
+        "CARRY": 24,
+        "LUT": 8,
+        "MUXF": 0,
+        "IOBUF": 0,
+        "OTHER": 0
+      },
+      "critical_path_endpoints": {
+        "start": "0: \\q [13]",
+        "end": "32: $auto$alumacc.cc:512:replace_alu$1148.CO [88] (via $auto$alumacc.cc:512:replace_alu$1148.genblk1.slice[22].genblk1.carry4)"
+      }
+    },
+    "int8_dot_lane": {
+      "ok": true,
+      "elapsed_s": 4.4,
+      "summary": {
+        "LUT": 271,
+        "INV": 12,
+        "FF": 114,
+        "DSP48E2": 1,
+        "CARRY4": 27,
+        "MUXF": 127,
+        "RAM_SRL": 0
+      },
+      "ltp_length": 34,
+      "critical_path_hops": {
+        "DSP48E2": 1,
+        "CARRY": 24,
+        "LUT": 9,
+        "MUXF": 0,
+        "IOBUF": 0,
+        "OTHER": 0
+      },
+      "critical_path_endpoints": {
+        "start": "0: \\k_i8 [3]",
+        "end": "34: $auto$alumacc.cc:512:replace_alu$1133.CO [88] (via $auto$alumacc.cc:512:replace_alu$1133.genblk1.slice[22].genblk1.carry4)"
+      }
+    },
+    "kivi4_dequant_lane": {
+      "ok": true,
+      "elapsed_s": 4.95,
+      "summary": {
+        "LUT": 782,
+        "INV": 8,
+        "FF": 100,
+        "DSP48E2": 1,
+        "CARRY4": 52,
+        "MUXF": 712,
+        "RAM_SRL": 0
+      },
+      "ltp_length": 29,
+      "critical_path_hops": {
+        "DSP48E2": 1,
+        "CARRY": 17,
+        "LUT": 11,
+        "MUXF": 0,
+        "IOBUF": 0,
+        "OTHER": 0
+      },
+      "critical_path_endpoints": {
+        "start": "0: \\sc_fp16 [10]",
+        "end": "29: $auto$alumacc.cc:512:replace_alu$1148.CO [60] (via $auto$alumacc.cc:512:replace_alu$1148.genblk1.slice[15].genblk1.carry4)"
+      }
+    }
+  },
+  "verilator_576_bit_exact_verification": {
+    "fp16_opt5_prefetch_overlap_w8_operations": {
+      "baseline_cycles": 117573,
+      "pipelined_cycles": 117625,
+      "delta_cycles": 52,
+      "delta_pct": 0.044,
+      "done0": 116904,
+      "done1": 116963,
+      "root_and_delivery_cycles": 662,
+      "stress_cycles": 117871,
+      "bit_exact_normal": "576/576",
+      "bit_exact_stress": "576/576"
+    },
+    "int8_sym_tok_w16_staggered256B_overlap_operations": {
+      "baseline_cycles": 55848,
+      "pipelined_cycles": 55901,
+      "delta_cycles": 53,
+      "delta_pct": 0.095,
+      "done0": 55204,
+      "done1": 55239,
+      "root_and_delivery_cycles": 662,
+      "stress_cycles": 56147,
+      "bit_exact_normal": "576/576",
+      "bit_exact_stress": "576/576"
+    },
+    "kivi4_staggered256B_overlap_w16_operations": {
+      "baseline_cycles": 27868,
+      "pipelined_cycles": 27920,
+      "delta_cycles": 52,
+      "delta_pct": 0.187,
+      "done0": 27230,
+      "done1": 27258,
+      "root_and_delivery_cycles": 662,
+      "stress_cycles": 28168,
+      "bit_exact_normal": "576/576",
+      "bit_exact_stress": "576/576"
+    }
+  },
+  "residual_timing_risks_for_signoff": [
+    "64x25-bit PV multiplier in shard U3 still maps to LTP=36 (1 DSP48E2 + 26 CARRY4 + 8 LUT) and 6 DSP48E2/lane (384 DSP48E2/shard for PV alone); splitting 64x25 into 2 cycles via DSP48E2 MREG/PREG (still fitting inside the 9-head revisit window) or narrowing PV accumulator width is recommended for 500 MHz FPGA closure.",
+    "2-shard + Root aggregate Yosys-measured DSP48E2 demand is 968 (FP16: 2x458 + 52), 1,104 (INT8: 2x526 + 52), and 1,480 (KIVI-INT4: 2x714 + 52), which must be verified against the target HX1P35 DSP budget.",
+    "High-fanout nets: u3_factor (25-bit broadcast to 64 PV lanes) and kv_root pipe_advance (stall enable across 8 stages) require physical register duplication / skid buffering during P&R.",
+    "Shard->Root inspect_head/inspect_lane -> inspect_max/den/num read path and real SRAM/reorder-buffer interfaces must be closed in top-level P&R under constraints/nmc_attention_500mhz.sdc."
+  ],
+  "artifacts": {
+    "readme": "NMC_autoresearch_20261209/b1_sta/README.md",
+    "results_json": "NMC_autoresearch_20261209/b1_sta/results.json",
+    "pipelined_rtl": [
+      "NMC_autoresearch_20261209/b1_sta/rtl/kv_root_pipe.sv",
+      "NMC_autoresearch_20261209/b1_sta/rtl/kv_shard_pipe.sv",
+      "NMC_autoresearch_20261209/b1_sta/rtl/kv_shard_int8_pipe.sv",
+      "NMC_autoresearch_20261209/b1_sta/rtl/kv_shard_kivi4_pipe.sv"
+    ],
+    "constraints": [
+      "NMC_autoresearch_20261209/b1_sta/constraints/nmc_attention_500mhz.sdc",
+      "NMC_autoresearch_20261209/b1_sta/constraints/run_sta_signoff.tcl"
+    ],
+    "scripts": [
+      "NMC_autoresearch_20261209/b1_sta/scripts/yosys_synth.py",
+      "NMC_autoresearch_20261209/b1_sta/scripts/synth_subpaths.py",
+      "NMC_autoresearch_20261209/b1_sta/scripts/build_b1_results.py"
+    ]
+  }
+}

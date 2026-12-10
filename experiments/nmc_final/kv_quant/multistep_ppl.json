@@ -1,0 +1,226 @@
+{
+  "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+  "families": {
+    "operations": [
+      {
+        "family": "operations",
+        "scheme": "fp16",
+        "sink_fp16": 0,
+        "ppl_64": 4.194792,
+        "delta_ppl_pct": 0.0,
+        "gen_exact_matches": 16,
+        "gen_prefix_match": 16,
+        "gen_steps": 16,
+        "gen_text": "\nRecord 123. Station S04: pressure 10",
+        "elapsed_s": 2.88
+      },
+      {
+        "family": "operations",
+        "scheme": "int8_sym_tok",
+        "sink_fp16": 0,
+        "ppl_64": 4.231067,
+        "delta_ppl_pct": 0.8648,
+        "gen_exact_matches": 16,
+        "gen_prefix_match": 16,
+        "gen_steps": 16,
+        "gen_text": "\nRecord 123. Station S04: pressure 10",
+        "elapsed_s": 3.11
+      },
+      {
+        "family": "operations",
+        "scheme": "int8_po2_tok",
+        "sink_fp16": 0,
+        "ppl_64": 4.217549,
+        "delta_ppl_pct": 0.5425,
+        "gen_exact_matches": 16,
+        "gen_prefix_match": 16,
+        "gen_steps": 16,
+        "gen_text": "\nRecord 123. Station S04: pressure 10",
+        "elapsed_s": 3.2
+      },
+      {
+        "family": "operations",
+        "scheme": "int8_asym_tok",
+        "sink_fp16": 0,
+        "ppl_64": 4.175102,
+        "delta_ppl_pct": -0.4694,
+        "gen_exact_matches": 16,
+        "gen_prefix_match": 16,
+        "gen_steps": 16,
+        "gen_text": "\nRecord 123. Station S04: pressure 10",
+        "elapsed_s": 3.27
+      },
+      {
+        "family": "operations",
+        "scheme": "k8sym_v4asym_g32",
+        "sink_fp16": 0,
+        "ppl_64": 4.191237,
+        "delta_ppl_pct": -0.0847,
+        "gen_exact_matches": 16,
+        "gen_prefix_match": 16,
+        "gen_steps": 16,
+        "gen_text": "\nRecord 123. Station S04: pressure 10",
+        "elapsed_s": 3.21
+      },
+      {
+        "family": "operations",
+        "scheme": "k8sym_v4asym_g32",
+        "sink_fp16": 4,
+        "ppl_64": 4.232439,
+        "delta_ppl_pct": 0.8975,
+        "gen_exact_matches": 16,
+        "gen_prefix_match": 16,
+        "gen_steps": 16,
+        "gen_text": "\nRecord 123. Station S04: pressure 10",
+        "elapsed_s": 3.2
+      },
+      {
+        "family": "operations",
+        "scheme": "k4asym_g32_v4asym_g32",
+        "sink_fp16": 0,
+        "ppl_64": 4.096208,
+        "delta_ppl_pct": -2.3501,
+        "gen_exact_matches": 15,
+        "gen_prefix_match": 10,
+        "gen_steps": 16,
+        "gen_text": "\nRecord 123. Station S00: pressure 10",
+        "elapsed_s": 3.39
+      },
+      {
+        "family": "operations",
+        "scheme": "k4asym_g32_v4asym_g32",
+        "sink_fp16": 4,
+        "ppl_64": 4.134702,
+        "delta_ppl_pct": -1.4325,
+        "gen_exact_matches": 15,
+        "gen_prefix_match": 10,
+        "gen_steps": 16,
+        "gen_text": "\nRecord 123. Station S00: pressure 10",
+        "elapsed_s": 7.11
+      },
+      {
+        "family": "operations",
+        "scheme": "k4asym_ch64_v4asym_g32",
+        "sink_fp16": 4,
+        "ppl_64": 4.169231,
+        "delta_ppl_pct": -0.6093,
+        "gen_exact_matches": 16,
+        "gen_prefix_match": 16,
+        "gen_steps": 16,
+        "gen_text": "\nRecord 123. Station S04: pressure 10",
+        "elapsed_s": 6.7
+      }
+    ],
+    "inventory": [
+      {
+        "family": "inventory",
+        "scheme": "fp16",
+        "sink_fp16": 0,
+        "ppl_64": 3.998128,
+        "delta_ppl_pct": 0.0,
+        "gen_exact_matches": 16,
+        "gen_prefix_match": 16,
+        "gen_steps": 16,
+        "gen_text": "\nEntry 133. Part P18 was inspected at shelf ",
+        "elapsed_s": 4.32
+      },
+      {
+        "family": "inventory",
+        "scheme": "int8_sym_tok",
+        "sink_fp16": 0,
+        "ppl_64": 3.958344,
+        "delta_ppl_pct": -0.9951,
+        "gen_exact_matches": 16,
+        "gen_prefix_match": 16,
+        "gen_steps": 16,
+        "gen_text": "\nEntry 133. Part P18 was inspected at shelf ",
+        "elapsed_s": 6.46
+      },
+      {
+        "family": "inventory",
+        "scheme": "int8_po2_tok",
+        "sink_fp16": 0,
+        "ppl_64": 4.022382,
+        "delta_ppl_pct": 0.6066,
+        "gen_exact_matches": 16,
+        "gen_prefix_match": 16,
+        "gen_steps": 16,
+        "gen_text": "\nEntry 133. Part P18 was inspected at shelf ",
+        "elapsed_s": 6.37
+      },
+      {
+        "family": "inventory",
+        "scheme": "int8_asym_tok",
+        "sink_fp16": 0,
+        "ppl_64": 3.99006,
+        "delta_ppl_pct": -0.2018,
+        "gen_exact_matches": 16,
+        "gen_prefix_match": 16,
+        "gen_steps": 16,
+        "gen_text": "\nEntry 133. Part P18 was inspected at shelf ",
+        "elapsed_s": 3.54
+      },
+      {
+        "family": "inventory",
+        "scheme": "k8sym_v4asym_g32",
+        "sink_fp16": 0,
+        "ppl_64": 3.950204,
+        "delta_ppl_pct": -1.1987,
+        "gen_exact_matches": 16,
+        "gen_prefix_match": 16,
+        "gen_steps": 16,
+        "gen_text": "\nEntry 133. Part P18 was inspected at shelf ",
+        "elapsed_s": 3.4
+      },
+      {
+        "family": "inventory",
+        "scheme": "k8sym_v4asym_g32",
+        "sink_fp16": 4,
+        "ppl_64": 3.936419,
+        "delta_ppl_pct": -1.5435,
+        "gen_exact_matches": 16,
+        "gen_prefix_match": 16,
+        "gen_steps": 16,
+        "gen_text": "\nEntry 133. Part P18 was inspected at shelf ",
+        "elapsed_s": 3.33
+      },
+      {
+        "family": "inventory",
+        "scheme": "k4asym_g32_v4asym_g32",
+        "sink_fp16": 0,
+        "ppl_64": 3.970058,
+        "delta_ppl_pct": -0.7021,
+        "gen_exact_matches": 3,
+        "gen_prefix_match": 3,
+        "gen_steps": 16,
+        "gen_text": "\nEntry 20. Part P00 was inspected at shelf 2",
+        "elapsed_s": 3.42
+      },
+      {
+        "family": "inventory",
+        "scheme": "k4asym_g32_v4asym_g32",
+        "sink_fp16": 4,
+        "ppl_64": 4.001451,
+        "delta_ppl_pct": 0.0831,
+        "gen_exact_matches": 3,
+        "gen_prefix_match": 3,
+        "gen_steps": 16,
+        "gen_text": "\nEntry 20. Part P00 was inspected at shelf 2",
+        "elapsed_s": 3.39
+      },
+      {
+        "family": "inventory",
+        "scheme": "k4asym_ch64_v4asym_g32",
+        "sink_fp16": 4,
+        "ppl_64": 4.028357,
+        "delta_ppl_pct": 0.7561,
+        "gen_exact_matches": 16,
+        "gen_prefix_match": 16,
+        "gen_steps": 16,
+        "gen_text": "\nEntry 133. Part P18 was inspected at shelf ",
+        "elapsed_s": 3.81
+      }
+    ]
+  }
+}

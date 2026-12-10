@@ -1,0 +1,77 @@
+{
+  "scope": "SmolLM2 layer-0 single-token attention after a 4096-token prompt",
+  "configuration": "Two partitions, eight read credits, interleaved 4 KiB KV pages",
+  "timing": "Verilator with Ramulator DDR4 completion replay including KV append; 500 MHz assumed",
+  "cases": {
+    "operations": {
+      "original_cycles": 171138,
+      "optimized_cycles": 127011,
+      "saved_cycles": 44127,
+      "reduction_percent": 25.784454650632824,
+      "original_root_and_delivery_cycles": 51850,
+      "optimized_root_and_delivery_cycles": 7723,
+      "optimized_modeled_us_at_500_mhz": 254.022,
+      "bit_exact_q24_words": 576,
+      "optimized_rtl": {
+        "cycles": 127011,
+        "done0": 119080,
+        "done1": 119288,
+        "first_output": 119390,
+        "last_output": 127010,
+        "max_staged_bytes": 106368,
+        "compute0": 36864,
+        "compute1": 36882,
+        "wait0": 57198,
+        "wait1": 57376
+      }
+    },
+    "inventory": {
+      "original_cycles": 171709,
+      "optimized_cycles": 127587,
+      "saved_cycles": 44122,
+      "reduction_percent": 25.69579928833084,
+      "original_root_and_delivery_cycles": 52421,
+      "optimized_root_and_delivery_cycles": 8299,
+      "optimized_modeled_us_at_500_mhz": 255.174,
+      "bit_exact_q24_words": 576,
+      "optimized_rtl": {
+        "cycles": 127587,
+        "done0": 119080,
+        "done1": 119288,
+        "first_output": 119390,
+        "last_output": 127586,
+        "max_staged_bytes": 106368,
+        "compute0": 36864,
+        "compute1": 36882,
+        "wait0": 57198,
+        "wait1": 57376
+      }
+    },
+    "operations_stress": {
+      "original_cycles": 171709,
+      "optimized_cycles": 127587,
+      "saved_cycles": 44122,
+      "reduction_percent": 25.69579928833084,
+      "original_root_and_delivery_cycles": 52421,
+      "optimized_root_and_delivery_cycles": 8299,
+      "optimized_modeled_us_at_500_mhz": 255.174,
+      "bit_exact_q24_words": 576,
+      "optimized_rtl": {
+        "cycles": 127587,
+        "done0": 119080,
+        "done1": 119288,
+        "first_output": 119390,
+        "last_output": 127586,
+        "max_staged_bytes": 106368,
+        "compute0": 36864,
+        "compute1": 36882,
+        "wait0": 57198,
+        "wait1": 57376
+      }
+    }
+  },
+  "original_contiguous_cycles": 198411,
+  "cumulative_reduction_percent": 35.985908039372816,
+  "central_link_model_us": 722.016,
+  "speedup_vs_central_link_model": 2.8423364905401893
+}

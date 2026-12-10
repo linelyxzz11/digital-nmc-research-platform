@@ -1,0 +1,119 @@
+{
+  "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+  "corpus": "5-prompt (ops_512, inv_512, 3 chat)",
+  "results": [
+    {
+      "id": "fp16_dense",
+      "ppl": 2.89844,
+      "delta_ppl_pct": 0.0,
+      "total_tokens": 1139,
+      "per_sample": {
+        "operations_512": 2.0316,
+        "inventory_512": 1.8661,
+        "chat_0": 43.5668,
+        "chat_1": 197.5111,
+        "chat_2": 81.1231
+      },
+      "elapsed_s": 2.49
+    },
+    {
+      "id": "int8_dense",
+      "ppl": 2.88164,
+      "delta_ppl_pct": -0.58,
+      "total_tokens": 1139,
+      "per_sample": {
+        "operations_512": 2.0337,
+        "inventory_512": 1.8645,
+        "chat_0": 41.3169,
+        "chat_1": 185.4542,
+        "chat_2": 76.7844
+      },
+      "elapsed_s": 1.78
+    },
+    {
+      "id": "kivi4_causal_dense",
+      "ppl": 2.89851,
+      "delta_ppl_pct": 0.002,
+      "total_tokens": 1139,
+      "per_sample": {
+        "operations_512": 2.0271,
+        "inventory_512": 1.8703,
+        "chat_0": 43.5677,
+        "chat_1": 197.5637,
+        "chat_2": 81.139
+      },
+      "elapsed_s": 12.41
+    },
+    {
+      "id": "oracle_shared_23_4pct",
+      "ppl": 2.90714,
+      "delta_ppl_pct": 0.3,
+      "total_tokens": 1139,
+      "per_sample": {
+        "operations_512": 2.0399,
+        "inventory_512": 1.8708,
+        "chat_0": 43.5677,
+        "chat_1": 197.5617,
+        "chat_2": 81.139
+      },
+      "elapsed_s": 7.94
+    },
+    {
+      "id": "oracle_shared_25pct",
+      "ppl": 2.90646,
+      "delta_ppl_pct": 0.277,
+      "total_tokens": 1139,
+      "per_sample": {
+        "operations_512": 2.039,
+        "inventory_512": 1.8708,
+        "chat_0": 43.5677,
+        "chat_1": 197.5617,
+        "chat_2": 81.139
+      },
+      "elapsed_s": 7.63
+    },
+    {
+      "id": "quest_shared_23_4pct",
+      "ppl": 3.09173,
+      "delta_ppl_pct": 6.669,
+      "total_tokens": 1139,
+      "per_sample": {
+        "operations_512": 2.3202,
+        "inventory_512": 1.8868,
+        "chat_0": 43.5677,
+        "chat_1": 197.5637,
+        "chat_2": 81.139
+      },
+      "elapsed_s": 10.65
+    },
+    {
+      "id": "quest_shared_17pct_meta",
+      "ppl": 3.1349,
+      "delta_ppl_pct": 8.158,
+      "total_tokens": 1139,
+      "per_sample": {
+        "operations_512": 2.3907,
+        "inventory_512": 1.8886,
+        "chat_0": 43.5677,
+        "chat_1": 197.5637,
+        "chat_2": 81.139
+      },
+      "elapsed_s": 9.78
+    },
+    {
+      "id": "h2o_shared_23_4pct",
+      "ppl": 3.20595,
+      "delta_ppl_pct": 10.61,
+      "total_tokens": 1139,
+      "per_sample": {
+        "operations_512": 2.541,
+        "inventory_512": 1.8679,
+        "chat_0": 43.5677,
+        "chat_1": 197.5617,
+        "chat_2": 81.139
+      },
+      "elapsed_s": 7.19
+    }
+  ]
+}

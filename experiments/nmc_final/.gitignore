@@ -1,0 +1,20 @@
+# OS & Editor
+.DS_Store
+._*
+.vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# RTL / Simulation build artifacts
+*.vvp
+*.vcd
+*.fst
+obj_dir/
+*.o
+*.a
+*.so
+*.dylib

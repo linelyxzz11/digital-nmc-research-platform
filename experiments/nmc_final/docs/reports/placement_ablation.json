@@ -1,0 +1,21 @@
+{
+  "experiment": "5_arm_placement_ablation",
+  "simulator": "Ramulator 2.1 DDR4-1600K x64 (single continuous 30L + lm_head timeline)",
+  "context_length": 4096,
+  "layers": 30,
+  "weight_scheme": "w8 (incl. 10,368 B/L FP16 row scales)",
+  "fp16_kv_arms": {
+    "centralized": {"block_30L_ms": 48.4138, "full_tpot_ms": 55.5416, "qkvo_ms": 6.6586, "attn_ms": 21.6346, "ffn_ms": 19.9613, "host_ops_ms": 0.1594, "lm_head_ms": 7.1025, "other_ms": 0.0254},
+    "only_attn_bank": {"block_30L_ms": 33.8420, "full_tpot_ms": 40.9699, "qkvo_ms": 6.6586, "attn_ms": 7.0628, "ffn_ms": 19.9613, "host_ops_ms": 0.1594, "lm_head_ms": 7.1025, "other_ms": 0.0254},
+    "only_ffn_bank": {"block_30L_ms": 35.0620, "full_tpot_ms": 42.1898, "qkvo_ms": 6.6586, "attn_ms": 21.6346, "ffn_ms": 6.6095, "host_ops_ms": 0.1594, "lm_head_ms": 7.1025, "other_ms": 0.0254},
+    "only_linear_bank": {"block_30L_ms": 30.6408, "full_tpot_ms": 37.7686, "qkvo_ms": 2.2317, "attn_ms": 21.6346, "ffn_ms": 6.6152, "host_ops_ms": 0.1594, "lm_head_ms": 7.1025, "other_ms": 0.0254},
+    "unified_bank": {"block_30L_ms": 16.0677, "full_tpot_ms": 18.3745, "qkvo_ms": 2.2304, "attn_ms": 7.0648, "ffn_ms": 6.6131, "host_ops_ms": 0.1594, "lm_head_ms": 2.3053, "other_ms": 0.0015}
+  },
+  "int8_kv_arms": {
+    "centralized": {"block_30L_ms": 36.9984, "full_tpot_ms": 44.1262, "qkvo_ms": 6.6586, "attn_ms": 10.2058, "ffn_ms": 19.9613, "host_ops_ms": 0.1728, "lm_head_ms": 7.1025, "other_ms": 0.0254},
+    "only_attn_bank": {"block_30L_ms": 30.1470, "full_tpot_ms": 37.2748, "qkvo_ms": 6.6586, "attn_ms": 3.3543, "ffn_ms": 19.9613, "host_ops_ms": 0.1728, "lm_head_ms": 7.1025, "other_ms": 0.0254},
+    "only_ffn_bank": {"block_30L_ms": 23.6448, "full_tpot_ms": 30.7727, "qkvo_ms": 6.6586, "attn_ms": 10.2058, "ffn_ms": 6.6077, "host_ops_ms": 0.1728, "lm_head_ms": 7.1025, "other_ms": 0.0254},
+    "only_linear_bank": {"block_30L_ms": 19.2152, "full_tpot_ms": 26.3430, "qkvo_ms": 2.2280, "attn_ms": 10.2058, "ffn_ms": 6.6086, "host_ops_ms": 0.1728, "lm_head_ms": 7.1025, "other_ms": 0.0254},
+    "unified_bank": {"block_30L_ms": 12.3677, "full_tpot_ms": 14.6749, "qkvo_ms": 2.2307, "attn_ms": 3.3531, "ffn_ms": 6.6110, "host_ops_ms": 0.1728, "lm_head_ms": 2.3057, "other_ms": 0.0015}
+  }
+}

@@ -1,0 +1,354 @@
+{
+  "scope": "Phase 3 Stacked Integrated NMC Attention RTL (dram-sched + kv-quant + rtl-opt)",
+  "clock_mhz": 500,
+  "central_fp16_us": 722.016,
+  "central_int8_us": 341.056,
+  "fp16_shared_reciprocal_baseline_cycles": 127011,
+  "stacked_lossless_fp16": {
+    "opt2_staggered64B_w8": {
+      "operations": {
+        "cycles": 117970,
+        "modeled_us_at_500_mhz": 235.94,
+        "root_and_delivery_cycles": 616,
+        "speedup_vs_fp16_central": 3.060167839281173,
+        "speedup_vs_fp16_nmc_baseline": 1.0766381283377129,
+        "cumulative_reduction_vs_contiguous_pct": 40.542611044750544,
+        "bit_exact_q24_words": 576,
+        "total_staged_bytes_including_pingpong": 54848,
+        "rtl_metrics": {
+          "cycles": 117970,
+          "done0": 117352,
+          "done1": 117354,
+          "first_output": 117394,
+          "last_output": 117969,
+          "max_staged_bytes": 53312,
+          "compute0": 20480,
+          "compute1": 20490,
+          "wait0": 92324,
+          "wait1": 92314
+        }
+      },
+      "inventory": {
+        "cycles": 118222,
+        "modeled_us_at_500_mhz": 236.444,
+        "root_and_delivery_cycles": 868,
+        "speedup_vs_fp16_central": 3.053644837678266,
+        "speedup_vs_fp16_nmc_baseline": 1.0743431848556106,
+        "cumulative_reduction_vs_contiguous_pct": 40.41560195755276,
+        "bit_exact_q24_words": 576,
+        "total_staged_bytes_including_pingpong": 54848,
+        "rtl_metrics": {
+          "cycles": 118222,
+          "done0": 117352,
+          "done1": 117354,
+          "first_output": 117394,
+          "last_output": 118221,
+          "max_staged_bytes": 53312,
+          "compute0": 20480,
+          "compute1": 20490,
+          "wait0": 92324,
+          "wait1": 92314
+        }
+      },
+      "operations_stress": {
+        "cycles": 118222,
+        "modeled_us_at_500_mhz": 236.444,
+        "root_and_delivery_cycles": 868,
+        "speedup_vs_fp16_central": 3.053644837678266,
+        "speedup_vs_fp16_nmc_baseline": 1.0743431848556106,
+        "cumulative_reduction_vs_contiguous_pct": 40.41560195755276,
+        "bit_exact_q24_words": 576,
+        "total_staged_bytes_including_pingpong": 54848,
+        "rtl_metrics": {
+          "cycles": 118222,
+          "done0": 117352,
+          "done1": 117354,
+          "first_output": 117394,
+          "last_output": 118221,
+          "max_staged_bytes": 53312,
+          "compute0": 20480,
+          "compute1": 20490,
+          "wait0": 92324,
+          "wait1": 92314
+        }
+      }
+    },
+    "opt5_prefetch_overlap_w8": {
+      "operations": {
+        "cycles": 117573,
+        "modeled_us_at_500_mhz": 235.146,
+        "root_and_delivery_cycles": 616,
+        "speedup_vs_fp16_central": 3.0705008803041514,
+        "speedup_vs_fp16_nmc_baseline": 1.0802735321885126,
+        "cumulative_reduction_vs_contiguous_pct": 40.74270075751848,
+        "bit_exact_q24_words": 576,
+        "total_staged_bytes_including_pingpong": 64704,
+        "rtl_metrics": {
+          "cycles": 117573,
+          "done0": 116898,
+          "done1": 116957,
+          "first_output": 116997,
+          "last_output": 117572,
+          "max_staged_bytes": 63168,
+          "compute0": 20480,
+          "compute1": 20490,
+          "wait0": 91928,
+          "wait1": 91975
+        }
+      },
+      "inventory": {
+        "cycles": 117829,
+        "modeled_us_at_500_mhz": 235.658,
+        "root_and_delivery_cycles": 872,
+        "speedup_vs_fp16_central": 3.0638297872340425,
+        "speedup_vs_fp16_nmc_baseline": 1.0779264866883365,
+        "cumulative_reduction_vs_contiguous_pct": 40.61367565306359,
+        "bit_exact_q24_words": 576,
+        "total_staged_bytes_including_pingpong": 64704,
+        "rtl_metrics": {
+          "cycles": 117829,
+          "done0": 116898,
+          "done1": 116957,
+          "first_output": 116997,
+          "last_output": 117828,
+          "max_staged_bytes": 63168,
+          "compute0": 20480,
+          "compute1": 20490,
+          "wait0": 91928,
+          "wait1": 91975
+        }
+      },
+      "operations_stress": {
+        "cycles": 117829,
+        "modeled_us_at_500_mhz": 235.658,
+        "root_and_delivery_cycles": 872,
+        "speedup_vs_fp16_central": 3.0638297872340425,
+        "speedup_vs_fp16_nmc_baseline": 1.0779264866883365,
+        "cumulative_reduction_vs_contiguous_pct": 40.61367565306359,
+        "bit_exact_q24_words": 576,
+        "total_staged_bytes_including_pingpong": 64704,
+        "rtl_metrics": {
+          "cycles": 117829,
+          "done0": 116898,
+          "done1": 116957,
+          "first_output": 116997,
+          "last_output": 117828,
+          "max_staged_bytes": 63168,
+          "compute0": 20480,
+          "compute1": 20490,
+          "wait0": 91928,
+          "wait1": 91975
+        }
+      }
+    }
+  },
+  "stacked_int8_kv": {
+    "page4k_w8_kvquant_trace": {
+      "operations": {
+        "cycles": 57863,
+        "modeled_us_at_500_mhz": 115.726,
+        "root_and_delivery_cycles": 616,
+        "speedup_vs_fp16_nmc_baseline": 2.1950296389748196,
+        "speedup_vs_fp16_central": 6.239012840675388,
+        "fair_speedup_vs_int8_central": 2.9470991825518897,
+        "bit_exact_vs_kv_quant_int8": 576,
+        "rtl_metrics": {
+          "cycles": 57863,
+          "done0": 57038,
+          "done1": 57247,
+          "first_output": 57287,
+          "last_output": 57862,
+          "max_staged_bytes": 63792,
+          "compute0": 21664,
+          "compute1": 21677,
+          "wait0": 43056,
+          "wait1": 43262
+        }
+      },
+      "inventory": {
+        "cycles": 58119,
+        "modeled_us_at_500_mhz": 116.238,
+        "root_and_delivery_cycles": 872,
+        "speedup_vs_fp16_nmc_baseline": 2.185361069529758,
+        "speedup_vs_fp16_central": 6.2115315129303665,
+        "fair_speedup_vs_int8_central": 2.934117930453036,
+        "bit_exact_vs_kv_quant_int8": 576,
+        "rtl_metrics": {
+          "cycles": 58119,
+          "done0": 57038,
+          "done1": 57247,
+          "first_output": 57287,
+          "last_output": 58118,
+          "max_staged_bytes": 63792,
+          "compute0": 21664,
+          "compute1": 21677,
+          "wait0": 43056,
+          "wait1": 43262
+        }
+      },
+      "operations_stress": {
+        "cycles": 58119,
+        "modeled_us_at_500_mhz": 116.238,
+        "root_and_delivery_cycles": 872,
+        "speedup_vs_fp16_nmc_baseline": 2.185361069529758,
+        "speedup_vs_fp16_central": 6.2115315129303665,
+        "fair_speedup_vs_int8_central": 2.934117930453036,
+        "bit_exact_vs_kv_quant_int8": 576,
+        "rtl_metrics": {
+          "cycles": 58119,
+          "done0": 57038,
+          "done1": 57247,
+          "first_output": 57287,
+          "last_output": 58118,
+          "max_staged_bytes": 63792,
+          "compute0": 21664,
+          "compute1": 21677,
+          "wait0": 43056,
+          "wait1": 43262
+        }
+      }
+    },
+    "int8_sym_tok_w8_staggered64B_overlap": {
+      "operations": {
+        "cycles": 55850,
+        "modeled_us_at_500_mhz": 111.7,
+        "root_and_delivery_cycles": 616,
+        "start_rtl_cycle": 344,
+        "append_done_rtl_cycle": 55217,
+        "speedup_vs_fp16_nmc_baseline": 2.27414503133393,
+        "speedup_vs_fp16_central": 6.463885407341092,
+        "fair_speedup_vs_int8_central": 3.0533213965980304,
+        "bit_exact_vs_kv_quant_int8": 576,
+        "rtl_metrics": {
+          "cycles": 55850,
+          "done0": 55197,
+          "done1": 55234,
+          "first_output": 55274,
+          "last_output": 55849,
+          "max_staged_bytes": 86320,
+          "compute0": 21584,
+          "compute1": 21592,
+          "wait0": 41137,
+          "wait1": 41165
+        }
+      },
+      "inventory": {
+        "cycles": 56106,
+        "modeled_us_at_500_mhz": 112.212,
+        "root_and_delivery_cycles": 872,
+        "start_rtl_cycle": 344,
+        "append_done_rtl_cycle": 55217,
+        "speedup_vs_fp16_nmc_baseline": 2.2637685809004386,
+        "speedup_vs_fp16_central": 6.434392043631696,
+        "fair_speedup_vs_int8_central": 3.0393897265889565,
+        "bit_exact_vs_kv_quant_int8": 576,
+        "rtl_metrics": {
+          "cycles": 56106,
+          "done0": 55197,
+          "done1": 55234,
+          "first_output": 55274,
+          "last_output": 56105,
+          "max_staged_bytes": 86320,
+          "compute0": 21584,
+          "compute1": 21592,
+          "wait0": 41137,
+          "wait1": 41165
+        }
+      },
+      "operations_stress": {
+        "cycles": 56106,
+        "modeled_us_at_500_mhz": 112.212,
+        "root_and_delivery_cycles": 872,
+        "start_rtl_cycle": 344,
+        "append_done_rtl_cycle": 55217,
+        "speedup_vs_fp16_nmc_baseline": 2.2637685809004386,
+        "speedup_vs_fp16_central": 6.434392043631696,
+        "fair_speedup_vs_int8_central": 3.0393897265889565,
+        "bit_exact_vs_kv_quant_int8": 576,
+        "rtl_metrics": {
+          "cycles": 56106,
+          "done0": 55197,
+          "done1": 55234,
+          "first_output": 55274,
+          "last_output": 56105,
+          "max_staged_bytes": 86320,
+          "compute0": 21584,
+          "compute1": 21592,
+          "wait0": 41137,
+          "wait1": 41165
+        }
+      }
+    },
+    "int8_sym_tok_w16_staggered256B_overlap": {
+      "operations": {
+        "cycles": 55848,
+        "modeled_us_at_500_mhz": 111.696,
+        "root_and_delivery_cycles": 616,
+        "start_rtl_cycle": 344,
+        "append_done_rtl_cycle": 55215,
+        "speedup_vs_fp16_nmc_baseline": 2.2742264718521703,
+        "speedup_vs_fp16_central": 6.464116888697894,
+        "fair_speedup_vs_int8_central": 3.0534307405815784,
+        "bit_exact_vs_kv_quant_int8": 576,
+        "rtl_metrics": {
+          "cycles": 55848,
+          "done0": 55197,
+          "done1": 55232,
+          "first_output": 55272,
+          "last_output": 55847,
+          "max_staged_bytes": 86320,
+          "compute0": 21584,
+          "compute1": 21591,
+          "wait0": 41137,
+          "wait1": 41162
+        }
+      },
+      "inventory": {
+        "cycles": 56104,
+        "modeled_us_at_500_mhz": 112.208,
+        "root_and_delivery_cycles": 872,
+        "start_rtl_cycle": 344,
+        "append_done_rtl_cycle": 55215,
+        "speedup_vs_fp16_nmc_baseline": 2.263849279908741,
+        "speedup_vs_fp16_central": 6.434621417367746,
+        "fair_speedup_vs_int8_central": 3.0394980750035647,
+        "bit_exact_vs_kv_quant_int8": 576,
+        "rtl_metrics": {
+          "cycles": 56104,
+          "done0": 55197,
+          "done1": 55232,
+          "first_output": 55272,
+          "last_output": 56103,
+          "max_staged_bytes": 86320,
+          "compute0": 21584,
+          "compute1": 21591,
+          "wait0": 41137,
+          "wait1": 41162
+        }
+      },
+      "operations_stress": {
+        "cycles": 56104,
+        "modeled_us_at_500_mhz": 112.208,
+        "root_and_delivery_cycles": 872,
+        "start_rtl_cycle": 344,
+        "append_done_rtl_cycle": 55215,
+        "speedup_vs_fp16_nmc_baseline": 2.263849279908741,
+        "speedup_vs_fp16_central": 6.434621417367746,
+        "fair_speedup_vs_int8_central": 3.0394980750035647,
+        "bit_exact_vs_kv_quant_int8": 576,
+        "rtl_metrics": {
+          "cycles": 56104,
+          "done0": 55197,
+          "done1": 55232,
+          "first_output": 55272,
+          "last_output": 56103,
+          "max_staged_bytes": 86320,
+          "compute0": 21584,
+          "compute1": 21591,
+          "wait0": 41137,
+          "wait1": 41162
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,972 @@
+{
+  "ddr4_config": "/Users/Admin/Documents/\u5b66\u9662/computer architecture/NMC_kv_bank_validation_20261207/ddr4_config.json",
+  "simulator_bin": "/tmp/nmc_b3_tpot/tpot_sim",
+  "context_length": 4096,
+  "layers": 30,
+  "w8_fp16_4gbps_reference": {
+    "block_30L_ms": 48.4527,
+    "full_token_tpot_ms": 55.5806
+  },
+  "cases": {
+    "w8_int8_bank_lmw8": {
+      "weight_scheme": "w8",
+      "kv_scheme": "int8",
+      "lm_head_mode": "bank_w8",
+      "layers": 30,
+      "total_dram_cycles": 11717160,
+      "block_30L_ms": 12.3396,
+      "full_token_tpot_ms": 14.6464,
+      "sum_check_ms": 14.6464,
+      "bytes": {
+        "embed_read": 640,
+        "linear_30L_read": 106479360,
+        "kv_30L_read": 40809600,
+        "kv_30L_write": 13440,
+        "lm_head_read": 28409856
+      },
+      "breakdown_ms": {
+        "embed": 0.0001,
+        "rmsnorm_30L": 0.0384,
+        "act_prep_bcast_30L": 0.0984,
+        "qkv_dram_30L": 1.3517,
+        "qkv_tail_30L": 0.0182,
+        "rope_kvquant_30L": 0.025,
+        "attn_30L": 3.3282,
+        "o_dram_30L": 0.8118,
+        "o_tail_30L": 0.0125,
+        "residual_30L": 0.0173,
+        "gateup_dram_30L": 4.3241,
+        "gateup_tail_30L": 0.0499,
+        "swiglu_30L": 0.0922,
+        "down_dram_30L": 2.1575,
+        "down_tail_30L": 0.0144,
+        "final_norm": 0.0012,
+        "lm_head": 2.3054,
+        "argmax": 0.0001
+      },
+      "dram_stats": {
+        "read_row_hits": 2692001,
+        "read_row_misses": 31249,
+        "read_row_conflicts": 22054,
+        "row_hit_rate_pct": 98.06,
+        "total_read_bursts": 2745304
+      },
+      "case_id": "w8_int8_bank_lmw8",
+      "capacity": {
+        "linear_30L_mib": 101.55,
+        "kv_4k_mib": 46.41,
+        "kv_8k_mib": 92.81,
+        "lm_head_mib": 27.09,
+        "total_4k_tied_mib": 175.05,
+        "total_8k_tied_mib": 221.45,
+        "total_4k_untied_fp16_embed_mib": 229.05,
+        "fits_256mib_4k_tied": true,
+        "fits_256mib_8k_tied": true,
+        "fits_256mib_4k_untied": true
+      },
+      "baselines": {
+        "same_prec_central_4gbps": {
+          "link_gbps": 4.0,
+          "linear_30L_ms": 26.6198,
+          "attn_30L_ms": 10.2058,
+          "host_ops_30L_ms": 0.1729,
+          "block_30L_ms": 36.9985,
+          "lm_head_ms": 7.1025,
+          "full_token_tpot_ms": 44.1263
+        },
+        "direct_link_8gbps": {
+          "link_gbps": 8.0,
+          "linear_30L_ms": 13.3099,
+          "attn_30L_ms": 5.1029,
+          "host_ops_30L_ms": 0.1729,
+          "block_30L_ms": 18.5857,
+          "lm_head_ms": 3.5512,
+          "full_token_tpot_ms": 22.1622
+        },
+        "direct_link_12p8gbps": {
+          "link_gbps": 12.8,
+          "linear_30L_ms": 8.6451,
+          "attn_30L_ms": 3.3282,
+          "host_ops_30L_ms": 0.1729,
+          "block_30L_ms": 12.1462,
+          "lm_head_ms": 2.306,
+          "full_token_tpot_ms": 14.4775
+        }
+      },
+      "speedups": {
+        "block_30L_vs_w8_fp16_4gbps": 3.93,
+        "block_30L_vs_same_prec_4gbps": 3.0,
+        "block_30L_vs_direct_8gbps": 1.51,
+        "block_30L_vs_direct_12p8gbps": 0.98,
+        "full_tpot_vs_w8_fp16_4gbps": 3.79,
+        "full_tpot_vs_same_prec_4gbps": 3.01,
+        "full_tpot_vs_direct_8gbps": 1.51,
+        "full_tpot_vs_direct_12p8gbps": 0.99
+      }
+    },
+    "w8_int8_host_lmw8": {
+      "weight_scheme": "w8",
+      "kv_scheme": "int8",
+      "lm_head_mode": "host_w8",
+      "layers": 30,
+      "total_dram_cycles": 15573923,
+      "block_30L_ms": 12.3396,
+      "full_token_tpot_ms": 19.4674,
+      "sum_check_ms": 19.4674,
+      "bytes": {
+        "embed_read": 640,
+        "linear_30L_read": 106479360,
+        "kv_30L_read": 40809600,
+        "kv_30L_write": 13440,
+        "lm_head_read": 28409856
+      },
+      "breakdown_ms": {
+        "embed": 0.0001,
+        "rmsnorm_30L": 0.0384,
+        "act_prep_bcast_30L": 0.0984,
+        "qkv_dram_30L": 1.3517,
+        "qkv_tail_30L": 0.0182,
+        "rope_kvquant_30L": 0.025,
+        "attn_30L": 3.3282,
+        "o_dram_30L": 0.8118,
+        "o_tail_30L": 0.0125,
+        "residual_30L": 0.0173,
+        "gateup_dram_30L": 4.3241,
+        "gateup_tail_30L": 0.0499,
+        "swiglu_30L": 0.0922,
+        "down_dram_30L": 2.1575,
+        "down_tail_30L": 0.0144,
+        "final_norm": 0.0006,
+        "lm_head": 7.1025,
+        "argmax": 0.0246
+      },
+      "dram_stats": {
+        "read_row_hits": 2691990,
+        "read_row_misses": 31260,
+        "read_row_conflicts": 22054,
+        "row_hit_rate_pct": 98.06,
+        "total_read_bursts": 2745304
+      },
+      "case_id": "w8_int8_host_lmw8",
+      "capacity": {
+        "linear_30L_mib": 101.55,
+        "kv_4k_mib": 46.41,
+        "kv_8k_mib": 92.81,
+        "lm_head_mib": 27.09,
+        "total_4k_tied_mib": 175.05,
+        "total_8k_tied_mib": 221.45,
+        "total_4k_untied_fp16_embed_mib": 229.05,
+        "fits_256mib_4k_tied": true,
+        "fits_256mib_8k_tied": true,
+        "fits_256mib_4k_untied": true
+      },
+      "baselines": {
+        "same_prec_central_4gbps": {
+          "link_gbps": 4.0,
+          "linear_30L_ms": 26.6198,
+          "attn_30L_ms": 10.2058,
+          "host_ops_30L_ms": 0.1729,
+          "block_30L_ms": 36.9985,
+          "lm_head_ms": 7.1025,
+          "full_token_tpot_ms": 44.1263
+        },
+        "direct_link_8gbps": {
+          "link_gbps": 8.0,
+          "linear_30L_ms": 13.3099,
+          "attn_30L_ms": 5.1029,
+          "host_ops_30L_ms": 0.1729,
+          "block_30L_ms": 18.5857,
+          "lm_head_ms": 3.5512,
+          "full_token_tpot_ms": 22.1622
+        },
+        "direct_link_12p8gbps": {
+          "link_gbps": 12.8,
+          "linear_30L_ms": 8.6451,
+          "attn_30L_ms": 3.3282,
+          "host_ops_30L_ms": 0.1729,
+          "block_30L_ms": 12.1462,
+          "lm_head_ms": 2.306,
+          "full_token_tpot_ms": 14.4775
+        }
+      },
+      "speedups": {
+        "block_30L_vs_w8_fp16_4gbps": 3.93,
+        "block_30L_vs_same_prec_4gbps": 3.0,
+        "block_30L_vs_direct_8gbps": 1.51,
+        "block_30L_vs_direct_12p8gbps": 0.98,
+        "full_tpot_vs_w8_fp16_4gbps": 2.86,
+        "full_tpot_vs_same_prec_4gbps": 2.27,
+        "full_tpot_vs_direct_8gbps": 1.14,
+        "full_tpot_vs_direct_12p8gbps": 0.74
+      }
+    },
+    "w4g32_int8_bank_lmw8": {
+      "weight_scheme": "w4_g32",
+      "kv_scheme": "int8",
+      "lm_head_mode": "bank_w8",
+      "layers": 30,
+      "total_dram_cycles": 9135250,
+      "block_30L_ms": 9.1123,
+      "full_token_tpot_ms": 11.4191,
+      "sum_check_ms": 11.4191,
+      "bytes": {
+        "embed_read": 640,
+        "linear_30L_read": 66355200,
+        "kv_30L_read": 40809600,
+        "kv_30L_write": 13440,
+        "lm_head_read": 28409856
+      },
+      "breakdown_ms": {
+        "embed": 0.0001,
+        "rmsnorm_30L": 0.0384,
+        "act_prep_bcast_30L": 0.1256,
+        "qkv_dram_30L": 0.8437,
+        "qkv_tail_30L": 0.0182,
+        "rope_kvquant_30L": 0.025,
+        "attn_30L": 3.3275,
+        "o_dram_30L": 0.5074,
+        "o_tail_30L": 0.0125,
+        "residual_30L": 0.0173,
+        "gateup_dram_30L": 2.6921,
+        "gateup_tail_30L": 0.0499,
+        "swiglu_30L": 0.0922,
+        "down_dram_30L": 1.348,
+        "down_tail_30L": 0.0144,
+        "final_norm": 0.0012,
+        "lm_head": 2.3053,
+        "argmax": 0.0001
+      },
+      "dram_stats": {
+        "read_row_hits": 2078266,
+        "read_row_misses": 23001,
+        "read_row_conflicts": 17097,
+        "row_hit_rate_pct": 98.11,
+        "total_read_bursts": 2118364
+      },
+      "case_id": "w4g32_int8_bank_lmw8",
+      "capacity": {
+        "linear_30L_mib": 63.28,
+        "kv_4k_mib": 46.41,
+        "kv_8k_mib": 92.81,
+        "lm_head_mib": 27.09,
+        "total_4k_tied_mib": 136.78,
+        "total_8k_tied_mib": 183.19,
+        "total_4k_untied_fp16_embed_mib": 190.78,
+        "fits_256mib_4k_tied": true,
+        "fits_256mib_8k_tied": true,
+        "fits_256mib_4k_untied": true
+      },
+      "baselines": {
+        "same_prec_central_4gbps": {
+          "link_gbps": 4.0,
+          "linear_30L_ms": 16.5888,
+          "attn_30L_ms": 10.2058,
+          "host_ops_30L_ms": 0.1729,
+          "block_30L_ms": 26.9675,
+          "lm_head_ms": 7.1025,
+          "full_token_tpot_ms": 34.0953
+        },
+        "direct_link_8gbps": {
+          "link_gbps": 8.0,
+          "linear_30L_ms": 8.2944,
+          "attn_30L_ms": 5.1029,
+          "host_ops_30L_ms": 0.1729,
+          "block_30L_ms": 13.5702,
+          "lm_head_ms": 3.5512,
+          "full_token_tpot_ms": 17.1467
+        },
+        "direct_link_12p8gbps": {
+          "link_gbps": 12.8,
+          "linear_30L_ms": 5.3912,
+          "attn_30L_ms": 3.3275,
+          "host_ops_30L_ms": 0.1729,
+          "block_30L_ms": 8.8916,
+          "lm_head_ms": 2.306,
+          "full_token_tpot_ms": 11.2229
+        }
+      },
+      "speedups": {
+        "block_30L_vs_w8_fp16_4gbps": 5.32,
+        "block_30L_vs_same_prec_4gbps": 2.96,
+        "block_30L_vs_direct_8gbps": 1.49,
+        "block_30L_vs_direct_12p8gbps": 0.98,
+        "full_tpot_vs_w8_fp16_4gbps": 4.87,
+        "full_tpot_vs_same_prec_4gbps": 2.99,
+        "full_tpot_vs_direct_8gbps": 1.5,
+        "full_tpot_vs_direct_12p8gbps": 0.98
+      }
+    },
+    "w4g32_int8_bank_lmw4": {
+      "weight_scheme": "w4_g32",
+      "kv_scheme": "int8",
+      "lm_head_mode": "bank_w4",
+      "layers": 30,
+      "total_dram_cycles": 8439912,
+      "block_30L_ms": 9.1123,
+      "full_token_tpot_ms": 10.5499,
+      "sum_check_ms": 10.5499,
+      "bytes": {
+        "embed_read": 384,
+        "linear_30L_read": 66355200,
+        "kv_30L_read": 40809600,
+        "kv_30L_write": 13440,
+        "lm_head_read": 17694720
+      },
+      "breakdown_ms": {
+        "embed": 0.0001,
+        "rmsnorm_30L": 0.0384,
+        "act_prep_bcast_30L": 0.1256,
+        "qkv_dram_30L": 0.8437,
+        "qkv_tail_30L": 0.0182,
+        "rope_kvquant_30L": 0.025,
+        "attn_30L": 3.3275,
+        "o_dram_30L": 0.5074,
+        "o_tail_30L": 0.0125,
+        "residual_30L": 0.0173,
+        "gateup_dram_30L": 2.6922,
+        "gateup_tail_30L": 0.0499,
+        "swiglu_30L": 0.0922,
+        "down_dram_30L": 1.348,
+        "down_tail_30L": 0.0144,
+        "final_norm": 0.0014,
+        "lm_head": 1.436,
+        "argmax": 0.0001
+      },
+      "dram_stats": {
+        "read_row_hits": 1914348,
+        "read_row_misses": 20801,
+        "read_row_conflicts": 15787,
+        "row_hit_rate_pct": 98.12,
+        "total_read_bursts": 1950936
+      },
+      "case_id": "w4g32_int8_bank_lmw4",
+      "capacity": {
+        "linear_30L_mib": 63.28,
+        "kv_4k_mib": 46.41,
+        "kv_8k_mib": 92.81,
+        "lm_head_mib": 16.88,
+        "total_4k_tied_mib": 126.56,
+        "total_8k_tied_mib": 172.97,
+        "total_4k_untied_fp16_embed_mib": 180.56,
+        "fits_256mib_4k_tied": true,
+        "fits_256mib_8k_tied": true,
+        "fits_256mib_4k_untied": true
+      },
+      "baselines": {
+        "same_prec_central_4gbps": {
+          "link_gbps": 4.0,
+          "linear_30L_ms": 16.5888,
+          "attn_30L_ms": 10.2058,
+          "host_ops_30L_ms": 0.1729,
+          "block_30L_ms": 26.9675,
+          "lm_head_ms": 4.4237,
+          "full_token_tpot_ms": 31.4165
+        },
+        "direct_link_8gbps": {
+          "link_gbps": 8.0,
+          "linear_30L_ms": 8.2944,
+          "attn_30L_ms": 5.1029,
+          "host_ops_30L_ms": 0.1729,
+          "block_30L_ms": 13.5702,
+          "lm_head_ms": 2.2118,
+          "full_token_tpot_ms": 15.8073
+        },
+        "direct_link_12p8gbps": {
+          "link_gbps": 12.8,
+          "linear_30L_ms": 5.3913,
+          "attn_30L_ms": 3.3275,
+          "host_ops_30L_ms": 0.1729,
+          "block_30L_ms": 8.8917,
+          "lm_head_ms": 1.4363,
+          "full_token_tpot_ms": 10.3533
+        }
+      },
+      "speedups": {
+        "block_30L_vs_w8_fp16_4gbps": 5.32,
+        "block_30L_vs_same_prec_4gbps": 2.96,
+        "block_30L_vs_direct_8gbps": 1.49,
+        "block_30L_vs_direct_12p8gbps": 0.98,
+        "full_tpot_vs_w8_fp16_4gbps": 5.27,
+        "full_tpot_vs_same_prec_4gbps": 2.98,
+        "full_tpot_vs_direct_8gbps": 1.5,
+        "full_tpot_vs_direct_12p8gbps": 0.98
+      }
+    },
+    "w4g32_int8_host_lmw8": {
+      "weight_scheme": "w4_g32",
+      "kv_scheme": "int8",
+      "lm_head_mode": "host_w8",
+      "layers": 30,
+      "total_dram_cycles": 12992060,
+      "block_30L_ms": 9.1123,
+      "full_token_tpot_ms": 16.2401,
+      "sum_check_ms": 16.2401,
+      "bytes": {
+        "embed_read": 640,
+        "linear_30L_read": 66355200,
+        "kv_30L_read": 40809600,
+        "kv_30L_write": 13440,
+        "lm_head_read": 28409856
+      },
+      "breakdown_ms": {
+        "embed": 0.0001,
+        "rmsnorm_30L": 0.0384,
+        "act_prep_bcast_30L": 0.1256,
+        "qkv_dram_30L": 0.8437,
+        "qkv_tail_30L": 0.0182,
+        "rope_kvquant_30L": 0.025,
+        "attn_30L": 3.3275,
+        "o_dram_30L": 0.5074,
+        "o_tail_30L": 0.0125,
+        "residual_30L": 0.0173,
+        "gateup_dram_30L": 2.6921,
+        "gateup_tail_30L": 0.0499,
+        "swiglu_30L": 0.0922,
+        "down_dram_30L": 1.348,
+        "down_tail_30L": 0.0144,
+        "final_norm": 0.0006,
+        "lm_head": 7.1025,
+        "argmax": 0.0246
+      },
+      "dram_stats": {
+        "read_row_hits": 2078269,
+        "read_row_misses": 22998,
+        "read_row_conflicts": 17097,
+        "row_hit_rate_pct": 98.11,
+        "total_read_bursts": 2118364
+      },
+      "case_id": "w4g32_int8_host_lmw8",
+      "capacity": {
+        "linear_30L_mib": 63.28,
+        "kv_4k_mib": 46.41,
+        "kv_8k_mib": 92.81,
+        "lm_head_mib": 27.09,
+        "total_4k_tied_mib": 136.78,
+        "total_8k_tied_mib": 183.19,
+        "total_4k_untied_fp16_embed_mib": 190.78,
+        "fits_256mib_4k_tied": true,
+        "fits_256mib_8k_tied": true,
+        "fits_256mib_4k_untied": true
+      },
+      "baselines": {
+        "same_prec_central_4gbps": {
+          "link_gbps": 4.0,
+          "linear_30L_ms": 16.5888,
+          "attn_30L_ms": 10.2058,
+          "host_ops_30L_ms": 0.1729,
+          "block_30L_ms": 26.9675,
+          "lm_head_ms": 7.1025,
+          "full_token_tpot_ms": 34.0953
+        },
+        "direct_link_8gbps": {
+          "link_gbps": 8.0,
+          "linear_30L_ms": 8.2944,
+          "attn_30L_ms": 5.1029,
+          "host_ops_30L_ms": 0.1729,
+          "block_30L_ms": 13.5702,
+          "lm_head_ms": 3.5512,
+          "full_token_tpot_ms": 17.1467
+        },
+        "direct_link_12p8gbps": {
+          "link_gbps": 12.8,
+          "linear_30L_ms": 5.3912,
+          "attn_30L_ms": 3.3275,
+          "host_ops_30L_ms": 0.1729,
+          "block_30L_ms": 8.8916,
+          "lm_head_ms": 2.306,
+          "full_token_tpot_ms": 11.2229
+        }
+      },
+      "speedups": {
+        "block_30L_vs_w8_fp16_4gbps": 5.32,
+        "block_30L_vs_same_prec_4gbps": 2.96,
+        "block_30L_vs_direct_8gbps": 1.49,
+        "block_30L_vs_direct_12p8gbps": 0.98,
+        "full_tpot_vs_w8_fp16_4gbps": 3.42,
+        "full_tpot_vs_same_prec_4gbps": 2.1,
+        "full_tpot_vs_direct_8gbps": 1.06,
+        "full_tpot_vs_direct_12p8gbps": 0.69
+      }
+    },
+    "w4g32_int8_host_lmw4": {
+      "weight_scheme": "w4_g32",
+      "kv_scheme": "int8",
+      "lm_head_mode": "host_w4",
+      "layers": 30,
+      "total_dram_cycles": 10849033,
+      "block_30L_ms": 9.1123,
+      "full_token_tpot_ms": 13.5613,
+      "sum_check_ms": 13.5613,
+      "bytes": {
+        "embed_read": 384,
+        "linear_30L_read": 66355200,
+        "kv_30L_read": 40809600,
+        "kv_30L_write": 13440,
+        "lm_head_read": 17694720
+      },
+      "breakdown_ms": {
+        "embed": 0.0001,
+        "rmsnorm_30L": 0.0384,
+        "act_prep_bcast_30L": 0.1256,
+        "qkv_dram_30L": 0.8437,
+        "qkv_tail_30L": 0.0182,
+        "rope_kvquant_30L": 0.025,
+        "attn_30L": 3.3275,
+        "o_dram_30L": 0.5074,
+        "o_tail_30L": 0.0125,
+        "residual_30L": 0.0173,
+        "gateup_dram_30L": 2.6922,
+        "gateup_tail_30L": 0.0499,
+        "swiglu_30L": 0.0922,
+        "down_dram_30L": 1.348,
+        "down_tail_30L": 0.0144,
+        "final_norm": 0.0006,
+        "lm_head": 4.4237,
+        "argmax": 0.0246
+      },
+      "dram_stats": {
+        "read_row_hits": 1914332,
+        "read_row_misses": 20817,
+        "read_row_conflicts": 15787,
+        "row_hit_rate_pct": 98.12,
+        "total_read_bursts": 1950936
+      },
+      "case_id": "w4g32_int8_host_lmw4",
+      "capacity": {
+        "linear_30L_mib": 63.28,
+        "kv_4k_mib": 46.41,
+        "kv_8k_mib": 92.81,
+        "lm_head_mib": 16.88,
+        "total_4k_tied_mib": 126.56,
+        "total_8k_tied_mib": 172.97,
+        "total_4k_untied_fp16_embed_mib": 180.56,
+        "fits_256mib_4k_tied": true,
+        "fits_256mib_8k_tied": true,
+        "fits_256mib_4k_untied": true
+      },
+      "baselines": {
+        "same_prec_central_4gbps": {
+          "link_gbps": 4.0,
+          "linear_30L_ms": 16.5888,
+          "attn_30L_ms": 10.2058,
+          "host_ops_30L_ms": 0.1729,
+          "block_30L_ms": 26.9675,
+          "lm_head_ms": 4.4237,
+          "full_token_tpot_ms": 31.4165
+        },
+        "direct_link_8gbps": {
+          "link_gbps": 8.0,
+          "linear_30L_ms": 8.2944,
+          "attn_30L_ms": 5.1029,
+          "host_ops_30L_ms": 0.1729,
+          "block_30L_ms": 13.5702,
+          "lm_head_ms": 2.2118,
+          "full_token_tpot_ms": 15.8073
+        },
+        "direct_link_12p8gbps": {
+          "link_gbps": 12.8,
+          "linear_30L_ms": 5.3913,
+          "attn_30L_ms": 3.3275,
+          "host_ops_30L_ms": 0.1729,
+          "block_30L_ms": 8.8917,
+          "lm_head_ms": 1.4363,
+          "full_token_tpot_ms": 10.3533
+        }
+      },
+      "speedups": {
+        "block_30L_vs_w8_fp16_4gbps": 5.32,
+        "block_30L_vs_same_prec_4gbps": 2.96,
+        "block_30L_vs_direct_8gbps": 1.49,
+        "block_30L_vs_direct_12p8gbps": 0.98,
+        "full_tpot_vs_w8_fp16_4gbps": 4.1,
+        "full_tpot_vs_same_prec_4gbps": 2.32,
+        "full_tpot_vs_direct_8gbps": 1.17,
+        "full_tpot_vs_direct_12p8gbps": 0.76
+      }
+    },
+    "w4g32_kivi4_bank_lmw8": {
+      "weight_scheme": "w4_g32",
+      "kv_scheme": "kivi4",
+      "lm_head_mode": "bank_w8",
+      "layers": 30,
+      "total_dram_cycles": 7798522,
+      "block_30L_ms": 7.4414,
+      "full_token_tpot_ms": 9.7482,
+      "sum_check_ms": 9.7482,
+      "bytes": {
+        "embed_read": 640,
+        "linear_30L_read": 66355200,
+        "kv_30L_read": 20221440,
+        "kv_30L_write": 7680,
+        "lm_head_read": 28409856
+      },
+      "breakdown_ms": {
+        "embed": 0.0001,
+        "rmsnorm_30L": 0.0384,
+        "act_prep_bcast_30L": 0.1256,
+        "qkv_dram_30L": 0.8438,
+        "qkv_tail_30L": 0.0182,
+        "rope_kvquant_30L": 0.0269,
+        "attn_30L": 1.6548,
+        "o_dram_30L": 0.5065,
+        "o_tail_30L": 0.0125,
+        "residual_30L": 0.0173,
+        "gateup_dram_30L": 2.6932,
+        "gateup_tail_30L": 0.0499,
+        "swiglu_30L": 0.0922,
+        "down_dram_30L": 1.3476,
+        "down_tail_30L": 0.0144,
+        "final_norm": 0.0012,
+        "lm_head": 2.3053,
+        "argmax": 0.0001
+      },
+      "dram_stats": {
+        "read_row_hits": 1760853,
+        "read_row_misses": 21253,
+        "read_row_conflicts": 14568,
+        "row_hit_rate_pct": 98.01,
+        "total_read_bursts": 1796674
+      },
+      "case_id": "w4g32_kivi4_bank_lmw8",
+      "capacity": {
+        "linear_30L_mib": 63.28,
+        "kv_4k_mib": 26.72,
+        "kv_8k_mib": 53.44,
+        "lm_head_mib": 27.09,
+        "total_4k_tied_mib": 117.09,
+        "total_8k_tied_mib": 143.81,
+        "total_4k_untied_fp16_embed_mib": 171.09,
+        "fits_256mib_4k_tied": true,
+        "fits_256mib_8k_tied": true,
+        "fits_256mib_4k_untied": true
+      },
+      "baselines": {
+        "same_prec_central_4gbps": {
+          "link_gbps": 4.0,
+          "linear_30L_ms": 16.5888,
+          "attn_30L_ms": 5.0573,
+          "host_ops_30L_ms": 0.1748,
+          "block_30L_ms": 21.8209,
+          "lm_head_ms": 7.1025,
+          "full_token_tpot_ms": 28.9487
+        },
+        "direct_link_8gbps": {
+          "link_gbps": 8.0,
+          "linear_30L_ms": 8.2944,
+          "attn_30L_ms": 2.5286,
+          "host_ops_30L_ms": 0.1748,
+          "block_30L_ms": 10.9978,
+          "lm_head_ms": 3.5512,
+          "full_token_tpot_ms": 14.5744
+        },
+        "direct_link_12p8gbps": {
+          "link_gbps": 12.8,
+          "linear_30L_ms": 5.3911,
+          "attn_30L_ms": 2.2124,
+          "host_ops_30L_ms": 0.1748,
+          "block_30L_ms": 7.7783,
+          "lm_head_ms": 2.306,
+          "full_token_tpot_ms": 10.1096
+        }
+      },
+      "speedups": {
+        "block_30L_vs_w8_fp16_4gbps": 6.51,
+        "block_30L_vs_same_prec_4gbps": 2.93,
+        "block_30L_vs_direct_8gbps": 1.48,
+        "block_30L_vs_direct_12p8gbps": 1.05,
+        "full_tpot_vs_w8_fp16_4gbps": 5.7,
+        "full_tpot_vs_same_prec_4gbps": 2.97,
+        "full_tpot_vs_direct_8gbps": 1.5,
+        "full_tpot_vs_direct_12p8gbps": 1.04
+      }
+    },
+    "w4g32_kivi4_bank_lmw4": {
+      "weight_scheme": "w4_g32",
+      "kv_scheme": "kivi4",
+      "lm_head_mode": "bank_w4",
+      "layers": 30,
+      "total_dram_cycles": 7103184,
+      "block_30L_ms": 7.4414,
+      "full_token_tpot_ms": 8.879,
+      "sum_check_ms": 8.879,
+      "bytes": {
+        "embed_read": 384,
+        "linear_30L_read": 66355200,
+        "kv_30L_read": 20221440,
+        "kv_30L_write": 7680,
+        "lm_head_read": 17694720
+      },
+      "breakdown_ms": {
+        "embed": 0.0001,
+        "rmsnorm_30L": 0.0384,
+        "act_prep_bcast_30L": 0.1256,
+        "qkv_dram_30L": 0.8438,
+        "qkv_tail_30L": 0.0182,
+        "rope_kvquant_30L": 0.0269,
+        "attn_30L": 1.6548,
+        "o_dram_30L": 0.5065,
+        "o_tail_30L": 0.0125,
+        "residual_30L": 0.0173,
+        "gateup_dram_30L": 2.6932,
+        "gateup_tail_30L": 0.0499,
+        "swiglu_30L": 0.0922,
+        "down_dram_30L": 1.3476,
+        "down_tail_30L": 0.0144,
+        "final_norm": 0.0014,
+        "lm_head": 1.436,
+        "argmax": 0.0001
+      },
+      "dram_stats": {
+        "read_row_hits": 1596920,
+        "read_row_misses": 19066,
+        "read_row_conflicts": 13260,
+        "row_hit_rate_pct": 98.02,
+        "total_read_bursts": 1629246
+      },
+      "case_id": "w4g32_kivi4_bank_lmw4",
+      "capacity": {
+        "linear_30L_mib": 63.28,
+        "kv_4k_mib": 26.72,
+        "kv_8k_mib": 53.44,
+        "lm_head_mib": 16.88,
+        "total_4k_tied_mib": 106.88,
+        "total_8k_tied_mib": 133.59,
+        "total_4k_untied_fp16_embed_mib": 160.88,
+        "fits_256mib_4k_tied": true,
+        "fits_256mib_8k_tied": true,
+        "fits_256mib_4k_untied": true
+      },
+      "baselines": {
+        "same_prec_central_4gbps": {
+          "link_gbps": 4.0,
+          "linear_30L_ms": 16.5888,
+          "attn_30L_ms": 5.0573,
+          "host_ops_30L_ms": 0.1748,
+          "block_30L_ms": 21.8209,
+          "lm_head_ms": 4.4237,
+          "full_token_tpot_ms": 26.2699
+        },
+        "direct_link_8gbps": {
+          "link_gbps": 8.0,
+          "linear_30L_ms": 8.2944,
+          "attn_30L_ms": 2.5286,
+          "host_ops_30L_ms": 0.1748,
+          "block_30L_ms": 10.9978,
+          "lm_head_ms": 2.2118,
+          "full_token_tpot_ms": 13.235
+        },
+        "direct_link_12p8gbps": {
+          "link_gbps": 12.8,
+          "linear_30L_ms": 5.3911,
+          "attn_30L_ms": 2.2124,
+          "host_ops_30L_ms": 0.1748,
+          "block_30L_ms": 7.7783,
+          "lm_head_ms": 1.4363,
+          "full_token_tpot_ms": 9.2399
+        }
+      },
+      "speedups": {
+        "block_30L_vs_w8_fp16_4gbps": 6.51,
+        "block_30L_vs_same_prec_4gbps": 2.93,
+        "block_30L_vs_direct_8gbps": 1.48,
+        "block_30L_vs_direct_12p8gbps": 1.05,
+        "full_tpot_vs_w8_fp16_4gbps": 6.26,
+        "full_tpot_vs_same_prec_4gbps": 2.96,
+        "full_tpot_vs_direct_8gbps": 1.49,
+        "full_tpot_vs_direct_12p8gbps": 1.04
+      }
+    },
+    "w4g32_kivi4_host_lmw8": {
+      "weight_scheme": "w4_g32",
+      "kv_scheme": "kivi4",
+      "lm_head_mode": "host_w8",
+      "layers": 30,
+      "total_dram_cycles": 11655348,
+      "block_30L_ms": 7.4414,
+      "full_token_tpot_ms": 14.5692,
+      "sum_check_ms": 14.5692,
+      "bytes": {
+        "embed_read": 640,
+        "linear_30L_read": 66355200,
+        "kv_30L_read": 20221440,
+        "kv_30L_write": 7680,
+        "lm_head_read": 28409856
+      },
+      "breakdown_ms": {
+        "embed": 0.0001,
+        "rmsnorm_30L": 0.0384,
+        "act_prep_bcast_30L": 0.1256,
+        "qkv_dram_30L": 0.8438,
+        "qkv_tail_30L": 0.0182,
+        "rope_kvquant_30L": 0.0269,
+        "attn_30L": 1.6548,
+        "o_dram_30L": 0.5065,
+        "o_tail_30L": 0.0125,
+        "residual_30L": 0.0173,
+        "gateup_dram_30L": 2.6932,
+        "gateup_tail_30L": 0.0499,
+        "swiglu_30L": 0.0922,
+        "down_dram_30L": 1.3476,
+        "down_tail_30L": 0.0144,
+        "final_norm": 0.0006,
+        "lm_head": 7.1025,
+        "argmax": 0.0246
+      },
+      "dram_stats": {
+        "read_row_hits": 1760853,
+        "read_row_misses": 21253,
+        "read_row_conflicts": 14568,
+        "row_hit_rate_pct": 98.01,
+        "total_read_bursts": 1796674
+      },
+      "case_id": "w4g32_kivi4_host_lmw8",
+      "capacity": {
+        "linear_30L_mib": 63.28,
+        "kv_4k_mib": 26.72,
+        "kv_8k_mib": 53.44,
+        "lm_head_mib": 27.09,
+        "total_4k_tied_mib": 117.09,
+        "total_8k_tied_mib": 143.81,
+        "total_4k_untied_fp16_embed_mib": 171.09,
+        "fits_256mib_4k_tied": true,
+        "fits_256mib_8k_tied": true,
+        "fits_256mib_4k_untied": true
+      },
+      "baselines": {
+        "same_prec_central_4gbps": {
+          "link_gbps": 4.0,
+          "linear_30L_ms": 16.5888,
+          "attn_30L_ms": 5.0573,
+          "host_ops_30L_ms": 0.1748,
+          "block_30L_ms": 21.8209,
+          "lm_head_ms": 7.1025,
+          "full_token_tpot_ms": 28.9487
+        },
+        "direct_link_8gbps": {
+          "link_gbps": 8.0,
+          "linear_30L_ms": 8.2944,
+          "attn_30L_ms": 2.5286,
+          "host_ops_30L_ms": 0.1748,
+          "block_30L_ms": 10.9978,
+          "lm_head_ms": 3.5512,
+          "full_token_tpot_ms": 14.5744
+        },
+        "direct_link_12p8gbps": {
+          "link_gbps": 12.8,
+          "linear_30L_ms": 5.3911,
+          "attn_30L_ms": 2.2124,
+          "host_ops_30L_ms": 0.1748,
+          "block_30L_ms": 7.7783,
+          "lm_head_ms": 2.306,
+          "full_token_tpot_ms": 10.1096
+        }
+      },
+      "speedups": {
+        "block_30L_vs_w8_fp16_4gbps": 6.51,
+        "block_30L_vs_same_prec_4gbps": 2.93,
+        "block_30L_vs_direct_8gbps": 1.48,
+        "block_30L_vs_direct_12p8gbps": 1.05,
+        "full_tpot_vs_w8_fp16_4gbps": 3.81,
+        "full_tpot_vs_same_prec_4gbps": 1.99,
+        "full_tpot_vs_direct_8gbps": 1.0,
+        "full_tpot_vs_direct_12p8gbps": 0.69
+      }
+    },
+    "w4g32_kivi4_host_lmw4": {
+      "weight_scheme": "w4_g32",
+      "kv_scheme": "kivi4",
+      "lm_head_mode": "host_w4",
+      "layers": 30,
+      "total_dram_cycles": 9512321,
+      "block_30L_ms": 7.4414,
+      "full_token_tpot_ms": 11.8904,
+      "sum_check_ms": 11.8904,
+      "bytes": {
+        "embed_read": 384,
+        "linear_30L_read": 66355200,
+        "kv_30L_read": 20221440,
+        "kv_30L_write": 7680,
+        "lm_head_read": 17694720
+      },
+      "breakdown_ms": {
+        "embed": 0.0001,
+        "rmsnorm_30L": 0.0384,
+        "act_prep_bcast_30L": 0.1256,
+        "qkv_dram_30L": 0.8438,
+        "qkv_tail_30L": 0.0182,
+        "rope_kvquant_30L": 0.0269,
+        "attn_30L": 1.6548,
+        "o_dram_30L": 0.5065,
+        "o_tail_30L": 0.0125,
+        "residual_30L": 0.0173,
+        "gateup_dram_30L": 2.6932,
+        "gateup_tail_30L": 0.0499,
+        "swiglu_30L": 0.0922,
+        "down_dram_30L": 1.3476,
+        "down_tail_30L": 0.0144,
+        "final_norm": 0.0006,
+        "lm_head": 4.4237,
+        "argmax": 0.0246
+      },
+      "dram_stats": {
+        "read_row_hits": 1596910,
+        "read_row_misses": 19076,
+        "read_row_conflicts": 13260,
+        "row_hit_rate_pct": 98.02,
+        "total_read_bursts": 1629246
+      },
+      "case_id": "w4g32_kivi4_host_lmw4",
+      "capacity": {
+        "linear_30L_mib": 63.28,
+        "kv_4k_mib": 26.72,
+        "kv_8k_mib": 53.44,
+        "lm_head_mib": 16.88,
+        "total_4k_tied_mib": 106.88,
+        "total_8k_tied_mib": 133.59,
+        "total_4k_untied_fp16_embed_mib": 160.88,
+        "fits_256mib_4k_tied": true,
+        "fits_256mib_8k_tied": true,
+        "fits_256mib_4k_untied": true
+      },
+      "baselines": {
+        "same_prec_central_4gbps": {
+          "link_gbps": 4.0,
+          "linear_30L_ms": 16.5888,
+          "attn_30L_ms": 5.0573,
+          "host_ops_30L_ms": 0.1748,
+          "block_30L_ms": 21.8209,
+          "lm_head_ms": 4.4237,
+          "full_token_tpot_ms": 26.2699
+        },
+        "direct_link_8gbps": {
+          "link_gbps": 8.0,
+          "linear_30L_ms": 8.2944,
+          "attn_30L_ms": 2.5286,
+          "host_ops_30L_ms": 0.1748,
+          "block_30L_ms": 10.9978,
+          "lm_head_ms": 2.2118,
+          "full_token_tpot_ms": 13.235
+        },
+        "direct_link_12p8gbps": {
+          "link_gbps": 12.8,
+          "linear_30L_ms": 5.3911,
+          "attn_30L_ms": 2.2124,
+          "host_ops_30L_ms": 0.1748,
+          "block_30L_ms": 7.7783,
+          "lm_head_ms": 1.4363,
+          "full_token_tpot_ms": 9.2399
+        }
+      },
+      "speedups": {
+        "block_30L_vs_w8_fp16_4gbps": 6.51,
+        "block_30L_vs_same_prec_4gbps": 2.93,
+        "block_30L_vs_direct_8gbps": 1.48,
+        "block_30L_vs_direct_12p8gbps": 1.05,
+        "full_tpot_vs_w8_fp16_4gbps": 4.67,
+        "full_tpot_vs_same_prec_4gbps": 2.21,
+        "full_tpot_vs_direct_8gbps": 1.11,
+        "full_tpot_vs_direct_12p8gbps": 0.78
+      }
+    }
+  }
+}

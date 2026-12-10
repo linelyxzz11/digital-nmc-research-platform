@@ -1,0 +1,291 @@
+{
+  "settings": {
+    "mesh": "8x8",
+    "workers": 32,
+    "mapping": "4x8 compact/tree",
+    "sram_mib_total": 8,
+    "worker_weight_kib": 32,
+    "dram_mib": 256,
+    "weight_and_activation": "signed W8A8",
+    "accumulation": "INT32",
+    "assumed_clock_mhz": 500,
+    "source_limit_gb_per_s": 4,
+    "source_limit_bytes_per_cycle": 8,
+    "source_only_cycles_floor": 331776,
+    "request_type": "16 B weight packets, 8 outstanding overall",
+    "ack_destination": 0
+  },
+  "cases": {
+    "baseline": {
+      "layer": 0,
+      "token": 5163,
+      "local_ingress": false,
+      "pingpong": false,
+      "phase_count": 25,
+      "numeric_outputs_checked": 3648,
+      "output_sha256": {
+        "gate": "8c78c0db765e1722b598064e05d99475fb44327d585b6a0819619e71e8cc037b",
+        "up": "af09dfc6cf65301100061fed6d505ddbcd42f0b7839c1a32c5015a0556a68868",
+        "down": "d018d5c519ded0b4796955f3e660c9c750b5c3e5a63310eb8a255dbb2580f259"
+      },
+      "max_outstanding": 8,
+      "shared_source_bytes_per_cycle": 8,
+      "measured_injected_weight_packets": {
+        "0": 165888
+      },
+      "measured_weight_request_flit_hops": 1524096,
+      "measured_weight_ack_flit_hops": 762048,
+      "measured_weight_total_flit_hops": 2286144,
+      "cycles": 579190,
+      "weight_wait_cycles": 498239,
+      "prefetch_hidden_cycles": 0,
+      "kernel_cycles": 23573,
+      "readback_cycles": 14592,
+      "activation_cycles": 42505,
+      "rearm_cycles": 281,
+      "source_bytes": 2654208,
+      "within_stream_packet_gap_histogram_cycles": {
+        "3": 165863
+      },
+      "cycles_saved_vs_baseline": 0,
+      "cycle_reduction_pct": 0.0,
+      "weight_wait_saved_vs_baseline": 0,
+      "weight_wait_reduction_pct": 0.0,
+      "weight_flit_hop_reduction_pct": 0.0
+    },
+    "ingress": {
+      "layer": 0,
+      "token": 5163,
+      "local_ingress": true,
+      "pingpong": false,
+      "phase_count": 25,
+      "numeric_outputs_checked": 3648,
+      "output_sha256": {
+        "gate": "8c78c0db765e1722b598064e05d99475fb44327d585b6a0819619e71e8cc037b",
+        "up": "af09dfc6cf65301100061fed6d505ddbcd42f0b7839c1a32c5015a0556a68868",
+        "down": "d018d5c519ded0b4796955f3e660c9c750b5c3e5a63310eb8a255dbb2580f259"
+      },
+      "max_outstanding": 8,
+      "shared_source_bytes_per_cycle": 8,
+      "measured_injected_weight_packets": {
+        "12": 77760,
+        "25": 88128
+      },
+      "measured_weight_request_flit_hops": 642816,
+      "measured_weight_ack_flit_hops": 762048,
+      "measured_weight_total_flit_hops": 1404864,
+      "cycles": 579090,
+      "weight_wait_cycles": 498139,
+      "prefetch_hidden_cycles": 0,
+      "kernel_cycles": 23573,
+      "readback_cycles": 14592,
+      "activation_cycles": 42505,
+      "rearm_cycles": 281,
+      "source_bytes": 2654208,
+      "within_stream_packet_gap_histogram_cycles": {
+        "3": 165863
+      },
+      "cycles_saved_vs_baseline": 100,
+      "cycle_reduction_pct": 0.017265491462214472,
+      "weight_wait_saved_vs_baseline": 100,
+      "weight_wait_reduction_pct": 0.020070688966540153,
+      "weight_flit_hop_reduction_pct": 38.54875283446712
+    },
+    "pingpong": {
+      "layer": 0,
+      "token": 5163,
+      "local_ingress": false,
+      "pingpong": true,
+      "phase_count": 25,
+      "numeric_outputs_checked": 3648,
+      "output_sha256": {
+        "gate": "8c78c0db765e1722b598064e05d99475fb44327d585b6a0819619e71e8cc037b",
+        "up": "af09dfc6cf65301100061fed6d505ddbcd42f0b7839c1a32c5015a0556a68868",
+        "down": "d018d5c519ded0b4796955f3e660c9c750b5c3e5a63310eb8a255dbb2580f259"
+      },
+      "max_outstanding": 8,
+      "shared_source_bytes_per_cycle": 8,
+      "measured_injected_weight_packets": {
+        "0": 165888
+      },
+      "measured_weight_request_flit_hops": 1524096,
+      "measured_weight_ack_flit_hops": 762048,
+      "measured_weight_total_flit_hops": 2286144,
+      "cycles": 542350,
+      "weight_wait_cycles": 461367,
+      "prefetch_hidden_cycles": 37056,
+      "kernel_cycles": 23605,
+      "readback_cycles": 14592,
+      "activation_cycles": 42505,
+      "rearm_cycles": 281,
+      "source_bytes": 2654208,
+      "within_stream_packet_gap_histogram_cycles": {
+        "3": 165759,
+        "4": 56,
+        "5": 32,
+        "7": 16
+      },
+      "cycles_saved_vs_baseline": 36840,
+      "cycle_reduction_pct": 6.360607054679812,
+      "weight_wait_saved_vs_baseline": 36872,
+      "weight_wait_reduction_pct": 7.400464435742686,
+      "weight_flit_hop_reduction_pct": 0.0
+    },
+    "combined": {
+      "layer": 0,
+      "token": 5163,
+      "local_ingress": true,
+      "pingpong": true,
+      "phase_count": 25,
+      "numeric_outputs_checked": 3648,
+      "output_sha256": {
+        "gate": "8c78c0db765e1722b598064e05d99475fb44327d585b6a0819619e71e8cc037b",
+        "up": "af09dfc6cf65301100061fed6d505ddbcd42f0b7839c1a32c5015a0556a68868",
+        "down": "d018d5c519ded0b4796955f3e660c9c750b5c3e5a63310eb8a255dbb2580f259"
+      },
+      "max_outstanding": 8,
+      "shared_source_bytes_per_cycle": 8,
+      "measured_injected_weight_packets": {
+        "12": 77760,
+        "25": 88128
+      },
+      "measured_weight_request_flit_hops": 642816,
+      "measured_weight_ack_flit_hops": 762048,
+      "measured_weight_total_flit_hops": 1404864,
+      "cycles": 542266,
+      "weight_wait_cycles": 461307,
+      "prefetch_hidden_cycles": 37032,
+      "kernel_cycles": 23581,
+      "readback_cycles": 14592,
+      "activation_cycles": 42505,
+      "rearm_cycles": 281,
+      "source_bytes": 2654208,
+      "within_stream_packet_gap_histogram_cycles": {
+        "3": 165663,
+        "4": 200
+      },
+      "cycles_saved_vs_baseline": 36924,
+      "cycle_reduction_pct": 6.375110067508071,
+      "weight_wait_saved_vs_baseline": 36932,
+      "weight_wait_reduction_pct": 7.41250684912261,
+      "weight_flit_hop_reduction_pct": 38.54875283446712
+    }
+  },
+  "mapped_synthesis": {
+    "tool": "Yosys 0.67+post (git sha1 b8e7da6f40ae8f552c116bf6c359b07c6533e159, Release, AppleClang clang++ 17.0.0.17000604)",
+    "isolated_synthesis_scopes": {
+      "worker_tile": {
+        "description": "Tile12, setting 64 Worker/Tile IDs, 4 MAC lanes, control and W/X/Y SRAM.",
+        "source_sha256": {
+          "nmc_tile_sram.sv": "d705e33da10ea6bdd048133bdd4b75060ae938406c78e027e4b1b92321b8f500",
+          "nmc_tile_compute.sv": "2924defba168e9528c9958d1911967bc37c0139d7b97dda8c9650db1bdaeb157",
+          "nmc_mac4.sv": "e0d9b48b1d1a527b586ef3d76cac5798b73bf4943eda9991df9088c5c7539699"
+        },
+        "baseline": {
+          "command": "read_verilog -sv nmc_mac4.sv nmc_tile_compute.sv nmc_tile_sram.sv; chparam -set TILE_ID 12 -set TILE_COUNT 64 -set WIDE_WEIGHT 1 -set FAST_WEIGHT_WRITES 1 -set PINGPONG_WEIGHT 0 nmc_tile_compute; synth_xilinx -family xcu -flatten -noiopad -noclkbuf -nolutram -top nmc_tile_compute; check -assert; write_json tile_0.json",
+          "mode": "TILE_ID=12_TILE_COUNT=64_WIDE_WEIGHT=1_FAST_WEIGHT_WRITES=1_PINGPONG_WEIGHT=0",
+          "estimated_logic_cells": 1074,
+          "primitive_counts": {
+            "$scopeinfo": 2,
+            "CARRY4": 166,
+            "DSP48E2": 6,
+            "FDRE": 701,
+            "INV": 594,
+            "LUT1": 18,
+            "LUT2": 397,
+            "LUT3": 351,
+            "LUT4": 170,
+            "LUT5": 131,
+            "LUT6": 422,
+            "MUXF7": 62,
+            "MUXF8": 20,
+            "MUXF9": 6,
+            "RAMB18E2": 5,
+            "RAMB36E2": 8
+          },
+          "weight_memory_primitives": {
+            "RAMB36E2": 8
+          }
+        },
+        "pingpong": {
+          "command": "read_verilog -sv nmc_mac4.sv nmc_tile_compute.sv nmc_tile_sram.sv; chparam -set TILE_ID 12 -set TILE_COUNT 64 -set WIDE_WEIGHT 1 -set FAST_WEIGHT_WRITES 1 -set PINGPONG_WEIGHT 1 nmc_tile_compute; synth_xilinx -family xcu -flatten -noiopad -noclkbuf -nolutram -top nmc_tile_compute; check -assert; write_json tile_1.json",
+          "mode": "TILE_ID=12_TILE_COUNT=64_WIDE_WEIGHT=1_FAST_WEIGHT_WRITES=1_PINGPONG_WEIGHT=1",
+          "estimated_logic_cells": 1275,
+          "primitive_counts": {
+            "$scopeinfo": 2,
+            "CARRY4": 166,
+            "DSP48E2": 6,
+            "FDRE": 702,
+            "INV": 578,
+            "LUT1": 78,
+            "LUT2": 434,
+            "LUT3": 502,
+            "LUT4": 178,
+            "LUT5": 119,
+            "LUT6": 476,
+            "MUXF7": 148,
+            "MUXF8": 61,
+            "MUXF9": 19,
+            "RAMB18E2": 5,
+            "RAMB36E2": 8
+          },
+          "weight_memory_primitives": {
+            "RAMB36E2": 8
+          }
+        }
+      },
+      "two_gateway_nis_and_selector": {
+        "description": "Only the two actual modified NI arbiters and original packet FIFOs at Tile12/25 with their shared ingress decoder, not the full network.",
+        "source_sha256": {
+          "gateway_nis.sv": "98ee57d7ce8f9b3f297e443c734d17f504be944da912d5fbd4680468e94c6ec6",
+          "nmc_packet_tx.sv": "670b4bb171f5cbb49647431826292781b51657f459676831f11d87f265575457"
+        },
+        "baseline": {
+          "command": "read_verilog -sv gateway_nis.sv nmc_packet_tx.sv; chparam -set LOCAL_WEIGHT_INGRESS 0 two_gateway_ni; synth_xilinx -family xcu -flatten -noiopad -noclkbuf -nolutram -top two_gateway_ni; check -assert; write_json ingress_0.json",
+          "mode": "LOCAL_WEIGHT_INGRESS=0",
+          "estimated_logic_cells": 2168,
+          "primitive_counts": {
+            "$scopeinfo": 4,
+            "CARRY4": 26,
+            "FDRE": 1112,
+            "FDSE": 8,
+            "INV": 142,
+            "LUT1": 120,
+            "LUT2": 102,
+            "LUT3": 1518,
+            "LUT4": 100,
+            "LUT5": 105,
+            "LUT6": 445,
+            "MUXF7": 326,
+            "MUXF8": 162,
+            "MUXF9": 48
+          },
+          "weight_memory_primitives": {}
+        },
+        "partition_local": {
+          "command": "read_verilog -sv gateway_nis.sv nmc_packet_tx.sv; chparam -set LOCAL_WEIGHT_INGRESS 1 two_gateway_ni; synth_xilinx -family xcu -flatten -noiopad -noclkbuf -nolutram -top two_gateway_ni; check -assert; write_json ingress_1.json",
+          "mode": "LOCAL_WEIGHT_INGRESS=1",
+          "estimated_logic_cells": 2241,
+          "primitive_counts": {
+            "$scopeinfo": 4,
+            "CARRY4": 26,
+            "FDRE": 1112,
+            "FDSE": 8,
+            "INV": 141,
+            "LUT1": 1,
+            "LUT2": 95,
+            "LUT3": 265,
+            "LUT4": 371,
+            "LUT5": 910,
+            "LUT6": 695,
+            "MUXF7": 242,
+            "MUXF8": 85
+          },
+          "weight_memory_primitives": {}
+        }
+      }
+    },
+    "ingress_production_mesh_sha256": "045d30b4d334c93f007b9febd19d3d13208749a84fd336f3574f51d828c69c35",
+    "disclaimer": "Mapped resource counts are not full-chip placement, area, energy or timing."
+  }
+}

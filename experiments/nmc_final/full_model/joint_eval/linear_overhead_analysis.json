@@ -1,0 +1,24 @@
+{
+  "source": "/Users/Admin/Documents/\u5b66\u9662/computer architecture/NMC_ffn_stream_20261207/results/combined_timing.csv",
+  "ffn_current_exposed_nonweight_cyc_L": 43927,
+  "ffn_current_exposed_nonweight_ms_30L": 2.636,
+  "down_proj_per_band_input_cyc": 4531,
+  "down_proj_redundant_8_bands_cyc_L": 36248,
+  "down_proj_redundant_8_bands_ms_30L": 2.175,
+  "ffn_after_down_reuse_exposed_cyc_L": 7679,
+  "ffn_after_down_reuse_exposed_ms_30L": 0.461,
+  "qkvo_after_input_reuse_exposed_cyc_L": 5460,
+  "qkvo_after_input_reuse_exposed_ms_30L": 0.328,
+  "total_linear_exposed_before_ms_30L": 3.514,
+  "total_linear_exposed_after_reuse_ms_30L": 0.788,
+  "saved_ms_30L": 2.726,
+  "max_band_compute_plus_readback_cyc": {
+    "gate_up": 1757,
+    "down": 1118
+  },
+  "w4_asym_g64_band_dram_cyc_at_12_30_gbps": {
+    "gate_up": 2529,
+    "down": 2248
+  },
+  "all_bands_compute_hidden_under_w4_dram": true
+}

@@ -1,0 +1,578 @@
+[
+  {
+    "name": "int8_sym_tok_w8_staggered64B_overlap",
+    "scheme_id": "int8_sym_tok",
+    "desc": "INT8 sym FP16-scale (396 B/tok, 0 sinks, 661 warm, 3435 cold, 21255 bursts)",
+    "bytes_per_token": 396,
+    "sink_fp16": 0,
+    "warm_tokens": 661,
+    "cold_tokens": 3435,
+    "shard_bursts": [
+      10631,
+      10624
+    ],
+    "total_bursts": 21255,
+    "append_bursts": 7,
+    "window": 8,
+    "stripe_bytes": 64,
+    "append_mode": "overlap_at:551",
+    "issue_mode": "shared_pool",
+    "append_bank": 15,
+    "overlap_ingress": true,
+    "ingress_500mhz_cycles": 344,
+    "causal_dram_trigger": 551,
+    "start_rtl_cycle": 344,
+    "append_done_rtl_cycle": 55217,
+    "last_cold_read_rtl_cycle": 55185,
+    "dram": {
+      "elapsed_cycles": 88347,
+      "last_read_cycle": 88295,
+      "append_done_cycle": 88347,
+      "shard_last_cycles": [
+        88295,
+        88267
+      ],
+      "shard_tail_cycles": 28,
+      "drain_us": 110.434,
+      "effective_GBps": 12.318,
+      "read_row_hits": 20972,
+      "read_row_misses": 118,
+      "read_row_conflicts": 165,
+      "peak_outstanding": 8
+    },
+    "files": {
+      "trace": "/Users/Admin/Documents/\u5b66\u9662/computer architecture/NMC_autoresearch_20261209/dram_sched/quant_traces/int8_sym_tok_w8_staggered64B_overlap/trace.txt",
+      "dram_csv": "/Users/Admin/Documents/\u5b66\u9662/computer architecture/NMC_autoresearch_20261209/dram_sched/quant_traces/int8_sym_tok_w8_staggered64B_overlap/dram.csv",
+      "dram_json": "/Users/Admin/Documents/\u5b66\u9662/computer architecture/NMC_autoresearch_20261209/dram_sched/quant_traces/int8_sym_tok_w8_staggered64B_overlap/dram.json",
+      "dram_stats": "/Users/Admin/Documents/\u5b66\u9662/computer architecture/NMC_autoresearch_20261209/dram_sched/quant_traces/int8_sym_tok_w8_staggered64B_overlap/dram_stats.yaml"
+    }
+  },
+  {
+    "name": "int8_sym_tok_w16_staggered64B_overlap",
+    "scheme_id": "int8_sym_tok",
+    "desc": "INT8 sym FP16-scale (396 B/tok, 0 sinks, 661 warm, 3435 cold, 21255 bursts)",
+    "bytes_per_token": 396,
+    "sink_fp16": 0,
+    "warm_tokens": 661,
+    "cold_tokens": 3435,
+    "shard_bursts": [
+      10631,
+      10624
+    ],
+    "total_bursts": 21255,
+    "append_bursts": 7,
+    "window": 16,
+    "stripe_bytes": 64,
+    "append_mode": "overlap_at:551",
+    "issue_mode": "shared_pool",
+    "append_bank": 15,
+    "overlap_ingress": true,
+    "ingress_500mhz_cycles": 344,
+    "causal_dram_trigger": 551,
+    "start_rtl_cycle": 344,
+    "append_done_rtl_cycle": 55267,
+    "last_cold_read_rtl_cycle": 55235,
+    "dram": {
+      "elapsed_cycles": 88427,
+      "last_read_cycle": 88375,
+      "append_done_cycle": 88427,
+      "shard_last_cycles": [
+        88375,
+        88345
+      ],
+      "shard_tail_cycles": 30,
+      "drain_us": 110.534,
+      "effective_GBps": 12.307,
+      "read_row_hits": 20808,
+      "read_row_misses": 282,
+      "read_row_conflicts": 165,
+      "peak_outstanding": 16
+    },
+    "files": {
+      "trace": "/Users/Admin/Documents/\u5b66\u9662/computer architecture/NMC_autoresearch_20261209/dram_sched/quant_traces/int8_sym_tok_w16_staggered64B_overlap/trace.txt",
+      "dram_csv": "/Users/Admin/Documents/\u5b66\u9662/computer architecture/NMC_autoresearch_20261209/dram_sched/quant_traces/int8_sym_tok_w16_staggered64B_overlap/dram.csv",
+      "dram_json": "/Users/Admin/Documents/\u5b66\u9662/computer architecture/NMC_autoresearch_20261209/dram_sched/quant_traces/int8_sym_tok_w16_staggered64B_overlap/dram.json",
+      "dram_stats": "/Users/Admin/Documents/\u5b66\u9662/computer architecture/NMC_autoresearch_20261209/dram_sched/quant_traces/int8_sym_tok_w16_staggered64B_overlap/dram_stats.yaml"
+    }
+  },
+  {
+    "name": "int8_sym_tok_w16_staggered256B_overlap",
+    "scheme_id": "int8_sym_tok",
+    "desc": "INT8 sym FP16-scale (396 B/tok, 0 sinks, 661 warm, 3435 cold, 21255 bursts)",
+    "bytes_per_token": 396,
+    "sink_fp16": 0,
+    "warm_tokens": 661,
+    "cold_tokens": 3435,
+    "shard_bursts": [
+      10631,
+      10624
+    ],
+    "total_bursts": 21255,
+    "append_bursts": 7,
+    "window": 16,
+    "stripe_bytes": 256,
+    "append_mode": "overlap_at:551",
+    "issue_mode": "shared_pool",
+    "append_bank": 15,
+    "overlap_ingress": true,
+    "ingress_500mhz_cycles": 344,
+    "causal_dram_trigger": 551,
+    "start_rtl_cycle": 344,
+    "append_done_rtl_cycle": 55215,
+    "last_cold_read_rtl_cycle": 55182,
+    "dram": {
+      "elapsed_cycles": 88343,
+      "last_read_cycle": 88291,
+      "append_done_cycle": 88343,
+      "shard_last_cycles": [
+        88291,
+        88271
+      ],
+      "shard_tail_cycles": 20,
+      "drain_us": 110.429,
+      "effective_GBps": 12.319,
+      "read_row_hits": 20974,
+      "read_row_misses": 120,
+      "read_row_conflicts": 161,
+      "peak_outstanding": 16
+    },
+    "files": {
+      "trace": "/Users/Admin/Documents/\u5b66\u9662/computer architecture/NMC_autoresearch_20261209/dram_sched/quant_traces/int8_sym_tok_w16_staggered256B_overlap/trace.txt",
+      "dram_csv": "/Users/Admin/Documents/\u5b66\u9662/computer architecture/NMC_autoresearch_20261209/dram_sched/quant_traces/int8_sym_tok_w16_staggered256B_overlap/dram.csv",
+      "dram_json": "/Users/Admin/Documents/\u5b66\u9662/computer architecture/NMC_autoresearch_20261209/dram_sched/quant_traces/int8_sym_tok_w16_staggered256B_overlap/dram.json",
+      "dram_stats": "/Users/Admin/Documents/\u5b66\u9662/computer architecture/NMC_autoresearch_20261209/dram_sched/quant_traces/int8_sym_tok_w16_staggered256B_overlap/dram_stats.yaml"
+    }
+  },
+  {
+    "name": "int8_sym_tok_w8_staggered64B_serial",
+    "scheme_id": "int8_sym_tok",
+    "desc": "INT8 sym FP16-scale (396 B/tok, 0 sinks, 661 warm, 3435 cold, 21255 bursts)",
+    "bytes_per_token": 396,
+    "sink_fp16": 0,
+    "warm_tokens": 661,
+    "cold_tokens": 3435,
+    "shard_bursts": [
+      10631,
+      10624
+    ],
+    "total_bursts": 21255,
+    "append_bursts": 7,
+    "window": 8,
+    "stripe_bytes": 64,
+    "append_mode": "serial_before",
+    "issue_mode": "shared_pool",
+    "append_bank": 13,
+    "overlap_ingress": false,
+    "ingress_500mhz_cycles": 344,
+    "causal_dram_trigger": null,
+    "start_rtl_cycle": 386,
+    "append_done_rtl_cycle": 386,
+    "last_cold_read_rtl_cycle": 55579,
+    "dram": {
+      "elapsed_cycles": 88375,
+      "last_read_cycle": 88375,
+      "append_done_cycle": 67,
+      "shard_last_cycles": [
+        88375,
+        88347
+      ],
+      "shard_tail_cycles": 28,
+      "drain_us": 110.469,
+      "effective_GBps": 12.314,
+      "read_row_hits": 20971,
+      "read_row_misses": 118,
+      "read_row_conflicts": 166,
+      "peak_outstanding": 8
+    },
+    "files": {
+      "trace": "/Users/Admin/Documents/\u5b66\u9662/computer architecture/NMC_autoresearch_20261209/dram_sched/quant_traces/int8_sym_tok_w8_staggered64B_serial/trace.txt",
+      "dram_csv": "/Users/Admin/Documents/\u5b66\u9662/computer architecture/NMC_autoresearch_20261209/dram_sched/quant_traces/int8_sym_tok_w8_staggered64B_serial/dram.csv",
+      "dram_json": "/Users/Admin/Documents/\u5b66\u9662/computer architecture/NMC_autoresearch_20261209/dram_sched/quant_traces/int8_sym_tok_w8_staggered64B_serial/dram.json",
+      "dram_stats": "/Users/Admin/Documents/\u5b66\u9662/computer architecture/NMC_autoresearch_20261209/dram_sched/quant_traces/int8_sym_tok_w8_staggered64B_serial/dram_stats.yaml"
+    }
+  },
+  {
+    "name": "k8v4_g32_s4_w8_staggered64B_overlap",
+    "scheme_id": "k8v4_g32_s4",
+    "desc": "Mixed K8sym/V4asym-g32 + 4 FP16 sinks (320 B/tok = 5 bursts/tok, 813 warm, 3283 cold, 16415 bursts)",
+    "bytes_per_token": 320,
+    "sink_fp16": 4,
+    "warm_tokens": 813,
+    "cold_tokens": 3283,
+    "shard_bursts": [
+      8210,
+      8205
+    ],
+    "total_bursts": 16415,
+    "append_bursts": 5,
+    "window": 8,
+    "stripe_bytes": 64,
+    "append_mode": "overlap_at:525",
+    "issue_mode": "shared_pool",
+    "append_bank": 15,
+    "overlap_ingress": true,
+    "ingress_500mhz_cycles": 328,
+    "causal_dram_trigger": 525,
+    "start_rtl_cycle": 328,
+    "append_done_rtl_cycle": 42531,
+    "last_cold_read_rtl_cycle": 42505,
+    "dram": {
+      "elapsed_cycles": 68049,
+      "last_read_cycle": 68007,
+      "append_done_cycle": 68049,
+      "shard_last_cycles": [
+        68007,
+        67987
+      ],
+      "shard_tail_cycles": 20,
+      "drain_us": 85.061,
+      "effective_GBps": 12.351,
+      "read_row_hits": 16201,
+      "read_row_misses": 86,
+      "read_row_conflicts": 128,
+      "peak_outstanding": 8
+    },
+    "files": {
+      "trace": "/Users/Admin/Documents/\u5b66\u9662/computer architecture/NMC_autoresearch_20261209/dram_sched/quant_traces/k8v4_g32_s4_w8_staggered64B_overlap/trace.txt",
+      "dram_csv": "/Users/Admin/Documents/\u5b66\u9662/computer architecture/NMC_autoresearch_20261209/dram_sched/quant_traces/k8v4_g32_s4_w8_staggered64B_overlap/dram.csv",
+      "dram_json": "/Users/Admin/Documents/\u5b66\u9662/computer architecture/NMC_autoresearch_20261209/dram_sched/quant_traces/k8v4_g32_s4_w8_staggered64B_overlap/dram.json",
+      "dram_stats": "/Users/Admin/Documents/\u5b66\u9662/computer architecture/NMC_autoresearch_20261209/dram_sched/quant_traces/k8v4_g32_s4_w8_staggered64B_overlap/dram_stats.yaml"
+    }
+  },
+  {
+    "name": "k8v4_g32_s4_w16_staggered64B_overlap",
+    "scheme_id": "k8v4_g32_s4",
+    "desc": "Mixed K8sym/V4asym-g32 + 4 FP16 sinks (320 B/tok = 5 bursts/tok, 813 warm, 3283 cold, 16415 bursts)",
+    "bytes_per_token": 320,
+    "sink_fp16": 4,
+    "warm_tokens": 813,
+    "cold_tokens": 3283,
+    "shard_bursts": [
+      8210,
+      8205
+    ],
+    "total_bursts": 16415,
+    "append_bursts": 5,
+    "window": 16,
+    "stripe_bytes": 64,
+    "append_mode": "overlap_at:525",
+    "issue_mode": "shared_pool",
+    "append_bank": 15,
+    "overlap_ingress": true,
+    "ingress_500mhz_cycles": 328,
+    "causal_dram_trigger": 525,
+    "start_rtl_cycle": 328,
+    "append_done_rtl_cycle": 42569,
+    "last_cold_read_rtl_cycle": 42542,
+    "dram": {
+      "elapsed_cycles": 68109,
+      "last_read_cycle": 68067,
+      "append_done_cycle": 68109,
+      "shard_last_cycles": [
+        68067,
+        68047
+      ],
+      "shard_tail_cycles": 20,
+      "drain_us": 85.136,
+      "effective_GBps": 12.34,
+      "read_row_hits": 16074,
+      "read_row_misses": 213,
+      "read_row_conflicts": 128,
+      "peak_outstanding": 16
+    },
+    "files": {
+      "trace": "/Users/Admin/Documents/\u5b66\u9662/computer architecture/NMC_autoresearch_20261209/dram_sched/quant_traces/k8v4_g32_s4_w16_staggered64B_overlap/trace.txt",
+      "dram_csv": "/Users/Admin/Documents/\u5b66\u9662/computer architecture/NMC_autoresearch_20261209/dram_sched/quant_traces/k8v4_g32_s4_w16_staggered64B_overlap/dram.csv",
+      "dram_json": "/Users/Admin/Documents/\u5b66\u9662/computer architecture/NMC_autoresearch_20261209/dram_sched/quant_traces/k8v4_g32_s4_w16_staggered64B_overlap/dram.json",
+      "dram_stats": "/Users/Admin/Documents/\u5b66\u9662/computer architecture/NMC_autoresearch_20261209/dram_sched/quant_traces/k8v4_g32_s4_w16_staggered64B_overlap/dram_stats.yaml"
+    }
+  },
+  {
+    "name": "k8v4_g32_s4_w16_staggered256B_overlap",
+    "scheme_id": "k8v4_g32_s4",
+    "desc": "Mixed K8sym/V4asym-g32 + 4 FP16 sinks (320 B/tok = 5 bursts/tok, 813 warm, 3283 cold, 16415 bursts)",
+    "bytes_per_token": 320,
+    "sink_fp16": 4,
+    "warm_tokens": 813,
+    "cold_tokens": 3283,
+    "shard_bursts": [
+      8210,
+      8205
+    ],
+    "total_bursts": 16415,
+    "append_bursts": 5,
+    "window": 16,
+    "stripe_bytes": 256,
+    "append_mode": "overlap_at:525",
+    "issue_mode": "shared_pool",
+    "append_bank": 15,
+    "overlap_ingress": true,
+    "ingress_500mhz_cycles": 328,
+    "causal_dram_trigger": 525,
+    "start_rtl_cycle": 328,
+    "append_done_rtl_cycle": 42529,
+    "last_cold_read_rtl_cycle": 42502,
+    "dram": {
+      "elapsed_cycles": 68045,
+      "last_read_cycle": 68003,
+      "append_done_cycle": 68045,
+      "shard_last_cycles": [
+        68003,
+        67983
+      ],
+      "shard_tail_cycles": 20,
+      "drain_us": 85.056,
+      "effective_GBps": 12.351,
+      "read_row_hits": 16203,
+      "read_row_misses": 88,
+      "read_row_conflicts": 124,
+      "peak_outstanding": 16
+    },
+    "files": {
+      "trace": "/Users/Admin/Documents/\u5b66\u9662/computer architecture/NMC_autoresearch_20261209/dram_sched/quant_traces/k8v4_g32_s4_w16_staggered256B_overlap/trace.txt",
+      "dram_csv": "/Users/Admin/Documents/\u5b66\u9662/computer architecture/NMC_autoresearch_20261209/dram_sched/quant_traces/k8v4_g32_s4_w16_staggered256B_overlap/dram.csv",
+      "dram_json": "/Users/Admin/Documents/\u5b66\u9662/computer architecture/NMC_autoresearch_20261209/dram_sched/quant_traces/k8v4_g32_s4_w16_staggered256B_overlap/dram.json",
+      "dram_stats": "/Users/Admin/Documents/\u5b66\u9662/computer architecture/NMC_autoresearch_20261209/dram_sched/quant_traces/k8v4_g32_s4_w16_staggered256B_overlap/dram_stats.yaml"
+    }
+  },
+  {
+    "name": "k8v4_g32_s4_w8_staggered64B_serial",
+    "scheme_id": "k8v4_g32_s4",
+    "desc": "Mixed K8sym/V4asym-g32 + 4 FP16 sinks (320 B/tok = 5 bursts/tok, 813 warm, 3283 cold, 16415 bursts)",
+    "bytes_per_token": 320,
+    "sink_fp16": 4,
+    "warm_tokens": 813,
+    "cold_tokens": 3283,
+    "shard_bursts": [
+      8210,
+      8205
+    ],
+    "total_bursts": 16415,
+    "append_bursts": 5,
+    "window": 8,
+    "stripe_bytes": 64,
+    "append_mode": "serial_before",
+    "issue_mode": "shared_pool",
+    "append_bank": 13,
+    "overlap_ingress": false,
+    "ingress_500mhz_cycles": 328,
+    "causal_dram_trigger": null,
+    "start_rtl_cycle": 364,
+    "append_done_rtl_cycle": 364,
+    "last_cold_read_rtl_cycle": 42873,
+    "dram": {
+      "elapsed_cycles": 68071,
+      "last_read_cycle": 68071,
+      "append_done_cycle": 57,
+      "shard_last_cycles": [
+        68071,
+        68051
+      ],
+      "shard_tail_cycles": 20,
+      "drain_us": 85.089,
+      "effective_GBps": 12.347,
+      "read_row_hits": 16199,
+      "read_row_misses": 87,
+      "read_row_conflicts": 129,
+      "peak_outstanding": 8
+    },
+    "files": {
+      "trace": "/Users/Admin/Documents/\u5b66\u9662/computer architecture/NMC_autoresearch_20261209/dram_sched/quant_traces/k8v4_g32_s4_w8_staggered64B_serial/trace.txt",
+      "dram_csv": "/Users/Admin/Documents/\u5b66\u9662/computer architecture/NMC_autoresearch_20261209/dram_sched/quant_traces/k8v4_g32_s4_w8_staggered64B_serial/dram.csv",
+      "dram_json": "/Users/Admin/Documents/\u5b66\u9662/computer architecture/NMC_autoresearch_20261209/dram_sched/quant_traces/k8v4_g32_s4_w8_staggered64B_serial/dram.json",
+      "dram_stats": "/Users/Admin/Documents/\u5b66\u9662/computer architecture/NMC_autoresearch_20261209/dram_sched/quant_traces/k8v4_g32_s4_w8_staggered64B_serial/dram_stats.yaml"
+    }
+  },
+  {
+    "name": "kivi4_ch64_s4_w8_staggered64B_overlap",
+    "scheme_id": "kivi4_ch64_s4",
+    "desc": "KIVI INT4 Ch64-K / g32-V + 4 FP16 sinks (228 B/tok, 1140 warm, 2956 cold, 10532 bursts)",
+    "bytes_per_token": 228,
+    "sink_fp16": 4,
+    "warm_tokens": 1140,
+    "cold_tokens": 2956,
+    "shard_bursts": [
+      5266,
+      5266
+    ],
+    "total_bursts": 10532,
+    "append_bursts": 4,
+    "window": 8,
+    "stripe_bytes": 64,
+    "append_mode": "overlap_at:513",
+    "issue_mode": "shared_pool",
+    "append_bank": 15,
+    "overlap_ingress": true,
+    "ingress_500mhz_cycles": 320,
+    "causal_dram_trigger": 513,
+    "start_rtl_cycle": 320,
+    "append_done_rtl_cycle": 27240,
+    "last_cold_read_rtl_cycle": 27217,
+    "dram": {
+      "elapsed_cycles": 43584,
+      "last_read_cycle": 43547,
+      "append_done_cycle": 43584,
+      "shard_last_cycles": [
+        43543,
+        43547
+      ],
+      "shard_tail_cycles": 4,
+      "drain_us": 54.48,
+      "effective_GBps": 12.372,
+      "read_row_hits": 10394,
+      "read_row_misses": 56,
+      "read_row_conflicts": 82,
+      "peak_outstanding": 8
+    },
+    "files": {
+      "trace": "/Users/Admin/Documents/\u5b66\u9662/computer architecture/NMC_autoresearch_20261209/dram_sched/quant_traces/kivi4_ch64_s4_w8_staggered64B_overlap/trace.txt",
+      "dram_csv": "/Users/Admin/Documents/\u5b66\u9662/computer architecture/NMC_autoresearch_20261209/dram_sched/quant_traces/kivi4_ch64_s4_w8_staggered64B_overlap/dram.csv",
+      "dram_json": "/Users/Admin/Documents/\u5b66\u9662/computer architecture/NMC_autoresearch_20261209/dram_sched/quant_traces/kivi4_ch64_s4_w8_staggered64B_overlap/dram.json",
+      "dram_stats": "/Users/Admin/Documents/\u5b66\u9662/computer architecture/NMC_autoresearch_20261209/dram_sched/quant_traces/kivi4_ch64_s4_w8_staggered64B_overlap/dram_stats.yaml"
+    }
+  },
+  {
+    "name": "kivi4_ch64_s4_w16_staggered64B_overlap",
+    "scheme_id": "kivi4_ch64_s4",
+    "desc": "KIVI INT4 Ch64-K / g32-V + 4 FP16 sinks (228 B/tok, 1140 warm, 2956 cold, 10532 bursts)",
+    "bytes_per_token": 228,
+    "sink_fp16": 4,
+    "warm_tokens": 1140,
+    "cold_tokens": 2956,
+    "shard_bursts": [
+      5266,
+      5266
+    ],
+    "total_bursts": 10532,
+    "append_bursts": 4,
+    "window": 16,
+    "stripe_bytes": 64,
+    "append_mode": "overlap_at:513",
+    "issue_mode": "shared_pool",
+    "append_bank": 15,
+    "overlap_ingress": true,
+    "ingress_500mhz_cycles": 320,
+    "causal_dram_trigger": 513,
+    "start_rtl_cycle": 320,
+    "append_done_rtl_cycle": 27264,
+    "last_cold_read_rtl_cycle": 27240,
+    "dram": {
+      "elapsed_cycles": 43621,
+      "last_read_cycle": 43584,
+      "append_done_cycle": 43621,
+      "shard_last_cycles": [
+        43580,
+        43584
+      ],
+      "shard_tail_cycles": 4,
+      "drain_us": 54.526,
+      "effective_GBps": 12.362,
+      "read_row_hits": 10313,
+      "read_row_misses": 137,
+      "read_row_conflicts": 82,
+      "peak_outstanding": 16
+    },
+    "files": {
+      "trace": "/Users/Admin/Documents/\u5b66\u9662/computer architecture/NMC_autoresearch_20261209/dram_sched/quant_traces/kivi4_ch64_s4_w16_staggered64B_overlap/trace.txt",
+      "dram_csv": "/Users/Admin/Documents/\u5b66\u9662/computer architecture/NMC_autoresearch_20261209/dram_sched/quant_traces/kivi4_ch64_s4_w16_staggered64B_overlap/dram.csv",
+      "dram_json": "/Users/Admin/Documents/\u5b66\u9662/computer architecture/NMC_autoresearch_20261209/dram_sched/quant_traces/kivi4_ch64_s4_w16_staggered64B_overlap/dram.json",
+      "dram_stats": "/Users/Admin/Documents/\u5b66\u9662/computer architecture/NMC_autoresearch_20261209/dram_sched/quant_traces/kivi4_ch64_s4_w16_staggered64B_overlap/dram_stats.yaml"
+    }
+  },
+  {
+    "name": "kivi4_ch64_s4_w16_staggered256B_overlap",
+    "scheme_id": "kivi4_ch64_s4",
+    "desc": "KIVI INT4 Ch64-K / g32-V + 4 FP16 sinks (228 B/tok, 1140 warm, 2956 cold, 10532 bursts)",
+    "bytes_per_token": 228,
+    "sink_fp16": 4,
+    "warm_tokens": 1140,
+    "cold_tokens": 2956,
+    "shard_bursts": [
+      5266,
+      5266
+    ],
+    "total_bursts": 10532,
+    "append_bursts": 4,
+    "window": 16,
+    "stripe_bytes": 256,
+    "append_mode": "overlap_at:513",
+    "issue_mode": "shared_pool",
+    "append_bank": 15,
+    "overlap_ingress": true,
+    "ingress_500mhz_cycles": 320,
+    "causal_dram_trigger": 513,
+    "start_rtl_cycle": 320,
+    "append_done_rtl_cycle": 27238,
+    "last_cold_read_rtl_cycle": 27215,
+    "dram": {
+      "elapsed_cycles": 43580,
+      "last_read_cycle": 43543,
+      "append_done_cycle": 43580,
+      "shard_last_cycles": [
+        43539,
+        43543
+      ],
+      "shard_tail_cycles": 4,
+      "drain_us": 54.475,
+      "effective_GBps": 12.374,
+      "read_row_hits": 10396,
+      "read_row_misses": 56,
+      "read_row_conflicts": 80,
+      "peak_outstanding": 16
+    },
+    "files": {
+      "trace": "/Users/Admin/Documents/\u5b66\u9662/computer architecture/NMC_autoresearch_20261209/dram_sched/quant_traces/kivi4_ch64_s4_w16_staggered256B_overlap/trace.txt",
+      "dram_csv": "/Users/Admin/Documents/\u5b66\u9662/computer architecture/NMC_autoresearch_20261209/dram_sched/quant_traces/kivi4_ch64_s4_w16_staggered256B_overlap/dram.csv",
+      "dram_json": "/Users/Admin/Documents/\u5b66\u9662/computer architecture/NMC_autoresearch_20261209/dram_sched/quant_traces/kivi4_ch64_s4_w16_staggered256B_overlap/dram.json",
+      "dram_stats": "/Users/Admin/Documents/\u5b66\u9662/computer architecture/NMC_autoresearch_20261209/dram_sched/quant_traces/kivi4_ch64_s4_w16_staggered256B_overlap/dram_stats.yaml"
+    }
+  },
+  {
+    "name": "kivi4_ch64_s4_w8_staggered64B_serial",
+    "scheme_id": "kivi4_ch64_s4",
+    "desc": "KIVI INT4 Ch64-K / g32-V + 4 FP16 sinks (228 B/tok, 1140 warm, 2956 cold, 10532 bursts)",
+    "bytes_per_token": 228,
+    "sink_fp16": 4,
+    "warm_tokens": 1140,
+    "cold_tokens": 2956,
+    "shard_bursts": [
+      5266,
+      5266
+    ],
+    "total_bursts": 10532,
+    "append_bursts": 4,
+    "window": 8,
+    "stripe_bytes": 64,
+    "append_mode": "serial_before",
+    "issue_mode": "shared_pool",
+    "append_bank": 13,
+    "overlap_ingress": false,
+    "ingress_500mhz_cycles": 320,
+    "causal_dram_trigger": null,
+    "start_rtl_cycle": 353,
+    "append_done_rtl_cycle": 353,
+    "last_cold_read_rtl_cycle": 27574,
+    "dram": {
+      "elapsed_cycles": 43606,
+      "last_read_cycle": 43606,
+      "append_done_cycle": 52,
+      "shard_last_cycles": [
+        43602,
+        43606
+      ],
+      "shard_tail_cycles": 4,
+      "drain_us": 54.508,
+      "effective_GBps": 12.366,
+      "read_row_hits": 10394,
+      "read_row_misses": 55,
+      "read_row_conflicts": 83,
+      "peak_outstanding": 8
+    },
+    "files": {
+      "trace": "/Users/Admin/Documents/\u5b66\u9662/computer architecture/NMC_autoresearch_20261209/dram_sched/quant_traces/kivi4_ch64_s4_w8_staggered64B_serial/trace.txt",
+      "dram_csv": "/Users/Admin/Documents/\u5b66\u9662/computer architecture/NMC_autoresearch_20261209/dram_sched/quant_traces/kivi4_ch64_s4_w8_staggered64B_serial/dram.csv",
+      "dram_json": "/Users/Admin/Documents/\u5b66\u9662/computer architecture/NMC_autoresearch_20261209/dram_sched/quant_traces/kivi4_ch64_s4_w8_staggered64B_serial/dram.json",
+      "dram_stats": "/Users/Admin/Documents/\u5b66\u9662/computer architecture/NMC_autoresearch_20261209/dram_sched/quant_traces/kivi4_ch64_s4_w8_staggered64B_serial/dram_stats.yaml"
+    }
+  }
+]

@@ -1,0 +1,578 @@
+{
+  "checkpoint": "/tmp/smollm2-multilayer.KfKnRG",
+  "layers_quantized": 30,
+  "fp32_reference": {
+    "summary": {
+      "mean_nll": 0.9113,
+      "perplexity": 2.4875,
+      "total_eval_tokens": 1139
+    },
+    "samples": [
+      {
+        "name": "operations_log",
+        "seq_len": 512,
+        "nll": 0.5362,
+        "ppl": 1.7095,
+        "top1_token": 33
+      },
+      {
+        "name": "inventory_log",
+        "seq_len": 512,
+        "nll": 0.45573,
+        "ppl": 1.5773,
+        "top1_token": 33
+      },
+      {
+        "name": "chat_0",
+        "seq_len": 37,
+        "nll": 3.77416,
+        "ppl": 43.561,
+        "top1_token": 504
+      },
+      {
+        "name": "chat_1",
+        "seq_len": 45,
+        "nll": 5.28584,
+        "ppl": 197.5198,
+        "top1_token": 41092
+      },
+      {
+        "name": "chat_2",
+        "seq_len": 38,
+        "nll": 4.39569,
+        "ppl": 81.1009,
+        "top1_token": 788
+      }
+    ]
+  },
+  "schemes": {
+    "w8_per_ch": {
+      "summary": {
+        "mean_nll": 0.91295,
+        "perplexity": 2.4917,
+        "total_eval_tokens": 1139,
+        "top1_match_rate": "5/5",
+        "top1_match_pct": 100.0,
+        "mean_next_token_kl": 0.001406,
+        "max_next_token_kl": 0.003969,
+        "mean_max_abs_logit_diff": 0.7823,
+        "delta_ppl": 0.0042,
+        "delta_ppl_pct": 0.17
+      },
+      "samples": [
+        {
+          "name": "operations_log",
+          "seq_len": 512,
+          "nll": 0.53725,
+          "ppl": 1.7113,
+          "top1_token": 33,
+          "top1_match": true,
+          "next_token_kl": 2.4e-05,
+          "max_abs_logit_diff": 0.6115
+        },
+        {
+          "name": "inventory_log",
+          "seq_len": 512,
+          "nll": 0.45583,
+          "ppl": 1.5775,
+          "top1_token": 33,
+          "top1_match": true,
+          "next_token_kl": 0.000133,
+          "max_abs_logit_diff": 0.6027
+        },
+        {
+          "name": "chat_0",
+          "seq_len": 37,
+          "nll": 3.79235,
+          "ppl": 44.3605,
+          "top1_token": 504,
+          "top1_match": true,
+          "next_token_kl": 0.000935,
+          "max_abs_logit_diff": 0.8264
+        },
+        {
+          "name": "chat_1",
+          "seq_len": 45,
+          "nll": 5.28222,
+          "ppl": 196.8064,
+          "top1_token": 41092,
+          "top1_match": true,
+          "next_token_kl": 0.001968,
+          "max_abs_logit_diff": 0.7036
+        },
+        {
+          "name": "chat_2",
+          "seq_len": 38,
+          "nll": 4.41761,
+          "ppl": 82.8978,
+          "top1_token": 788,
+          "top1_match": true,
+          "next_token_kl": 0.003969,
+          "max_abs_logit_diff": 1.1673
+        }
+      ]
+    },
+    "w4_sym_g32": {
+      "summary": {
+        "mean_nll": 0.94049,
+        "perplexity": 2.5612,
+        "total_eval_tokens": 1139,
+        "top1_match_rate": "3/5",
+        "top1_match_pct": 60.0,
+        "mean_next_token_kl": 0.413643,
+        "max_next_token_kl": 1.204965,
+        "mean_max_abs_logit_diff": 7.7396,
+        "delta_ppl": 0.0737,
+        "delta_ppl_pct": 2.96
+      },
+      "samples": [
+        {
+          "name": "operations_log",
+          "seq_len": 512,
+          "nll": 0.54482,
+          "ppl": 1.7243,
+          "top1_token": 33,
+          "top1_match": true,
+          "next_token_kl": 0.004628,
+          "max_abs_logit_diff": 5.5638
+        },
+        {
+          "name": "inventory_log",
+          "seq_len": 512,
+          "nll": 0.48777,
+          "ppl": 1.6287,
+          "top1_token": 33,
+          "top1_match": true,
+          "next_token_kl": 0.006983,
+          "max_abs_logit_diff": 4.8865
+        },
+        {
+          "name": "chat_0",
+          "seq_len": 37,
+          "nll": 3.99336,
+          "ppl": 54.2369,
+          "top1_token": 504,
+          "top1_match": true,
+          "next_token_kl": 0.426004,
+          "max_abs_logit_diff": 10.239
+        },
+        {
+          "name": "chat_1",
+          "seq_len": 45,
+          "nll": 5.34814,
+          "ppl": 210.2167,
+          "top1_token": 788,
+          "top1_match": false,
+          "next_token_kl": 1.204965,
+          "max_abs_logit_diff": 8.0604
+        },
+        {
+          "name": "chat_2",
+          "seq_len": 38,
+          "nll": 4.44539,
+          "ppl": 85.2327,
+          "top1_token": 18,
+          "top1_match": false,
+          "next_token_kl": 0.425633,
+          "max_abs_logit_diff": 9.9481
+        }
+      ]
+    },
+    "w4_sym_g64": {
+      "summary": {
+        "mean_nll": 0.96468,
+        "perplexity": 2.6239,
+        "total_eval_tokens": 1139,
+        "top1_match_rate": "4/5",
+        "top1_match_pct": 80.0,
+        "mean_next_token_kl": 0.370557,
+        "max_next_token_kl": 0.803119,
+        "mean_max_abs_logit_diff": 9.4242,
+        "delta_ppl": 0.1364,
+        "delta_ppl_pct": 5.48
+      },
+      "samples": [
+        {
+          "name": "operations_log",
+          "seq_len": 512,
+          "nll": 0.58481,
+          "ppl": 1.7947,
+          "top1_token": 33,
+          "top1_match": true,
+          "next_token_kl": 0.000209,
+          "max_abs_logit_diff": 6.7625
+        },
+        {
+          "name": "inventory_log",
+          "seq_len": 512,
+          "nll": 0.498,
+          "ppl": 1.6454,
+          "top1_token": 33,
+          "top1_match": true,
+          "next_token_kl": 0.182356,
+          "max_abs_logit_diff": 6.9718
+        },
+        {
+          "name": "chat_0",
+          "seq_len": 37,
+          "nll": 3.96624,
+          "ppl": 52.7857,
+          "top1_token": 504,
+          "top1_match": true,
+          "next_token_kl": 0.497384,
+          "max_abs_logit_diff": 11.8959
+        },
+        {
+          "name": "chat_1",
+          "seq_len": 45,
+          "nll": 5.41705,
+          "ppl": 225.2146,
+          "top1_token": 41092,
+          "top1_match": true,
+          "next_token_kl": 0.369719,
+          "max_abs_logit_diff": 10.7143
+        },
+        {
+          "name": "chat_2",
+          "seq_len": 38,
+          "nll": 4.44088,
+          "ppl": 84.8492,
+          "top1_token": 18,
+          "top1_match": false,
+          "next_token_kl": 0.803119,
+          "max_abs_logit_diff": 10.7763
+        }
+      ]
+    },
+    "w4_sym_g128": {
+      "summary": {
+        "mean_nll": 0.98548,
+        "perplexity": 2.6791,
+        "total_eval_tokens": 1139,
+        "top1_match_rate": "2/5",
+        "top1_match_pct": 40.0,
+        "mean_next_token_kl": 0.567254,
+        "max_next_token_kl": 0.996856,
+        "mean_max_abs_logit_diff": 7.9351,
+        "delta_ppl": 0.1916,
+        "delta_ppl_pct": 7.7
+      },
+      "samples": [
+        {
+          "name": "operations_log",
+          "seq_len": 512,
+          "nll": 0.56286,
+          "ppl": 1.7557,
+          "top1_token": 33,
+          "top1_match": true,
+          "next_token_kl": 0.012002,
+          "max_abs_logit_diff": 4.9542
+        },
+        {
+          "name": "inventory_log",
+          "seq_len": 512,
+          "nll": 0.50593,
+          "ppl": 1.6585,
+          "top1_token": 34,
+          "top1_match": false,
+          "next_token_kl": 0.649076,
+          "max_abs_logit_diff": 8.5795
+        },
+        {
+          "name": "chat_0",
+          "seq_len": 37,
+          "nll": 4.20193,
+          "ppl": 66.8155,
+          "top1_token": 38634,
+          "top1_match": false,
+          "next_token_kl": 0.676171,
+          "max_abs_logit_diff": 9.0345
+        },
+        {
+          "name": "chat_1",
+          "seq_len": 45,
+          "nll": 5.69834,
+          "ppl": 298.3724,
+          "top1_token": 41092,
+          "top1_match": true,
+          "next_token_kl": 0.996856,
+          "max_abs_logit_diff": 8.2019
+        },
+        {
+          "name": "chat_2",
+          "seq_len": 38,
+          "nll": 4.71123,
+          "ppl": 111.1889,
+          "top1_token": 18,
+          "top1_match": false,
+          "next_token_kl": 0.502167,
+          "max_abs_logit_diff": 8.9054
+        }
+      ]
+    },
+    "w4_asym_g64": {
+      "summary": {
+        "mean_nll": 0.93999,
+        "perplexity": 2.56,
+        "total_eval_tokens": 1139,
+        "top1_match_rate": "4/5",
+        "top1_match_pct": 80.0,
+        "mean_next_token_kl": 0.244629,
+        "max_next_token_kl": 0.656537,
+        "mean_max_abs_logit_diff": 7.3954,
+        "delta_ppl": 0.0725,
+        "delta_ppl_pct": 2.91
+      },
+      "samples": [
+        {
+          "name": "operations_log",
+          "seq_len": 512,
+          "nll": 0.6042,
+          "ppl": 1.8298,
+          "top1_token": 33,
+          "top1_match": true,
+          "next_token_kl": 0.00329,
+          "max_abs_logit_diff": 5.4775
+        },
+        {
+          "name": "inventory_log",
+          "seq_len": 512,
+          "nll": 0.48408,
+          "ppl": 1.6227,
+          "top1_token": 33,
+          "top1_match": true,
+          "next_token_kl": 0.016679,
+          "max_abs_logit_diff": 7.7321
+        },
+        {
+          "name": "chat_0",
+          "seq_len": 37,
+          "nll": 3.71672,
+          "ppl": 41.1293,
+          "top1_token": 504,
+          "top1_match": true,
+          "next_token_kl": 0.656537,
+          "max_abs_logit_diff": 9.0018
+        },
+        {
+          "name": "chat_1",
+          "seq_len": 45,
+          "nll": 5.13114,
+          "ppl": 169.2099,
+          "top1_token": 41092,
+          "top1_match": true,
+          "next_token_kl": 0.132139,
+          "max_abs_logit_diff": 7.7386
+        },
+        {
+          "name": "chat_2",
+          "seq_len": 38,
+          "nll": 4.18837,
+          "ppl": 65.9149,
+          "top1_token": 12615,
+          "top1_match": false,
+          "next_token_kl": 0.414498,
+          "max_abs_logit_diff": 7.0269
+        }
+      ]
+    },
+    "w4_asym_g32": {
+      "summary": {
+        "mean_nll": 1.02186,
+        "perplexity": 2.7784,
+        "total_eval_tokens": 1139,
+        "top1_match_rate": "4/5",
+        "top1_match_pct": 80.0,
+        "mean_next_token_kl": 0.351073,
+        "max_next_token_kl": 1.352804,
+        "mean_max_abs_logit_diff": 6.1212,
+        "delta_ppl": 0.2909,
+        "delta_ppl_pct": 11.69
+      },
+      "samples": [
+        {
+          "name": "operations_log",
+          "seq_len": 512,
+          "nll": 0.62498,
+          "ppl": 1.8682,
+          "top1_token": 33,
+          "top1_match": true,
+          "next_token_kl": 0.000439,
+          "max_abs_logit_diff": 5.9731
+        },
+        {
+          "name": "inventory_log",
+          "seq_len": 512,
+          "nll": 0.49462,
+          "ppl": 1.6399,
+          "top1_token": 33,
+          "top1_match": true,
+          "next_token_kl": 0.008683,
+          "max_abs_logit_diff": 5.7531
+        },
+        {
+          "name": "chat_0",
+          "seq_len": 37,
+          "nll": 4.38425,
+          "ppl": 80.1777,
+          "top1_token": 504,
+          "top1_match": true,
+          "next_token_kl": 1.352804,
+          "max_abs_logit_diff": 9.0123
+        },
+        {
+          "name": "chat_1",
+          "seq_len": 45,
+          "nll": 5.62991,
+          "ppl": 278.6373,
+          "top1_token": 41092,
+          "top1_match": true,
+          "next_token_kl": 0.103894,
+          "max_abs_logit_diff": 5.5642
+        },
+        {
+          "name": "chat_2",
+          "seq_len": 38,
+          "nll": 5.03346,
+          "ppl": 153.4637,
+          "top1_token": 2068,
+          "top1_match": false,
+          "next_token_kl": 0.289545,
+          "max_abs_logit_diff": 4.3033
+        }
+      ]
+    },
+    "mixed_w8qkvo_w4asym64ffn": {
+      "summary": {
+        "mean_nll": 0.95567,
+        "perplexity": 2.6004,
+        "total_eval_tokens": 1139,
+        "top1_match_rate": "4/5",
+        "top1_match_pct": 80.0,
+        "mean_next_token_kl": 0.197848,
+        "max_next_token_kl": 0.385687,
+        "mean_max_abs_logit_diff": 5.3271,
+        "delta_ppl": 0.1129,
+        "delta_ppl_pct": 4.54
+      },
+      "samples": [
+        {
+          "name": "operations_log",
+          "seq_len": 512,
+          "nll": 0.57522,
+          "ppl": 1.7775,
+          "top1_token": 33,
+          "top1_match": true,
+          "next_token_kl": 0.000837,
+          "max_abs_logit_diff": 3.1842
+        },
+        {
+          "name": "inventory_log",
+          "seq_len": 512,
+          "nll": 0.47454,
+          "ppl": 1.6073,
+          "top1_token": 33,
+          "top1_match": true,
+          "next_token_kl": 0.024523,
+          "max_abs_logit_diff": 5.9077
+        },
+        {
+          "name": "chat_0",
+          "seq_len": 37,
+          "nll": 4.01329,
+          "ppl": 55.3285,
+          "top1_token": 504,
+          "top1_match": true,
+          "next_token_kl": 0.259645,
+          "max_abs_logit_diff": 6.4201
+        },
+        {
+          "name": "chat_1",
+          "seq_len": 45,
+          "nll": 5.4549,
+          "ppl": 233.901,
+          "top1_token": 41092,
+          "top1_match": true,
+          "next_token_kl": 0.385687,
+          "max_abs_logit_diff": 7.0916
+        },
+        {
+          "name": "chat_2",
+          "seq_len": 38,
+          "nll": 4.52932,
+          "ppl": 92.6952,
+          "top1_token": 12615,
+          "top1_match": false,
+          "next_token_kl": 0.318547,
+          "max_abs_logit_diff": 4.0319
+        }
+      ]
+    },
+    "mixed_w8qkvo_w4sym64ffn": {
+      "summary": {
+        "mean_nll": 0.95275,
+        "perplexity": 2.5928,
+        "total_eval_tokens": 1139,
+        "top1_match_rate": "3/5",
+        "top1_match_pct": 60.0,
+        "mean_next_token_kl": 0.230621,
+        "max_next_token_kl": 0.778032,
+        "mean_max_abs_logit_diff": 7.7214,
+        "delta_ppl": 0.1053,
+        "delta_ppl_pct": 4.23
+      },
+      "samples": [
+        {
+          "name": "operations_log",
+          "seq_len": 512,
+          "nll": 0.56944,
+          "ppl": 1.7673,
+          "top1_token": 33,
+          "top1_match": true,
+          "next_token_kl": 0.002817,
+          "max_abs_logit_diff": 3.564
+        },
+        {
+          "name": "inventory_log",
+          "seq_len": 512,
+          "nll": 0.47297,
+          "ppl": 1.6048,
+          "top1_token": 33,
+          "top1_match": true,
+          "next_token_kl": 0.003038,
+          "max_abs_logit_diff": 6.2462
+        },
+        {
+          "name": "chat_0",
+          "seq_len": 37,
+          "nll": 3.99882,
+          "ppl": 54.534,
+          "top1_token": 38634,
+          "top1_match": false,
+          "next_token_kl": 0.778032,
+          "max_abs_logit_diff": 12.1254
+        },
+        {
+          "name": "chat_1",
+          "seq_len": 45,
+          "nll": 5.53076,
+          "ppl": 252.3361,
+          "top1_token": 41092,
+          "top1_match": true,
+          "next_token_kl": 0.051153,
+          "max_abs_logit_diff": 8.6089
+        },
+        {
+          "name": "chat_2",
+          "seq_len": 38,
+          "nll": 4.46474,
+          "ppl": 86.8986,
+          "top1_token": 12615,
+          "top1_match": false,
+          "next_token_kl": 0.318064,
+          "max_abs_logit_diff": 8.0626
+        }
+      ]
+    }
+  }
+}

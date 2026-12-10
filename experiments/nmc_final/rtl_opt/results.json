@@ -1,0 +1,286 @@
+{
+  "scope": "SmolLM2-135M layer-0 single-token attention after 4,096-token prompt (4,097 positions)",
+  "configuration": "Two partitions, eight read credits, interleaved 4 KiB KV pages, 500 MHz assumed",
+  "baseline_reference": "NMC_kv_attention_rtl_20261207/reciprocal/results.json",
+  "central_link_model_us": 722.016,
+  "original_contiguous_cycles": 198411,
+  "directed_unit_test": {
+    "words": 576,
+    "corrections": 160,
+    "cycles": 872
+  },
+  "stream_protocol_tests": {
+    "root_only": {
+      "frames_passed": 2,
+      "frame_cycles": [
+        923,
+        923
+      ]
+    },
+    "combined": {
+      "frames_passed": 2,
+      "frame_cycles": [
+        915,
+        915
+      ]
+    }
+  },
+  "root_only_optimization": {
+    "operations": {
+      "original_divider_cycles": 171138,
+      "shared_reciprocal_baseline_cycles": 127011,
+      "optimized_cycles": 119904,
+      "saved_vs_shared_reciprocal": 7107,
+      "reduction_vs_shared_reciprocal_pct": 5.5955783357347,
+      "baseline_root_and_delivery_cycles": 7723,
+      "optimized_root_and_delivery_cycles": 616,
+      "root_speedup_vs_shared_reciprocal": 12.537337662337663,
+      "modeled_us_at_500_mhz": 239.808,
+      "speedup_vs_central_link_model": 3.010808646917534,
+      "cumulative_reduction_vs_contiguous_pct": 39.56786670093896,
+      "bit_exact_q24_words": 576,
+      "rtl_metrics": {
+        "cycles": 119904,
+        "done0": 119080,
+        "done1": 119288,
+        "first_output": 119328,
+        "last_output": 119903,
+        "max_staged_bytes": 106368,
+        "compute0": 36864,
+        "compute1": 36882,
+        "wait0": 57198,
+        "wait1": 57376
+      },
+      "total_staged_bytes_including_pingpong": 106368
+    },
+    "inventory": {
+      "original_divider_cycles": 171709,
+      "shared_reciprocal_baseline_cycles": 127587,
+      "optimized_cycles": 120159,
+      "saved_vs_shared_reciprocal": 7428,
+      "reduction_vs_shared_reciprocal_pct": 5.8219097556961135,
+      "baseline_root_and_delivery_cycles": 8299,
+      "optimized_root_and_delivery_cycles": 871,
+      "root_speedup_vs_shared_reciprocal": 9.52812858783008,
+      "modeled_us_at_500_mhz": 240.318,
+      "speedup_vs_central_link_model": 3.0044191446333604,
+      "cumulative_reduction_vs_contiguous_pct": 39.43934560079835,
+      "bit_exact_q24_words": 576,
+      "rtl_metrics": {
+        "cycles": 120159,
+        "done0": 119080,
+        "done1": 119288,
+        "first_output": 119331,
+        "last_output": 120158,
+        "max_staged_bytes": 106368,
+        "compute0": 36864,
+        "compute1": 36882,
+        "wait0": 57198,
+        "wait1": 57376
+      },
+      "total_staged_bytes_including_pingpong": 106368
+    },
+    "operations_stress": {
+      "original_divider_cycles": 171709,
+      "shared_reciprocal_baseline_cycles": 127587,
+      "optimized_cycles": 120159,
+      "saved_vs_shared_reciprocal": 7428,
+      "reduction_vs_shared_reciprocal_pct": 5.8219097556961135,
+      "baseline_root_and_delivery_cycles": 8299,
+      "optimized_root_and_delivery_cycles": 871,
+      "root_speedup_vs_shared_reciprocal": 9.52812858783008,
+      "modeled_us_at_500_mhz": 240.318,
+      "speedup_vs_central_link_model": 3.0044191446333604,
+      "cumulative_reduction_vs_contiguous_pct": 39.43934560079835,
+      "bit_exact_q24_words": 576,
+      "rtl_metrics": {
+        "cycles": 120159,
+        "done0": 119080,
+        "done1": 119288,
+        "first_output": 119331,
+        "last_output": 120158,
+        "max_staged_bytes": 106368,
+        "compute0": 36864,
+        "compute1": 36882,
+        "wait0": 57198,
+        "wait1": 57376
+      },
+      "total_staged_bytes_including_pingpong": 106368
+    }
+  },
+  "combined_root_and_shard_optimization": {
+    "operations": {
+      "original_divider_cycles": 171138,
+      "shared_reciprocal_baseline_cycles": 127011,
+      "optimized_cycles": 119878,
+      "saved_vs_shared_reciprocal": 7133,
+      "reduction_vs_shared_reciprocal_pct": 5.616049003629607,
+      "baseline_root_and_delivery_cycles": 7723,
+      "optimized_root_and_delivery_cycles": 616,
+      "root_speedup_vs_shared_reciprocal": 12.537337662337663,
+      "modeled_us_at_500_mhz": 239.756,
+      "speedup_vs_central_link_model": 3.0114616526802247,
+      "cumulative_reduction_vs_contiguous_pct": 39.58097081311016,
+      "bit_exact_q24_words": 576,
+      "rtl_metrics": {
+        "cycles": 119878,
+        "done0": 119072,
+        "done1": 119262,
+        "first_output": 119302,
+        "last_output": 119877,
+        "max_staged_bytes": 43584,
+        "compute0": 20480,
+        "compute1": 20490,
+        "wait0": 94044,
+        "wait1": 94222
+      },
+      "total_staged_bytes_including_pingpong": 45120
+    },
+    "inventory": {
+      "original_divider_cycles": 171709,
+      "shared_reciprocal_baseline_cycles": 127587,
+      "optimized_cycles": 120133,
+      "saved_vs_shared_reciprocal": 7454,
+      "reduction_vs_shared_reciprocal_pct": 5.8422880073988726,
+      "baseline_root_and_delivery_cycles": 8299,
+      "optimized_root_and_delivery_cycles": 871,
+      "root_speedup_vs_shared_reciprocal": 9.52812858783008,
+      "modeled_us_at_500_mhz": 240.266,
+      "speedup_vs_central_link_model": 3.0050693814355753,
+      "cumulative_reduction_vs_contiguous_pct": 39.45244971296954,
+      "bit_exact_q24_words": 576,
+      "rtl_metrics": {
+        "cycles": 120133,
+        "done0": 119072,
+        "done1": 119262,
+        "first_output": 119305,
+        "last_output": 120132,
+        "max_staged_bytes": 43584,
+        "compute0": 20480,
+        "compute1": 20490,
+        "wait0": 94044,
+        "wait1": 94222
+      },
+      "total_staged_bytes_including_pingpong": 45120
+    },
+    "operations_stress": {
+      "original_divider_cycles": 171709,
+      "shared_reciprocal_baseline_cycles": 127587,
+      "optimized_cycles": 120133,
+      "saved_vs_shared_reciprocal": 7454,
+      "reduction_vs_shared_reciprocal_pct": 5.8422880073988726,
+      "baseline_root_and_delivery_cycles": 8299,
+      "optimized_root_and_delivery_cycles": 871,
+      "root_speedup_vs_shared_reciprocal": 9.52812858783008,
+      "modeled_us_at_500_mhz": 240.266,
+      "speedup_vs_central_link_model": 3.0050693814355753,
+      "cumulative_reduction_vs_contiguous_pct": 39.45244971296954,
+      "bit_exact_q24_words": 576,
+      "rtl_metrics": {
+        "cycles": 120133,
+        "done0": 119072,
+        "done1": 119262,
+        "first_output": 119305,
+        "last_output": 120132,
+        "max_staged_bytes": 43584,
+        "compute0": 20480,
+        "compute1": 20490,
+        "wait0": 94044,
+        "wait1": 94222
+      },
+      "total_staged_bytes_including_pingpong": 45120
+    }
+  },
+  "shard_delivery_scaling": [
+    {
+      "scenario": "FP16_1x_DRAM",
+      "beats_per_token": 12,
+      "dram_cycles": 119239,
+      "baseline_shard_cycles": 119252,
+      "optimized_shard_cycles": 119244,
+      "optimized_compute_cycles": 20490,
+      "optimized_wait_cycles": 94646,
+      "shard_speedup": 1.0
+    },
+    {
+      "scenario": "FP16_2x_DRAM",
+      "beats_per_token": 12,
+      "dram_cycles": 59620,
+      "baseline_shard_cycles": 61470,
+      "optimized_shard_cycles": 59628,
+      "optimized_compute_cycles": 20490,
+      "optimized_wait_cycles": 35030,
+      "shard_speedup": 1.031
+    },
+    {
+      "scenario": "FP16_4x_DRAM",
+      "beats_per_token": 12,
+      "dram_cycles": 29810,
+      "baseline_shard_cycles": 61470,
+      "optimized_shard_cycles": 29819,
+      "optimized_compute_cycles": 20490,
+      "optimized_wait_cycles": 5221,
+      "shard_speedup": 2.061
+    },
+    {
+      "scenario": "FP16_Peak_ZeroWait",
+      "beats_per_token": 12,
+      "dram_cycles": 0,
+      "baseline_shard_cycles": 61470,
+      "optimized_shard_cycles": 24598,
+      "optimized_compute_cycles": 20490,
+      "optimized_wait_cycles": 0,
+      "shard_speedup": 2.499
+    },
+    {
+      "scenario": "INT8_1x_DRAM_6beat",
+      "beats_per_token": 6,
+      "dram_cycles": 54544,
+      "baseline_shard_cycles": 54556,
+      "optimized_shard_cycles": 54550,
+      "optimized_compute_cycles": 20244,
+      "optimized_wait_cycles": 41507,
+      "shard_speedup": 1.0
+    },
+    {
+      "scenario": "INT8_2x_DRAM_6beat",
+      "beats_per_token": 6,
+      "dram_cycles": 27272,
+      "baseline_shard_cycles": 49176,
+      "optimized_shard_cycles": 27280,
+      "optimized_compute_cycles": 20042,
+      "optimized_wait_cycles": 13631,
+      "shard_speedup": 1.803
+    },
+    {
+      "scenario": "INT8_Peak_ZeroWait",
+      "beats_per_token": 6,
+      "dram_cycles": 0,
+      "baseline_shard_cycles": 49176,
+      "optimized_shard_cycles": 18448,
+      "optimized_compute_cycles": 18442,
+      "optimized_wait_cycles": 0,
+      "shard_speedup": 2.666
+    },
+    {
+      "scenario": "INT4_1x_DRAM_3beat",
+      "beats_per_token": 3,
+      "dram_cycles": 22081,
+      "baseline_shard_cycles": 43029,
+      "optimized_shard_cycles": 22088,
+      "optimized_compute_cycles": 19763,
+      "optimized_wait_cycles": 11575,
+      "shard_speedup": 1.948
+    },
+    {
+      "scenario": "INT4_Peak_ZeroWait",
+      "beats_per_token": 3,
+      "dram_cycles": 0,
+      "baseline_shard_cycles": 43029,
+      "optimized_shard_cycles": 18445,
+      "optimized_compute_cycles": 18442,
+      "optimized_wait_cycles": 0,
+      "shard_speedup": 2.333
+    }
+  ]
+}

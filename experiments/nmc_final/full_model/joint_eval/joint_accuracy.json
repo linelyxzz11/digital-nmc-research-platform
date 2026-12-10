@@ -1,0 +1,362 @@
+{
+  "checkpoint": "/tmp/smollm2-multilayer.KfKnRG",
+  "fp32_fp16_kv_reference": {
+    "summary": {
+      "mean_nll": 1.06416,
+      "perplexity": 2.8984,
+      "total_eval_tokens": 1139
+    },
+    "ops_gen_text": "\nRecord 15. Station S15: pressure 106",
+    "inv_gen_text": "\nEntry 16. Part P16 was inspected at shelf 1"
+  },
+  "operating_points": {
+    "w8_fp16_kv": {
+      "summary": {
+        "mean_nll": 1.06544,
+        "perplexity": 2.9021,
+        "total_eval_tokens": 1139,
+        "delta_ppl_pct": 0.13,
+        "top1_match_rate": "5/5",
+        "mean_next_token_kl": 0.002849,
+        "ops_gen16_match": "16/16",
+        "ops_gen16_prefix": 16,
+        "inv_gen16_match": "16/16",
+        "inv_gen16_prefix": 16
+      },
+      "samples": [
+        {
+          "name": "operations_512",
+          "seq_len": 512,
+          "ppl": 2.0323,
+          "top1": 198,
+          "top1_match": true,
+          "next_token_kl": 0.003669
+        },
+        {
+          "name": "inventory_512",
+          "seq_len": 512,
+          "ppl": 1.8661,
+          "top1": 198,
+          "top1_match": true,
+          "next_token_kl": 0.003784
+        },
+        {
+          "name": "chat_0",
+          "seq_len": 37,
+          "ppl": 44.3458,
+          "top1": 504,
+          "top1_match": true,
+          "next_token_kl": 0.000921
+        },
+        {
+          "name": "chat_1",
+          "seq_len": 45,
+          "ppl": 196.776,
+          "top1": 41092,
+          "top1_match": true,
+          "next_token_kl": 0.001974
+        },
+        {
+          "name": "chat_2",
+          "seq_len": 38,
+          "ppl": 82.8804,
+          "top1": 788,
+          "top1_match": true,
+          "next_token_kl": 0.003898
+        }
+      ],
+      "ops_gen_text": "\nRecord 15. Station S15: pressure 106",
+      "inv_gen_text": "\nEntry 16. Part P16 was inspected at shelf 1"
+    },
+    "w8_int8_kv": {
+      "summary": {
+        "mean_nll": 1.06462,
+        "perplexity": 2.8997,
+        "total_eval_tokens": 1139,
+        "delta_ppl_pct": 0.04,
+        "top1_match_rate": "5/5",
+        "mean_next_token_kl": 0.004939,
+        "ops_gen16_match": "16/16",
+        "ops_gen16_prefix": 16,
+        "inv_gen16_match": "16/16",
+        "inv_gen16_prefix": 16
+      },
+      "samples": [
+        {
+          "name": "operations_512",
+          "seq_len": 512,
+          "ppl": 2.0329,
+          "top1": 198,
+          "top1_match": true,
+          "next_token_kl": 0.004606
+        },
+        {
+          "name": "inventory_512",
+          "seq_len": 512,
+          "ppl": 1.8638,
+          "top1": 198,
+          "top1_match": true,
+          "next_token_kl": 0.003578
+        },
+        {
+          "name": "chat_0",
+          "seq_len": 37,
+          "ppl": 44.2153,
+          "top1": 504,
+          "top1_match": true,
+          "next_token_kl": 0.002795
+        },
+        {
+          "name": "chat_1",
+          "seq_len": 45,
+          "ppl": 197.041,
+          "top1": 41092,
+          "top1_match": true,
+          "next_token_kl": 0.009636
+        },
+        {
+          "name": "chat_2",
+          "seq_len": 38,
+          "ppl": 81.9425,
+          "top1": 788,
+          "top1_match": true,
+          "next_token_kl": 0.00408
+        }
+      ],
+      "ops_gen_text": "\nRecord 15. Station S15: pressure 106",
+      "inv_gen_text": "\nEntry 16. Part P16 was inspected at shelf 1"
+    },
+    "w8_kivi_int4_kv": {
+      "summary": {
+        "mean_nll": 1.07875,
+        "perplexity": 2.941,
+        "total_eval_tokens": 1139,
+        "delta_ppl_pct": 1.47,
+        "top1_match_rate": "5/5",
+        "mean_next_token_kl": 0.046316,
+        "ops_gen16_match": "16/16",
+        "ops_gen16_prefix": 16,
+        "inv_gen16_match": "16/16",
+        "inv_gen16_prefix": 16
+      },
+      "samples": [
+        {
+          "name": "operations_512",
+          "seq_len": 512,
+          "ppl": 2.054,
+          "top1": 198,
+          "top1_match": true,
+          "next_token_kl": 0.009803
+        },
+        {
+          "name": "inventory_512",
+          "seq_len": 512,
+          "ppl": 1.8729,
+          "top1": 198,
+          "top1_match": true,
+          "next_token_kl": 0.013222
+        },
+        {
+          "name": "chat_0",
+          "seq_len": 37,
+          "ppl": 45.8104,
+          "top1": 504,
+          "top1_match": true,
+          "next_token_kl": 0.011235
+        },
+        {
+          "name": "chat_1",
+          "seq_len": 45,
+          "ppl": 216.0133,
+          "top1": 41092,
+          "top1_match": true,
+          "next_token_kl": 0.159497
+        },
+        {
+          "name": "chat_2",
+          "seq_len": 38,
+          "ppl": 88.8956,
+          "top1": 788,
+          "top1_match": true,
+          "next_token_kl": 0.03782
+        }
+      ],
+      "ops_gen_text": "\nRecord 15. Station S15: pressure 106",
+      "inv_gen_text": "\nEntry 16. Part P16 was inspected at shelf 1"
+    },
+    "w4asym64_int8_kv": {
+      "summary": {
+        "mean_nll": 1.10544,
+        "perplexity": 3.0206,
+        "total_eval_tokens": 1139,
+        "delta_ppl_pct": 4.22,
+        "top1_match_rate": "4/5",
+        "mean_next_token_kl": 0.304174,
+        "ops_gen16_match": "1/16",
+        "ops_gen16_prefix": 1,
+        "inv_gen16_match": "1/16",
+        "inv_gen16_prefix": 1
+      },
+      "samples": [
+        {
+          "name": "operations_512",
+          "seq_len": 512,
+          "ppl": 2.191,
+          "top1": 198,
+          "top1_match": true,
+          "next_token_kl": 0.127217
+        },
+        {
+          "name": "inventory_512",
+          "seq_len": 512,
+          "ppl": 1.9675,
+          "top1": 198,
+          "top1_match": true,
+          "next_token_kl": 0.114015
+        },
+        {
+          "name": "chat_0",
+          "seq_len": 37,
+          "ppl": 40.3118,
+          "top1": 504,
+          "top1_match": true,
+          "next_token_kl": 0.673839
+        },
+        {
+          "name": "chat_1",
+          "seq_len": 45,
+          "ppl": 167.4868,
+          "top1": 41092,
+          "top1_match": true,
+          "next_token_kl": 0.1456
+        },
+        {
+          "name": "chat_2",
+          "seq_len": 38,
+          "ppl": 64.3487,
+          "top1": 12615,
+          "top1_match": false,
+          "next_token_kl": 0.460202
+        }
+      ],
+      "ops_gen_text": "\n\nWhat is the pressure reading for Station S12?<|im_end|>\n<|im_start|>",
+      "inv_gen_text": "\n\nWhat is the total number of items that are stored in the inventory log"
+    },
+    "w4asym64_mixed_k8v4_kv": {
+      "summary": {
+        "mean_nll": 1.10941,
+        "perplexity": 3.0326,
+        "total_eval_tokens": 1139,
+        "delta_ppl_pct": 4.63,
+        "top1_match_rate": "4/5",
+        "mean_next_token_kl": 0.31877,
+        "ops_gen16_match": "1/16",
+        "ops_gen16_prefix": 1,
+        "inv_gen16_match": "1/16",
+        "inv_gen16_prefix": 1
+      },
+      "samples": [
+        {
+          "name": "operations_512",
+          "seq_len": 512,
+          "ppl": 2.2103,
+          "top1": 198,
+          "top1_match": true,
+          "next_token_kl": 0.11729
+        },
+        {
+          "name": "inventory_512",
+          "seq_len": 512,
+          "ppl": 1.9847,
+          "top1": 198,
+          "top1_match": true,
+          "next_token_kl": 0.111263
+        },
+        {
+          "name": "chat_0",
+          "seq_len": 37,
+          "ppl": 38.4161,
+          "top1": 504,
+          "top1_match": true,
+          "next_token_kl": 0.653965
+        },
+        {
+          "name": "chat_1",
+          "seq_len": 45,
+          "ppl": 162.9891,
+          "top1": 41092,
+          "top1_match": true,
+          "next_token_kl": 0.150638
+        },
+        {
+          "name": "chat_2",
+          "seq_len": 38,
+          "ppl": 61.7957,
+          "top1": 8241,
+          "top1_match": false,
+          "next_token_kl": 0.560695
+        }
+      ],
+      "ops_gen_text": "\n\nWhat is the pressure reading at Station S12?<|im_end|>\n<|im_start|>",
+      "inv_gen_text": "\n\nWhat is the total number of items that are stored in the inventory log"
+    },
+    "w4asym64_kivi_int4_kv": {
+      "summary": {
+        "mean_nll": 1.11555,
+        "perplexity": 3.0512,
+        "total_eval_tokens": 1139,
+        "delta_ppl_pct": 5.27,
+        "top1_match_rate": "4/5",
+        "mean_next_token_kl": 0.336131,
+        "ops_gen16_match": "16/16",
+        "ops_gen16_prefix": 16,
+        "inv_gen16_match": "1/16",
+        "inv_gen16_prefix": 1
+      },
+      "samples": [
+        {
+          "name": "operations_512",
+          "seq_len": 512,
+          "ppl": 2.2113,
+          "top1": 198,
+          "top1_match": true,
+          "next_token_kl": 0.104769
+        },
+        {
+          "name": "inventory_512",
+          "seq_len": 512,
+          "ppl": 1.9935,
+          "top1": 198,
+          "top1_match": true,
+          "next_token_kl": 0.152722
+        },
+        {
+          "name": "chat_0",
+          "seq_len": 37,
+          "ppl": 39.2133,
+          "top1": 504,
+          "top1_match": true,
+          "next_token_kl": 0.838665
+        },
+        {
+          "name": "chat_1",
+          "seq_len": 45,
+          "ppl": 172.1443,
+          "top1": 41092,
+          "top1_match": true,
+          "next_token_kl": 0.171271
+        },
+        {
+          "name": "chat_2",
+          "seq_len": 38,
+          "ppl": 64.0996,
+          "top1": 12615,
+          "top1_match": false,
+          "next_token_kl": 0.41323
+        }
+      ],
+      "ops_gen_text": "\nRecord 15. Station S15: pressure 106",
+      "inv_gen_text": "\nAnswer:<|im_end|>\n<|im_start|>assistant\n1. Entry 1. Part"
+    }
+  }
+}

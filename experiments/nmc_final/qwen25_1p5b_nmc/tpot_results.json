@@ -1,0 +1,320 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "ref_4k_w8_fp16_4g_ms": 414.432,
+  "cases": {
+    "4k_w8_fp16_bank_lmw8": {
+      "w_scheme": "w8",
+      "kv_scheme": "fp16",
+      "lm_mode": "bank_w8",
+      "ctx": 4096,
+      "warm_tokens": 274,
+      "cold_tokens": 3822,
+      "block_28L_ms": 116.7793,
+      "lm_head_ms": 18.9627,
+      "full_tpot_ms": 135.7457,
+      "tok_per_sec": 7.3667,
+      "breakdown_ms": {
+        "qkv": 7.1586,
+        "o": 5.3687,
+        "gateup": 62.6252,
+        "down": 31.2799,
+        "attn": 8.966,
+        "host_ops": 0.6619,
+        "tail_act": 0.719,
+        "lm_head": 18.9627,
+        "other": 0.0037
+      },
+      "bytes": {
+        "linear_28L": 1311485952,
+        "kv_read_28L": 109584384,
+        "kv_write_28L": 28672,
+        "lm_head": 233677568
+      },
+      "row_hit_rate_pct": 97.96,
+      "total_read_bursts": 25855460,
+      "case_id": "4k_w8_fp16_bank_lmw8",
+      "same_prec_central_4g_ms": {
+        "block_28L_ms": 355.937,
+        "full_tpot_ms": 414.432,
+        "speedup_full_vs_same_prec_4g": 3.05
+      },
+      "dram_footprint_mib": {
+        "linear_28L_mib": 1250.73,
+        "kv_mib": 112.0,
+        "lm_head_mib": 222.85,
+        "total_tied_mib": 1585.58,
+        "total_tied_gib": 1.548
+      },
+      "speedup_vs_w8_fp16_4g": 3.05
+    },
+    "4k_w8_int8_bank_lmw8": {
+      "w_scheme": "w8",
+      "kv_scheme": "int8",
+      "lm_mode": "bank_w8",
+      "ctx": 4096,
+      "warm_tokens": 540,
+      "cold_tokens": 3556,
+      "block_28L_ms": 112.0864,
+      "lm_head_ms": 18.9627,
+      "full_tpot_ms": 131.0528,
+      "tok_per_sec": 7.6305,
+      "breakdown_ms": {
+        "qkv": 7.158,
+        "o": 5.3688,
+        "gateup": 62.6247,
+        "down": 31.2797,
+        "attn": 4.2599,
+        "host_ops": 0.6763,
+        "tail_act": 0.719,
+        "lm_head": 18.9627,
+        "other": 0.0037
+      },
+      "bytes": {
+        "linear_28L": 1311485952,
+        "kv_read_28L": 51776256,
+        "kv_write_28L": 16128,
+        "lm_head": 233677568
+      },
+      "row_hit_rate_pct": 97.93,
+      "total_read_bursts": 24952208,
+      "case_id": "4k_w8_int8_bank_lmw8",
+      "same_prec_central_4g_ms": {
+        "block_28L_ms": 341.496,
+        "full_tpot_ms": 399.991,
+        "speedup_full_vs_same_prec_4g": 3.05
+      },
+      "dram_footprint_mib": {
+        "linear_28L_mib": 1250.73,
+        "kv_mib": 56.88,
+        "lm_head_mib": 222.85,
+        "total_tied_mib": 1530.46,
+        "total_tied_gib": 1.495
+      },
+      "speedup_vs_w8_fp16_4g": 3.16
+    },
+    "4k_w4g32_int8_bank_lmw8": {
+      "w_scheme": "w4_g32",
+      "kv_scheme": "int8",
+      "lm_mode": "bank_w8",
+      "ctx": 4096,
+      "warm_tokens": 540,
+      "cold_tokens": 3556,
+      "block_28L_ms": 72.2172,
+      "lm_head_ms": 18.9627,
+      "full_tpot_ms": 91.184,
+      "tok_per_sec": 10.9668,
+      "breakdown_ms": {
+        "qkv": 4.4674,
+        "o": 3.3517,
+        "gateup": 39.0901,
+        "down": 19.5469,
+        "attn": 4.2601,
+        "host_ops": 0.6763,
+        "tail_act": 0.8248,
+        "lm_head": 18.9627,
+        "other": 0.0041
+      },
+      "bytes": {
+        "linear_28L": 818872320,
+        "kv_read_28L": 51776256,
+        "kv_write_28L": 16128,
+        "lm_head": 233677568
+      },
+      "row_hit_rate_pct": 97.95,
+      "total_read_bursts": 17255120,
+      "case_id": "4k_w4g32_int8_bank_lmw8",
+      "same_prec_central_4g_ms": {
+        "block_28L_ms": 218.342,
+        "full_tpot_ms": 276.838,
+        "speedup_full_vs_same_prec_4g": 3.04
+      },
+      "dram_footprint_mib": {
+        "linear_28L_mib": 780.94,
+        "kv_mib": 56.88,
+        "lm_head_mib": 222.85,
+        "total_tied_mib": 1060.66,
+        "total_tied_gib": 1.036
+      },
+      "speedup_vs_w8_fp16_4g": 4.55
+    },
+    "4k_w4g32_kivi4_bank_lmw8": {
+      "w_scheme": "w4_g32",
+      "kv_scheme": "kivi4",
+      "lm_mode": "bank_w8",
+      "ctx": 4096,
+      "warm_tokens": 754,
+      "cold_tokens": 3342,
+      "block_28L_ms": 70.8528,
+      "lm_head_ms": 18.9627,
+      "full_tpot_ms": 89.8196,
+      "tok_per_sec": 11.1334,
+      "breakdown_ms": {
+        "qkv": 4.4683,
+        "o": 3.3513,
+        "gateup": 39.0901,
+        "down": 19.5447,
+        "attn": 2.8937,
+        "host_ops": 0.6798,
+        "tail_act": 0.8248,
+        "lm_head": 18.9627,
+        "other": 0.0041
+      },
+      "bytes": {
+        "linear_28L": 818872320,
+        "kv_read_28L": 28557312,
+        "kv_write_28L": 28672,
+        "lm_head": 233677568
+      },
+      "row_hit_rate_pct": 97.93,
+      "total_read_bursts": 16892324,
+      "case_id": "4k_w4g32_kivi4_bank_lmw8",
+      "same_prec_central_4g_ms": {
+        "block_28L_ms": 212.544,
+        "full_tpot_ms": 271.04,
+        "speedup_full_vs_same_prec_4g": 3.02
+      },
+      "dram_footprint_mib": {
+        "linear_28L_mib": 780.94,
+        "kv_mib": 33.25,
+        "lm_head_mib": 222.85,
+        "total_tied_mib": 1037.04,
+        "total_tied_gib": 1.013
+      },
+      "speedup_vs_w8_fp16_4g": 4.61
+    },
+    "4k_w4g32_kivi4_bank_lmw4g32": {
+      "w_scheme": "w4_g32",
+      "kv_scheme": "kivi4",
+      "lm_mode": "bank_w4g32",
+      "ctx": 4096,
+      "warm_tokens": 754,
+      "cold_tokens": 3342,
+      "block_28L_ms": 70.8528,
+      "lm_head_ms": 11.8362,
+      "full_tpot_ms": 82.6931,
+      "tok_per_sec": 12.0929,
+      "breakdown_ms": {
+        "qkv": 4.4683,
+        "o": 3.3513,
+        "gateup": 39.0901,
+        "down": 19.5447,
+        "attn": 2.8937,
+        "host_ops": 0.6798,
+        "tail_act": 0.8248,
+        "lm_head": 11.8362,
+        "other": 0.0041
+      },
+      "bytes": {
+        "linear_28L": 818872320,
+        "kv_read_28L": 28557312,
+        "kv_write_28L": 28672,
+        "lm_head": 145858560
+      },
+      "row_hit_rate_pct": 97.93,
+      "total_read_bursts": 15520152,
+      "case_id": "4k_w4g32_kivi4_bank_lmw4g32",
+      "same_prec_central_4g_ms": {
+        "block_28L_ms": 212.544,
+        "full_tpot_ms": 249.085,
+        "speedup_full_vs_same_prec_4g": 3.01
+      },
+      "dram_footprint_mib": {
+        "linear_28L_mib": 780.94,
+        "kv_mib": 33.25,
+        "lm_head_mib": 139.1,
+        "total_tied_mib": 953.29,
+        "total_tied_gib": 0.931
+      },
+      "speedup_vs_w8_fp16_4g": 5.01
+    },
+    "4k_w4g64_kivi4_bank_lmw4g64": {
+      "w_scheme": "w4_g64",
+      "kv_scheme": "kivi4",
+      "lm_mode": "bank_w4g64",
+      "ctx": 4096,
+      "warm_tokens": 754,
+      "cold_tokens": 3342,
+      "block_28L_ms": 64.2078,
+      "lm_head_ms": 10.6525,
+      "full_tpot_ms": 74.8644,
+      "tok_per_sec": 13.3575,
+      "breakdown_ms": {
+        "qkv": 4.0182,
+        "o": 3.0181,
+        "gateup": 35.1862,
+        "down": 17.5869,
+        "attn": 2.8937,
+        "host_ops": 0.6798,
+        "tail_act": 0.8248,
+        "lm_head": 10.6525,
+        "other": 0.0041
+      },
+      "bytes": {
+        "linear_28L": 736985088,
+        "kv_read_28L": 28557312,
+        "kv_write_28L": 28672,
+        "lm_head": 131272704
+      },
+      "row_hit_rate_pct": 97.93,
+      "total_read_bursts": 14012760,
+      "case_id": "4k_w4g64_kivi4_bank_lmw4g64",
+      "same_prec_central_4g_ms": {
+        "block_28L_ms": 192.073,
+        "full_tpot_ms": 224.967,
+        "speedup_full_vs_same_prec_4g": 3.0
+      },
+      "dram_footprint_mib": {
+        "linear_28L_mib": 702.84,
+        "kv_mib": 33.25,
+        "lm_head_mib": 125.19,
+        "total_tied_mib": 861.29,
+        "total_tied_gib": 0.841
+      },
+      "speedup_vs_w8_fp16_4g": 5.54
+    },
+    "8k_w4g32_kivi4_bank_lmw8": {
+      "w_scheme": "w4_g32",
+      "kv_scheme": "kivi4",
+      "lm_mode": "bank_w8",
+      "ctx": 8192,
+      "warm_tokens": 754,
+      "cold_tokens": 7438,
+      "block_28L_ms": 73.5984,
+      "lm_head_ms": 18.9627,
+      "full_tpot_ms": 92.5652,
+      "tok_per_sec": 10.8032,
+      "breakdown_ms": {
+        "qkv": 4.4647,
+        "o": 3.3487,
+        "gateup": 39.0901,
+        "down": 19.5441,
+        "attn": 5.6463,
+        "host_ops": 0.6798,
+        "tail_act": 0.8248,
+        "lm_head": 18.9627,
+        "other": 0.0041
+      },
+      "bytes": {
+        "linear_28L": 818872320,
+        "kv_read_28L": 63422464,
+        "kv_write_28L": 28672,
+        "lm_head": 233677568
+      },
+      "row_hit_rate_pct": 97.95,
+      "total_read_bursts": 17437092,
+      "case_id": "8k_w4g32_kivi4_bank_lmw8",
+      "same_prec_central_4g_ms": {
+        "block_28L_ms": 221.261,
+        "full_tpot_ms": 279.756,
+        "speedup_full_vs_same_prec_4g": 3.02
+      },
+      "dram_footprint_mib": {
+        "linear_28L_mib": 780.94,
+        "kv_mib": 66.5,
+        "lm_head_mib": 222.85,
+        "total_tied_mib": 1070.29,
+        "total_tied_gib": 1.045
+      }
+    }
+  }
+}

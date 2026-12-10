@@ -1,0 +1,437 @@
+{
+  "model_name": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+  "hardware_envelope": {
+    "clock_mhz": 500.0,
+    "sram_total_mib": 8.0,
+    "sram_kv_mib": 7.5,
+    "sram_scratch_mib": 0.5,
+    "dram_budget_mib": 256.0,
+    "dram_channel": "1x DDR4-1600K x64 (12.8 GB/s peak, 12.116 GB/s verified 2-shard w8)",
+    "host_link_gbps": 4.0,
+    "total_macs": 128
+  },
+  "verified_anchors": {
+    "attn_4k_fp16_nmc_cycles_per_layer": 127011,
+    "attn_4k_fp16_nmc_us_per_layer": 254.022,
+    "attn_4k_fp16_central_us_per_layer": 722.016,
+    "ffn_nmc_feeder_cycles_per_layer": 413279,
+    "ffn_central_ideal_cycles_per_layer": 332544,
+    "ffn_weight_bytes_per_layer_w8": 2654208,
+    "qkvo_weight_bytes_per_layer_w8": 884736
+  },
+  "context_sweep_30L": {
+    "512": {
+      "context_tokens": 512,
+      "attention_positions": 513,
+      "kv_footprint_30L_mib": 11.25,
+      "centralized_30L_ms": {
+        "qkvo": 6.651,
+        "attention": 1.017,
+        "ffn": 19.953,
+        "transformer_block_total": 27.621,
+        "with_host_and_lm_head": 35.198,
+        "attention_share_pct": 3.7,
+        "ffn_share_pct": 72.2,
+        "qkvo_share_pct": 24.1
+      },
+      "nmc_current_30L_ms": {
+        "qkvo_4gbps": 8.266,
+        "attention_rtl_bankside": 0.953,
+        "ffn_rtl_4gbps": 24.797,
+        "transformer_block_total": 34.015,
+        "with_host_and_lm_head": 41.593,
+        "attention_per_layer_cycles": 15875,
+        "attention_per_layer_us": 31.75,
+        "attention_bottleneck": "shard_compute_fill",
+        "attention_speedup_vs_central": 1.07,
+        "block_speedup_vs_central": 0.81
+      },
+      "nmc_hybrid_block_ms": 27.557,
+      "nmc_hybrid_speedup_vs_central": 1.0,
+      "nmc_unified_bankside_w8_ms": {
+        "qkvo_bankside": 3.069,
+        "attention_bankside": 0.953,
+        "ffn_bankside": 9.207,
+        "transformer_block_total": 13.229,
+        "with_host_and_lm_head_bankside": 16.066,
+        "block_speedup_vs_central": 2.09
+      }
+    },
+    "1024": {
+      "context_tokens": 1024,
+      "attention_positions": 1025,
+      "kv_footprint_30L_mib": 22.5,
+      "centralized_30L_ms": {
+        "qkvo": 6.651,
+        "attention": 3.966,
+        "ffn": 19.953,
+        "transformer_block_total": 30.57,
+        "with_host_and_lm_head": 38.147,
+        "attention_share_pct": 13.0,
+        "ffn_share_pct": 65.3,
+        "qkvo_share_pct": 21.8
+      },
+      "nmc_current_30L_ms": {
+        "qkvo_4gbps": 8.266,
+        "attention_rtl_bankside": 1.792,
+        "ffn_rtl_4gbps": 24.797,
+        "transformer_block_total": 34.854,
+        "with_host_and_lm_head": 42.432,
+        "attention_per_layer_cycles": 29861,
+        "attention_per_layer_us": 59.722,
+        "attention_bottleneck": "DRAM",
+        "attention_speedup_vs_central": 2.21,
+        "block_speedup_vs_central": 0.88
+      },
+      "nmc_hybrid_block_ms": 28.396,
+      "nmc_hybrid_speedup_vs_central": 1.08,
+      "nmc_unified_bankside_w8_ms": {
+        "qkvo_bankside": 3.069,
+        "attention_bankside": 1.792,
+        "ffn_bankside": 9.207,
+        "transformer_block_total": 14.068,
+        "with_host_and_lm_head_bankside": 16.905,
+        "block_speedup_vs_central": 2.17
+      }
+    },
+    "2048": {
+      "context_tokens": 2048,
+      "attention_positions": 2049,
+      "kv_footprint_30L_mib": 45.0,
+      "centralized_30L_ms": {
+        "qkvo": 6.651,
+        "attention": 9.864,
+        "ffn": 19.953,
+        "transformer_block_total": 36.468,
+        "with_host_and_lm_head": 44.045,
+        "attention_share_pct": 27.0,
+        "ffn_share_pct": 54.7,
+        "qkvo_share_pct": 18.2
+      },
+      "nmc_current_30L_ms": {
+        "qkvo_4gbps": 8.266,
+        "attention_rtl_bankside": 3.739,
+        "ffn_rtl_4gbps": 24.797,
+        "transformer_block_total": 36.801,
+        "with_host_and_lm_head": 44.379,
+        "attention_per_layer_cycles": 62316,
+        "attention_per_layer_us": 124.632,
+        "attention_bottleneck": "DRAM",
+        "attention_speedup_vs_central": 2.64,
+        "block_speedup_vs_central": 0.99
+      },
+      "nmc_hybrid_block_ms": 30.343,
+      "nmc_hybrid_speedup_vs_central": 1.2,
+      "nmc_unified_bankside_w8_ms": {
+        "qkvo_bankside": 3.069,
+        "attention_bankside": 3.739,
+        "ffn_bankside": 9.207,
+        "transformer_block_total": 16.015,
+        "with_host_and_lm_head_bankside": 18.852,
+        "block_speedup_vs_central": 2.28
+      }
+    },
+    "4096": {
+      "context_tokens": 4096,
+      "attention_positions": 4097,
+      "kv_footprint_30L_mib": 90.0,
+      "centralized_30L_ms": {
+        "qkvo": 6.651,
+        "attention": 21.66,
+        "ffn": 19.953,
+        "transformer_block_total": 48.264,
+        "with_host_and_lm_head": 55.841,
+        "attention_share_pct": 44.9,
+        "ffn_share_pct": 41.3,
+        "qkvo_share_pct": 13.8
+      },
+      "nmc_current_30L_ms": {
+        "qkvo_4gbps": 8.266,
+        "attention_rtl_bankside": 7.621,
+        "ffn_rtl_4gbps": 24.797,
+        "transformer_block_total": 40.683,
+        "with_host_and_lm_head": 48.261,
+        "attention_per_layer_cycles": 127011,
+        "attention_per_layer_us": 254.022,
+        "attention_bottleneck": "DRAM",
+        "attention_speedup_vs_central": 2.84,
+        "block_speedup_vs_central": 1.19
+      },
+      "nmc_hybrid_block_ms": 34.225,
+      "nmc_hybrid_speedup_vs_central": 1.41,
+      "nmc_unified_bankside_w8_ms": {
+        "qkvo_bankside": 3.069,
+        "attention_bankside": 7.621,
+        "ffn_bankside": 9.207,
+        "transformer_block_total": 19.897,
+        "with_host_and_lm_head_bankside": 22.734,
+        "block_speedup_vs_central": 2.43
+      }
+    },
+    "8192": {
+      "context_tokens": 8192,
+      "attention_positions": 8193,
+      "kv_footprint_30L_mib": 180.0,
+      "centralized_30L_ms": {
+        "qkvo": 6.651,
+        "attention": 45.253,
+        "ffn": 19.953,
+        "transformer_block_total": 71.857,
+        "with_host_and_lm_head": 79.434,
+        "attention_share_pct": 63.0,
+        "ffn_share_pct": 27.8,
+        "qkvo_share_pct": 9.3
+      },
+      "nmc_current_30L_ms": {
+        "qkvo_4gbps": 8.266,
+        "attention_rtl_bankside": 15.423,
+        "ffn_rtl_4gbps": 24.797,
+        "transformer_block_total": 48.485,
+        "with_host_and_lm_head": 56.063,
+        "attention_per_layer_cycles": 257045,
+        "attention_per_layer_us": 514.09,
+        "attention_bottleneck": "DRAM",
+        "attention_speedup_vs_central": 2.93,
+        "block_speedup_vs_central": 1.48
+      },
+      "nmc_hybrid_block_ms": 42.027,
+      "nmc_hybrid_speedup_vs_central": 1.71,
+      "nmc_unified_bankside_w8_ms": {
+        "qkvo_bankside": 3.069,
+        "attention_bankside": 15.423,
+        "ffn_bankside": 9.207,
+        "transformer_block_total": 27.699,
+        "with_host_and_lm_head_bankside": 30.536,
+        "block_speedup_vs_central": 2.59
+      }
+    }
+  },
+  "kv_quant_and_rtl_sensitivity_4k_30L": {
+    "fp16_current_rtl": {
+      "warm_tokens": 341,
+      "cold_tokens": 3755,
+      "cold_bytes": 2883840,
+      "dram_finish_cycle": 119239,
+      "shard_work_cycles": 61912,
+      "shard_done_cycles": 119288,
+      "root_cycles": 7723,
+      "total_cycles": 127011,
+      "bottleneck": "DRAM",
+      "us": 254.022,
+      "ms_30L": 7.621
+    },
+    "fp16_root_opt": {
+      "warm_tokens": 341,
+      "cold_tokens": 3755,
+      "cold_bytes": 2883840,
+      "dram_finish_cycle": 119239,
+      "shard_work_cycles": 61912,
+      "shard_done_cycles": 119288,
+      "root_cycles": 800,
+      "total_cycles": 120088,
+      "bottleneck": "DRAM",
+      "us": 240.176,
+      "ms_30L": 7.205
+    },
+    "fp16_dram_best_12_34_gbps": {
+      "warm_tokens": 341,
+      "cold_tokens": 3755,
+      "cold_bytes": 2883840,
+      "dram_finish_cycle": 117314,
+      "shard_work_cycles": 61912,
+      "shard_done_cycles": 117363,
+      "root_cycles": 7723,
+      "total_cycles": 125086,
+      "bottleneck": "DRAM",
+      "us": 250.172,
+      "ms_30L": 7.505
+    },
+    "fp16_dram_peak_12_8_gbps": {
+      "warm_tokens": 341,
+      "cold_tokens": 3755,
+      "cold_bytes": 2883840,
+      "dram_finish_cycle": 113092,
+      "shard_work_cycles": 61912,
+      "shard_done_cycles": 113141,
+      "root_cycles": 7723,
+      "total_cycles": 120864,
+      "bottleneck": "DRAM",
+      "us": 241.728,
+      "ms_30L": 7.252
+    },
+    "int8_current_rtl": {
+      "warm_tokens": 682,
+      "cold_tokens": 3414,
+      "cold_bytes": 1310976,
+      "dram_finish_cycle": 54544,
+      "shard_work_cycles": 49618,
+      "shard_done_cycles": 54593,
+      "root_cycles": 7723,
+      "total_cycles": 62316,
+      "bottleneck": "DRAM",
+      "us": 124.632,
+      "ms_30L": 3.739
+    },
+    "int8_root_opt": {
+      "warm_tokens": 682,
+      "cold_tokens": 3414,
+      "cold_bytes": 1310976,
+      "dram_finish_cycle": 54544,
+      "shard_work_cycles": 49618,
+      "shard_done_cycles": 54593,
+      "root_cycles": 800,
+      "total_cycles": 55393,
+      "bottleneck": "DRAM",
+      "us": 110.786,
+      "ms_30L": 3.324
+    },
+    "int8_root_and_overlap": {
+      "warm_tokens": 682,
+      "cold_tokens": 3414,
+      "cold_bytes": 1310976,
+      "dram_finish_cycle": 54544,
+      "shard_work_cycles": 37324,
+      "shard_done_cycles": 54593,
+      "root_cycles": 800,
+      "total_cycles": 55393,
+      "bottleneck": "DRAM",
+      "us": 110.786,
+      "ms_30L": 3.324
+    },
+    "int8_centralized_4gbps": {
+      "warm_tokens": 682,
+      "cold_tokens": 3414,
+      "cold_bytes": 1310976,
+      "total_cycles": 164352,
+      "us": 328.704,
+      "ms_30L": 9.861
+    },
+    "int4_current_rtl": {
+      "warm_tokens": 1365,
+      "cold_tokens": 2731,
+      "cold_bytes": 524352,
+      "dram_finish_cycle": 22081,
+      "shard_work_cycles": 43471,
+      "shard_done_cycles": 43471,
+      "root_cycles": 7723,
+      "total_cycles": 51194,
+      "bottleneck": "shard_compute_fill",
+      "us": 102.388,
+      "ms_30L": 3.072
+    },
+    "int4_root_opt": {
+      "warm_tokens": 1365,
+      "cold_tokens": 2731,
+      "cold_bytes": 524352,
+      "dram_finish_cycle": 22081,
+      "shard_work_cycles": 43471,
+      "shard_done_cycles": 43471,
+      "root_cycles": 800,
+      "total_cycles": 44271,
+      "bottleneck": "shard_compute_fill",
+      "us": 88.542,
+      "ms_30L": 2.656
+    },
+    "int4_root_and_overlap": {
+      "warm_tokens": 1365,
+      "cold_tokens": 2731,
+      "cold_bytes": 524352,
+      "dram_finish_cycle": 22081,
+      "shard_work_cycles": 37324,
+      "shard_done_cycles": 37324,
+      "root_cycles": 800,
+      "total_cycles": 38124,
+      "bottleneck": "shard_compute_fill",
+      "us": 76.248,
+      "ms_30L": 2.287
+    },
+    "int4_root_overlap_2xcompute": {
+      "warm_tokens": 1365,
+      "cold_tokens": 2731,
+      "cold_bytes": 524352,
+      "dram_finish_cycle": 22081,
+      "shard_work_cycles": 18883,
+      "shard_done_cycles": 22130,
+      "root_cycles": 800,
+      "total_cycles": 22930,
+      "bottleneck": "DRAM",
+      "us": 45.86,
+      "ms_30L": 1.376
+    },
+    "int4_centralized_4gbps": {
+      "warm_tokens": 1365,
+      "cold_tokens": 2731,
+      "cold_bytes": 524352,
+      "total_cycles": 66000,
+      "us": 132.0,
+      "ms_30L": 3.96
+    }
+  },
+  "combined_roadmap_4k_30L_ms": {
+    "centralized_w8_fp16_block": 48.264,
+    "nmc_current_split_block": 40.683,
+    "nmc_unified_bankside_w8_fp16_block": 19.897,
+    "nmc_unified_bankside_w4_int8kv_opt_rtl_block": 11.767,
+    "nmc_unified_bankside_w4_int4kv_2xcompute_block": 9.819,
+    "speedup_w4_int8kv_vs_central_w8_fp16": 4.1,
+    "speedup_w4_int4kv_vs_central_w8_fp16": 4.92
+  },
+  "ranked_opportunities": [
+    {
+      "rank": 1,
+      "lever": "Move FFN & QKV/O weights to bank-side DDR4 (12.12 GB/s) instead of 4 GB/s host link",
+      "target_component": "FFN + QKV/O",
+      "saved_ms_30L_at_4k": 20.786,
+      "e2e_block_speedup_at_4k": 2.04,
+      "attention_only_speedup_at_4k": 1.0,
+      "notes": "Eliminates the 4 GB/s host-link bottleneck for 101.25 MiB of W8 linear weights. Drops FFN from 24.80 ms to 9.21 ms and QKV/O from 8.27 ms to 3.07 ms (2.04x block speedup)."
+    },
+    {
+      "rank": 2,
+      "lever": "In-memory KV quantization (INT8 / INT4) + warm SRAM expansion",
+      "target_component": "KV Attention",
+      "saved_ms_30L_at_4k_int8_opt_rtl": 4.297,
+      "saved_ms_30L_at_4k_int4_2xcompute": 6.245,
+      "attention_only_speedup_int8": 2.29,
+      "attention_only_speedup_int4": 5.54,
+      "fair_speedup_vs_quantized_central_int8": 2.97,
+      "fair_speedup_vs_quantized_central_int4": 2.88,
+      "notes": "Dominant lever for Attention and grows linearly with context (at 8K saves 8.8\u201312.5 ms). Doubles (INT8: 682 warm) or quadruples (INT4: 1,365 warm) 7.5 MiB SRAM capacity AND halves/quarters cold DRAM reads. Fair speedup vs equivalently quantized 4 GB/s central baseline remains 2.97x (INT8) and 2.88x (INT4 with 2x shard compute)."
+    },
+    {
+      "rank": 3,
+      "lever": "W4 weight quantization for FFN & QKV/O (group-32 FP16 scales = 0.5625 B/weight)",
+      "target_component": "FFN + QKV/O",
+      "saved_ms_30L_at_4k_on_bankside": 3.834,
+      "e2e_block_speedup_on_bankside": 1.24,
+      "notes": "Cuts linear weight traffic by 43.75%, saving 3.83 ms across 30L on bank-side DDR4 (or ~11.6 ms if still on 4 GB/s host link)."
+    },
+    {
+      "rank": 4,
+      "lever": "Attention Root + Shard RTL optimization (Root 7,723 -> ~800 cyc; Shard FILL/DOT overlap + 2x compute for INT4)",
+      "target_component": "KV Attention RTL",
+      "saved_ms_30L_at_4k_fp16_root_only": 0.416,
+      "saved_ms_30L_at_4k_int4_shard_unlock": 1.28,
+      "attention_only_speedup_fp16": 1.06,
+      "notes": "On FP16 4K, Root opt saves 6,923 cyc/L (0.415 ms/30L, 1.06x attn). On INT8 4K (6 fill beats -> 24 cyc/tok = 49,618 cyc), shard stays just under INT8 DRAM (54,544 cyc), so Root opt gives 0.415 ms and FILL overlap gives headroom for dequant. On INT4 4K (DRAM = 22,081 cyc), current shard (43,471 cyc) is 2x slower than DRAM \u2014 requiring both FILL/DOT overlap AND 2x shard compute (or 4 shards) to unlock +1.28 ms/30L!"
+    },
+    {
+      "rank": 5,
+      "lever": "Cross-layer pipelining / host-op overlap (hide Root + RMSNorm/RoPE/SwiGLU behind DRAM prefetch)",
+      "target_component": "Cross-layer / Host",
+      "saved_ms_30L_at_4k": 0.9,
+      "notes": "Overlapping next-layer QKV/FFN weight prefetch with current-layer Root merge (~0.05\u20130.46 ms) and host non-linear ops (~0.50 ms) recovers ~0.5\u20130.9 ms across 30 layers."
+    },
+    {
+      "rank": 6,
+      "lever": "DDR4-1600K DRAM scheduling / bank layout tuning (on FP16 4K)",
+      "target_component": "KV Attention DRAM",
+      "saved_ms_30L_at_4k_verified_best": 0.116,
+      "saved_ms_30L_at_4k_theoretical_peak": 0.369,
+      "attention_only_speedup_verified_best": 1.02,
+      "attention_only_speedup_theoretical_peak": 1.05,
+      "notes": "Current 2-shard/8-credit page-interleaved layout already hits 12.12 GB/s (94.7% of 12.8 GB/s DDR4-1600K peak). Remaining ceiling on FP16 is only +1.8% (12.34 GB/s, 0.116 ms/30L) to +5.6% (12.8 GB/s peak, 0.369 ms/30L). Highest value for dram-sched is optimizing 384 B / 192 B quantized KV burst layouts and overlapping append/Q transfer."
+    }
+  ]
+}

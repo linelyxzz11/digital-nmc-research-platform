@@ -1,0 +1,163 @@
+{
+  "model": "/tmp/qwen25_1p5b_ckpt",
+  "device": "mps",
+  "fp16_ref": {
+    "perplexity": 1.4319,
+    "total_eval_tokens": 1988
+  },
+  "configs": {
+    "w8_int8kv": {
+      "perplexity": 1.4496,
+      "total_eval_tokens": 1988,
+      "top1_match_rate": "4/5",
+      "mean_next_token_kl": 0.019356,
+      "eval_4k": {
+        "operations_4096": {
+          "top1_match": true,
+          "next_token_kl": 0.008202,
+          "gen16_match": "16/16",
+          "gen16_prefix": 16
+        },
+        "inventory_4096": {
+          "top1_match": true,
+          "next_token_kl": 0.002727,
+          "gen16_match": "16/16",
+          "gen16_prefix": 16
+        }
+      },
+      "delta_ppl_pct": 1.236
+    },
+    "rtn_w4g32_int8kv": {
+      "perplexity": 1.4845,
+      "total_eval_tokens": 1988,
+      "top1_match_rate": "4/5",
+      "mean_next_token_kl": 0.179032,
+      "eval_4k": {
+        "operations_4096": {
+          "top1_match": true,
+          "next_token_kl": 0.002177,
+          "gen16_match": "16/16",
+          "gen16_prefix": 16
+        },
+        "inventory_4096": {
+          "top1_match": true,
+          "next_token_kl": 4.5e-05,
+          "gen16_match": "16/16",
+          "gen16_prefix": 16
+        }
+      },
+      "delta_ppl_pct": 3.673
+    },
+    "shared_awq_w4g32_int8kv": {
+      "perplexity": 1.4617,
+      "total_eval_tokens": 1988,
+      "top1_match_rate": "4/5",
+      "mean_next_token_kl": 0.101758,
+      "eval_4k": {
+        "operations_4096": {
+          "top1_match": true,
+          "next_token_kl": 0.001088,
+          "gen16_match": "16/16",
+          "gen16_prefix": 16
+        },
+        "inventory_4096": {
+          "top1_match": true,
+          "next_token_kl": 0.000516,
+          "gen16_match": "16/16",
+          "gen16_prefix": 16
+        }
+      },
+      "delta_ppl_pct": 2.081
+    },
+    "shared_awq_w4g32_kivi4kv": {
+      "perplexity": 1.4527,
+      "total_eval_tokens": 1988,
+      "top1_match_rate": "4/5",
+      "mean_next_token_kl": 0.072457,
+      "eval_4k": {
+        "operations_4096": {
+          "top1_match": true,
+          "next_token_kl": 3e-06,
+          "gen16_match": "16/16",
+          "gen16_prefix": 16
+        },
+        "inventory_4096": {
+          "top1_match": true,
+          "next_token_kl": 7e-06,
+          "gen16_match": "16/16",
+          "gen16_prefix": 16
+        }
+      },
+      "delta_ppl_pct": 1.453
+    },
+    "shared_awq_w4g32_kivi4kv_lmw8": {
+      "perplexity": 1.4524,
+      "total_eval_tokens": 1988,
+      "top1_match_rate": "4/5",
+      "mean_next_token_kl": 0.07099,
+      "eval_4k": {
+        "operations_4096": {
+          "top1_match": true,
+          "next_token_kl": 4e-06,
+          "gen16_match": "16/16",
+          "gen16_prefix": 16
+        },
+        "inventory_4096": {
+          "top1_match": true,
+          "next_token_kl": 7e-06,
+          "gen16_match": "16/16",
+          "gen16_prefix": 16
+        }
+      },
+      "delta_ppl_pct": 1.432
+    },
+    "shared_awq_w4g32_kivi4kv_lmw4g32": {
+      "perplexity": 1.4611,
+      "total_eval_tokens": 1988,
+      "top1_match_rate": "3/5",
+      "mean_next_token_kl": 0.132345,
+      "eval_4k": {
+        "operations_4096": {
+          "top1_match": true,
+          "next_token_kl": 3e-06,
+          "gen16_match": "16/16",
+          "gen16_prefix": 16
+        },
+        "inventory_4096": {
+          "top1_match": true,
+          "next_token_kl": 1.4e-05,
+          "gen16_match": "16/16",
+          "gen16_prefix": 16
+        }
+      },
+      "delta_ppl_pct": 2.039
+    },
+    "shared_awq_w4g64_kivi4kv_lmw4g64": {
+      "perplexity": 1.4751,
+      "total_eval_tokens": 1988,
+      "top1_match_rate": "4/5",
+      "mean_next_token_kl": 0.155078,
+      "eval_4k": {
+        "operations_4096": {
+          "top1_match": true,
+          "next_token_kl": 1.2e-05,
+          "gen16_match": "15/16",
+          "gen16_prefix": 3
+        },
+        "inventory_4096": {
+          "top1_match": true,
+          "next_token_kl": 4.1e-05,
+          "gen16_match": "16/16",
+          "gen16_prefix": 16
+        }
+      },
+      "delta_ppl_pct": 3.017
+    }
+  },
+  "calibration_tokens": 184,
+  "verifications": {
+    "packed_gemv_max_abs_err": 0.01403045654296875,
+    "causal_kivi4_suffix_max_delta": 0.0
+  },
+  "elapsed_sec": 306.3
+}

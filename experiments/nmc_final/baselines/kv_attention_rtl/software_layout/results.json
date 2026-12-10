@@ -1,0 +1,54 @@
+{
+  "scope": "Real layer-0 4096-token SmolLM2, 2 partitions, 8 global read credits. Same RTL with Ramulator DDR including KV append. Only the software placement of the same KV pages varies.",
+  "contiguous": {
+    "rtl": {
+      "cycles": 198411,
+      "done0": 146561,
+      "done1": 146227,
+      "first_output": 146652,
+      "last_output": 198410,
+      "max_staged_bytes": 101312,
+      "compute0": 36864,
+      "compute1": 36882,
+      "wait0": 84679,
+      "wait1": 84315
+    },
+    "modeled_us_at_500_mhz": 396.822,
+    "dram": {
+      "completed_reads": 45060,
+      "elapsed_cycles": 233852,
+      "clock_ns": 1.25,
+      "append_done_cycle": 92,
+      "peak_outstanding": 8
+    },
+    "last_cold_read_cycle": 146542,
+    "verified_words": 576
+  },
+  "page_interleaved": {
+    "rtl": {
+      "cycles": 171138,
+      "done0": 119080,
+      "done1": 119288,
+      "first_output": 119379,
+      "last_output": 171137,
+      "max_staged_bytes": 106368,
+      "compute0": 36864,
+      "compute1": 36882,
+      "wait0": 57198,
+      "wait1": 57376
+    },
+    "modeled_us_at_500_mhz": 342.276,
+    "dram": {
+      "completed_reads": 45060,
+      "elapsed_cycles": 190167,
+      "clock_ns": 1.25,
+      "append_done_cycle": 92,
+      "peak_outstanding": 8
+    },
+    "last_cold_read_cycle": 119239,
+    "verified_words": 576
+  },
+  "bit_exact_between_layouts": true,
+  "saved_cycles": 27273,
+  "cycle_reduction_percent": 13.745709663274718
+}
